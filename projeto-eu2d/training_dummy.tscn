@@ -43,7 +43,7 @@ size = Vector2(44, 152)
 [sub_resource type="RectangleShape2D" id="torso"]
 size = Vector2(48, 54)
 
-[node name="TrainingDummy" type="StaticBody2D"]
+[node name="TrainingDummy" type="StaticBody2D" groups=["no_auto_step_up"]]
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("dummy")

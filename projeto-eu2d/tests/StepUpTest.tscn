@@ -1,0 +1,274 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Player.tscn" id="player"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="follow_camera"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(4700, 80)
+
+[sub_resource type="RectangleShape2D" id="Step24"]
+size = Vector2(170, 24)
+
+[sub_resource type="RectangleShape2D" id="Step42"]
+size = Vector2(180, 42)
+
+[sub_resource type="RectangleShape2D" id="Step50"]
+size = Vector2(180, 50)
+
+[sub_resource type="RectangleShape2D" id="StairsLower"]
+size = Vector2(750, 24)
+
+[sub_resource type="RectangleShape2D" id="StairsMiddle"]
+size = Vector2(530, 24)
+
+[sub_resource type="RectangleShape2D" id="StairsUpper"]
+size = Vector2(310, 24)
+
+[sub_resource type="RectangleShape2D" id="RampStep"]
+size = Vector2(120, 24)
+
+[sub_resource type="RectangleShape2D" id="OneWayLow"]
+size = Vector2(190, 10)
+
+[sub_resource type="RectangleShape2D" id="OneWayHigh"]
+size = Vector2(180, 10)
+
+[sub_resource type="RectangleShape2D" id="RoofStep"]
+size = Vector2(210, 26)
+
+[sub_resource type="RectangleShape2D" id="Roof"]
+size = Vector2(300, 30)
+
+[node name="StepUpTest" type="Node2D"]
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Color" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.12, 0.17, 0.19, 1)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1710, 40)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Ground"]
+shape = SubResource("Ground")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Ground"]
+color = Color(0.28, 0.35, 0.34, 1)
+polygon = PackedVector2Array(-2350, -40, 2350, -40, 2350, 40, -2350, 40)
+
+[node name="Step24" type="StaticBody2D" parent="Terrain"]
+position = Vector2(305, -12)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step24"]
+shape = SubResource("Step24")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Step24"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-85, -12, 85, -12, 85, 12, -85, 12)
+
+[node name="Step42" type="StaticBody2D" parent="Terrain"]
+position = Vector2(690, -21)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step42"]
+shape = SubResource("Step42")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Step42"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-90, -21, 90, -21, 90, 21, -90, 21)
+
+[node name="Step50" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1080, -25)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Step50"]
+shape = SubResource("Step50")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Step50"]
+color = Color(0.65, 0.43, 0.34, 1)
+polygon = PackedVector2Array(-90, -25, 90, -25, 90, 25, -90, 25)
+
+[node name="StairsLower" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1765, -12)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StairsLower"]
+shape = SubResource("StairsLower")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/StairsLower"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-375, -12, 375, -12, 375, 12, -375, 12)
+
+[node name="StairsMiddle" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1765, -36)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StairsMiddle"]
+shape = SubResource("StairsMiddle")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/StairsMiddle"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-265, -12, 265, -12, 265, 12, -265, 12)
+
+[node name="StairsUpper" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1765, -60)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StairsUpper"]
+shape = SubResource("StairsUpper")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/StairsUpper"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-155, -12, 155, -12, 155, 12, -155, 12)
+
+[node name="RampStep" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2530, -36)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RampStep"]
+shape = SubResource("RampStep")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/RampStep"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-60, -12, 60, -12, 60, 12, -60, 12)
+
+[node name="OneWayLow" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3045, -27)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayLow"]
+shape = SubResource("OneWayLow")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayLow"]
+color = Color(0.42, 0.62, 0.81, 1)
+polygon = PackedVector2Array(-95, -5, 95, -5, 95, 5, -95, 5)
+
+[node name="OneWayHigh" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3315, -107)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayHigh"]
+shape = SubResource("OneWayHigh")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayHigh"]
+color = Color(0.42, 0.62, 0.81, 1)
+polygon = PackedVector2Array(-90, -5, 90, -5, 90, 5, -90, 5)
+
+[node name="RoofStep" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3705, -13)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RoofStep"]
+shape = SubResource("RoofStep")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/RoofStep"]
+color = Color(0.33, 0.64, 0.55, 1)
+polygon = PackedVector2Array(-105, -13, 105, -13, 105, 13, -105, 13)
+
+[node name="Roof" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3700, -198)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Roof"]
+shape = SubResource("Roof")
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Roof"]
+color = Color(0.53, 0.40, 0.47, 1)
+polygon = PackedVector2Array(-150, -15, 150, -15, 150, 15, -150, 15)
+
+[node name="Ramp" type="StaticBody2D" parent="Terrain"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/Ramp"]
+polygon = PackedVector2Array(2300, 0, 2470, -24, 2590, -24, 2760, 0)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/Ramp"]
+color = Color(0.43, 0.54, 0.47, 1)
+polygon = PackedVector2Array(2300, 0, 2470, -24, 2590, -24, 2760, 0)
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="Instructions" type="Label" parent="Labels"]
+offset_left = -120.0
+offset_top = -295.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "AUTO STEP-UP\nA/D ou setas · Shift corre · Espaço salta · S agacha"
+
+[node name="Below" type="Label" parent="Labels"]
+offset_left = 220.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "24 u"
+
+[node name="AtLimit" type="Label" parent="Labels"]
+offset_left = 600.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "42 u"
+
+[node name="Above" type="Label" parent="Labels"]
+offset_left = 990.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "50 u · salto"
+
+[node name="Stairs" type="Label" parent="Labels"]
+offset_left = 1470.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "3 degraus de 24 u"
+
+[node name="Ramp" type="Label" parent="Labels"]
+offset_left = 2370.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "Rampas + degrau de 24 u"
+
+[node name="OneWay" type="Label" parent="Labels"]
+offset_left = 2930.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "One-way · 32 e 112 u"
+
+[node name="LowRoof" type="Label" parent="Labels"]
+offset_left = 3560.0
+offset_top = 12.0
+theme_override_colors/font_color = Color(0.89, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "26 u · teto baixo"
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target", "target_health")]
+process_physics_priority = 10
+position = Vector2(0, -120)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+script = ExtResource("follow_camera")
+target = NodePath("../Player")
+target_health = NodePath("../Player/Health")
+dead_zone_half_size = Vector2(240, 160)
+level_bounds = Rect2(-640, -640, 4700, 960)
+
+[node name="HUD" parent="." node_paths=PackedStringArray("health", "stamina") instance=ExtResource("hud")]
+health = NodePath("../Player/Health")
+stamina = NodePath("../Player/Stamina")
