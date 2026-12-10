@@ -1,7 +1,7 @@
 # DISPLAY_SPEC — Exibição e câmera
 
 **Projeto** — ProjetoEU2d  
-**Versão** — 1.1  
+**Versão** — 1.2  
 **Motor verificado** — Godot 4.7.2  
 **Documentos complementares** — [ANIMATION_SPEC.md](ANIMATION_SPEC.md), [UI_SPEC.md](UI_SPEC.md)
 
@@ -62,21 +62,19 @@ Compor plataformas, armadilhas e entradas de combate à escala do mundo, usando 
 
 ## 3. Câmera por cenário
 
-A Camera2D existente foi movida para a raiz de `TestLevel.tscn`, com o mesmo papel de câmera ativa. O cenário liga `target` ao `CharacterBody2D` e `target_health` ao `CombatHealth`. A câmera lê a posição e a velocidade real após o passo do jogador.
+A Camera2D existente foi movida para a raiz de `TestLevel.tscn`, com o mesmo papel de câmera ativa. O cenário liga `target` ao `CharacterBody2D` e `target_health` ao `CombatHealth`. A câmera lê a posição após o passo do jogador. A antecipação por velocidade foi removida na v1.2.
 
 | Controle | Valor inicial no Inspector |
 |---|---|
 | Zoom uniforme | 0,5× |
 | Referência de enquadramento | 120 unidades acima dos pés. No centro da zona, em chão plano, os pés ficam perto de Y = 240 na viewport |
-| Zona morta | ±40 horizontal e ±56 vertical, em unidades de mundo. Área total de 40 × 56 px internos |
-| Resposta de seguimento | Exponencial a 11 s⁻¹ em X e 8 s⁻¹ em Y |
-| Antecipação horizontal | Até 160 unidades (80 px internos) com resposta exponencial de 5 s⁻¹ |
-| Limiar de antecipação | Começa acima de 24 unidades/s e chega ao máximo a 400 unidades/s. O sinal da velocidade indica o lado |
+| Zona morta | ±360 horizontal e ±160 vertical, em unidades de mundo. Área total de 360 × 160 px lógicos, entre X = 140 e 500 e Y = 100 e 260 para o ponto de referência do jogador |
+| Resposta de seguimento | Exponencial a 11 s⁻¹ em X e 12 s⁻¹ em Y. Segue a distância excedente à zona morta em cada eixo |
 | Limites do cenário atual | Esquerda −900, direita 1500, topo −640, fundo 320 |
 
-O limite considera a extensão visível nos dois eixos, inclusive durante a antecipação. O retângulo de `TestLevel` usa a extensão horizontal do chão e inclui as plataformas, a altura de salto e espaço abaixo do terreno. Em mapas novos, configurar `level_bounds` em coordenadas globais e prever pelo menos 1280 × 720 unidades de área apresentável no zoom de referência. Um eixo menor que a vista fica centralizado e requer arte de cobertura ou uma revisão explícita do zoom de composição. Um retângulo vazio deixa a câmera livre.
+O limite considera a extensão visível nos dois eixos. O retângulo de `TestLevel` usa a extensão horizontal do chão e inclui espaço para plataformas, a altura de salto e a área abaixo do terreno. Em mapas novos, configurar `level_bounds` em coordenadas globais e prever pelo menos 1280 × 720 unidades de área apresentável no zoom de referência. Um eixo menor que a vista fica centralizado e requer arte de cobertura ou uma revisão explícita do zoom de composição. Um retângulo vazio deixa a câmera livre.
 
-A zona vertical absorve variações curtas. Subidas e quedas maiores deslocam o centro progressivamente. A morte conserva a composição horizontal e acompanha a queda suavemente no eixo vertical, dentro dos limites. O evento existente `CombatHealth.respawned` dispara após o teleporte confirmado e chama `snap_to_target()`, que zera a antecipação e atualiza imediatamente o centro. O mesmo método pode ser chamado após um teleporte futuro. O seguimento calcula o centro base separadamente do `Camera2D.offset`, que pode receber efeitos de apresentação em uma etapa futura. Qualquer efeito futuro precisa aplicar os limites também ao deslocamento final.
+Passos e mudanças de direção dentro da zona preservam o enquadramento. A margem vertical comporta a subida do salto padrão a partir de um centro recém-posicionado. Subidas e quedas que cruzam a zona deslocam o centro progressivamente. A morte conserva a composição horizontal e acompanha a queda suavemente no eixo vertical, dentro dos limites. O evento existente `CombatHealth.respawned` dispara após o teleporte confirmado e chama `snap_to_target()`, que atualiza imediatamente o centro. O mesmo método pode ser chamado após um teleporte futuro. O seguimento calcula o centro base separadamente do `Camera2D.offset`, que pode receber efeitos de apresentação em uma etapa futura. Qualquer efeito futuro precisa aplicar os limites também ao deslocamento final.
 
 ## 4. Arquivos e integração
 
@@ -84,6 +82,6 @@ A zona vertical absorve variações curtas. Subidas e quedas maiores deslocam o 
 |---|---|
 | `project.godot` | Resolução, janela, aspect ratio, qualidade e ação `toggle_fullscreen` |
 | `display/display_settings.gd` | Autoload `DisplaySettings`; APIs `set_fullscreen(bool)` e `is_fullscreen()` para uma futura interface. Memoriza o retângulo da janela normal e o modo anterior, inclusive maximizado, e restaura quando o gerenciador de janelas permite |
-| `display/follow_camera.gd` | Seguimento, antecipação, zona morta, limites e reposicionamento |
+| `display/follow_camera.gd` | Seguimento, zona morta, limites e reposicionamento |
 | `TestLevel.tscn` | Integra câmera, fundo que preenche a área útil e base do HUD ao cenário existente |
 | `ui/hud.tscn` | Camada de interface especificada em [UI_SPEC.md](UI_SPEC.md) |

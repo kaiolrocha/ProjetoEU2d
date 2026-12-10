@@ -129,6 +129,8 @@ A Camera2D existente segue o jogador com zoom de 0,5×, zona morta nos dois eixo
 
 **Revisão de qualidade visual v1.1.** O render em 640 × 360 seguido de ampliação realçava os pixels e ocultava detalhes da arte ilustrada. `project.godot` usa agora `canvas_items`, que renderiza diretamente na resolução útil da janela com a mesma área lógica de 640 × 360. `Player.tscn`, `training_dummy.tscn`, `tree_enemy.tscn` e `spike_trap.tscn` usam Linear nos sprites ilustrados. A proporção, a escala inteira e o enquadramento continuam iguais. Na janela inicial, foram observados contornos mais suaves e detalhes mais definidos no protagonista, nos dummies e nos espinhos. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md) registram a mudança.
 
+**Revisão da câmera v1.2.** A câmera fica parada dentro de uma zona central de 360 × 160 px lógicos. Quando o ponto de referência do protagonista cruza um dos limites, a câmera segue suavemente a distância excedente. A antecipação por velocidade foi removida. Na Godot 4.7.2, foram conferidos o centro fixo dentro da zona, a resposta ao cruzar os limites horizontal e vertical, a parada do seguimento ao voltar para a zona, o limite direito do mapa e o reposicionamento pelo sinal de respawn. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) registra os parâmetros.
+
 ## Fase 03 — Primeira fase do jogo
 
 **Estado:** Não iniciada.
