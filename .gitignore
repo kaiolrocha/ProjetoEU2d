@@ -4,5 +4,11 @@
 # Arquivo local de referências e versões antigas
 /olds/
 
-# Especificações locais do projeto
+# Documentação local do projeto
 /*_SPEC.md
+/AGENTS.md
+/ANIMATION_ERRORS.md
+/ANIMATION_WORKFLOW.md
+/STATUS.md
+/TILESET_ERRORS.md
+/TILESET_WORKFLOW.md
