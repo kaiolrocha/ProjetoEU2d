@@ -1,6 +1,6 @@
 # ProjetoEU2d — Status
 
-**Última atualização:** 09/12/2026  
+**Última atualização:** 10/12/2026\
 **Motor:** Godot 4.x  
 **Técnica:** animação 2D quadro a quadro (Frame-by-frame)  
 **Estado geral:** Em desenvolvimento — Fase 01  
@@ -15,6 +15,8 @@ Antes de gerar, editar, recortar, importar ou substituir qualquer animação, co
 - [ANIMATION_WORKFLOW.md](ANIMATION_WORKFLOW.md) — processo de produção, revisão, implementação e aprovação.
 
 Para produzir mapas e recursos de apresentação, consultar [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md).
+
+Consultar também [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_WORKFLOW.md](TILESET_WORKFLOW.md) e [TILESET_ERRORS.md](TILESET_ERRORS.md). Para valores efetivos do cenário de teste nesta revisão, usar as medidas do levantamento v1.0.
 
 Consultar [STAMINA_SPEC.md](STAMINA_SPEC.md) antes de implementar ou alterar mecânicas de stamina.
 
@@ -161,7 +163,19 @@ A vida pisca em branco ao sofrer dano, mostra a perda temporariamente em cinza, 
 
 ## Fase 03 — Primeira fase do jogo
 
-**Estado:** Não iniciada.
+**Estado:** Levantamento técnico concluído. Produção de arte e construção da fase pendentes.
+
+### Levantamento para cenários e tilesets v1.0
+
+Em 10/12/2026, foram conferidos os recursos ativos, as cenas e scripts. A Godot 4.7.2 local abriu a cena principal em modo sem interface. A área lógica é de 640 × 360 px, zoom de 0,5×, vista de 1280 × 720 u e zona morta efetiva de ±240 u na horizontal e ±160 u na vertical. A escala recomendada para o cenário é de **1 texel por 2 unidades de mundo**, com célula de **16 × 16 px (32 × 32 u)** e aproximadamente **40 × 22,5 tiles por vista**. A silhueta neutra mede ≈165 u no protagonista e 217 u na árvore.
+
+Caminhada a 200 u/s, corrida a 400 u/s e caminhada agachada a 90 u/s. O salto usa impulso de −520 u/s, gravidade de 980 u/s² e velocidade horizontal de até 200 u/s desde a decolagem, inclusive em corrida. O cálculo a 60 passos/s dá ápice de 142,3 u em 0,53 s, ≈1,08 s de voo e ≈216 u de deslocamento ideal no mesmo nível. A travessia em jogo com alturas e vãos novos segue pendente. O salto custa 10 pontos de stamina e necessita de preparação antes da borda. Para a primeira rota, preferir patamares de até 32 u, vãos de 64–96 u com desvio a pé e pouso de pelo menos 96 u.
+
+Proposta técnica de `TileMapLayer` e `TileSet` com atlas sem perdas, 47 máscaras de solo por faces e cantos, e quatro peças de plataforma one-way. Limitações registradas: a plataforma do protótipo é sólida, com o desenho ligeiramente maior que o colisor, e o limiar de queda só recupera o protagonista já morto. A revisão do salto, a verificação de one-way, as emendas do atlas e os limites da câmera no novo percurso seguem como critérios do futuro blockout.
+
+**Documentos criados.** [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_WORKFLOW.md](TILESET_WORKFLOW.md) e [TILESET_ERRORS.md](TILESET_ERRORS.md).
+
+**Próximas etapas de cenário.** Definir direção e aprovar o conceito externo, consolidar materiais e paleta, conferir o salto na fase de blockout e então produzir o primeiro lote. Bioma, nome da região, paleta, iluminação, atmosfera, referência conceitual, arquitetura e materiais predominantes seguem em aberto.
 
 - [ ] Definir tema, ambiente e objetivo da primeira fase.
 - [ ] Criar o cenário e os recursos visuais essenciais.
