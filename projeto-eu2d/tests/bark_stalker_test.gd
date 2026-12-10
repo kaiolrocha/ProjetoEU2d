@@ -47,6 +47,9 @@ func _test_assets_and_patrol() -> void:
 			if animation == &"idle":
 				var height := bounds.size.y * _stalker.sprite.scale.y
 				_check(height >= 65.0 and height <= 75.0, "idle matches the master height range")
+			if animation == &"walk":
+				# The sprite's ground pivot is Y = 448. Allow the antialiased edge around the planted paw.
+				_check(absi(bounds.end.y - 448) <= 2, "walk frame %d has a planted paw" % (i + 1))
 	_check(_stalker.sprite.scale == Vector2(0.25, 0.25)
 		and _stalker.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "uniform scale and linear filtering")
 	_check(_stalker.state == State.IDLE and is_zero_approx(_stalker.position.x), "starts idle on the floor")
