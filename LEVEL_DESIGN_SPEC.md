@@ -1,6 +1,6 @@
 # LEVEL_DESIGN_SPEC — Floresta de Elyndor: Raízes Esquecidas
 
-**Versão** — 1.1 · 10/12/2026\
+**Versão** — 1.2 · 10/12/2026\
 **Base** — Cena existente `TestLevel.tscn`, controladores e recursos ativos no Godot 4.7.2. A revisão confere código e cenas e reaproveita as medições de alfa e o modelo de salto a 60 passos/s do levantamento v1.0. As distâncias calculadas e as dimensões propostas dependem de conferência jogável.
 
 ## Movimento, postura e stamina
@@ -115,3 +115,17 @@ Tomar X = 0 na borda esquerda e Y = 0 no piso de chegada como referência. As fa
 3. Posicionar a armadilha visível antes da decisão. Reservar piso para o knockback da armadilha (180 u/s horizontal e impulso de 220 u/s para cima, compensando a queda) e dos golpes comuns. Conferir a separação do combate, os raios da árvore, o envelope visual de morte, o alcance do jogador de 76 u e da árvore de 109 u e o retorno ao ponto de nascimento.
 4. Usar percurso obrigatório compatível com o repertório existente. Esquiva, bloqueio, ataque aéreo, salto duplo, coyote time, jump buffer e descida obrigatória por plataforma one-way ficam fora do percurso. Confirmar travessia por baixo e apoio por cima antes de depender de one-way. Usar fossos recuperáveis ou barreiras enquanto a queda do jogador vivo carecer de recuperação.
 5. Representar portal, santuário e saída regional por reservas espaciais. A cronologia do portal, guardião e condição de resolução, checkpoint e persistência, eventual zona de morte, itens e transição de mapas são dependências futuras. Revisar dimensões, ancoragens e segurança do mirante depois de definir esses sistemas.
+
+## Blockout v1.0 implementado
+
+A cena `res://maps/elyndor/elyndor_blockout_v01.tscn` mantém a cobertura de 5248 × 960 u, a grade de 32 u e o retângulo de câmera proposto. Os X candidatos do protagonista, do portal, da armadilha, da árvore, do descanso e do mirante foram mantidos. [BLOCKOUT_SPEC.md](BLOCKOUT_SPEC.md)
+
+| Decisão de implantação | Medida efetiva e efeito no percurso |
+|---|---|
+| Piso contínuo com descidas | Três desníveis de 32 u em X = 1088, 1344 e 4672. O piso de chegada permanece em Y = 0, a arena e o santuário ficam em Y = 64 e a área final do mirante em Y = 96. O avanço por terra dispensa saltos. O retorno pelos degraus exige saltar. |
+| Ruínas em dois níveis | Armadilha em (1760, −192), na varanda sólida de 512 u acessada por duas one-way. O percurso inferior passa com 224 u de folga sob a varanda. O vão introdutório de 96 u fica nas raízes opcionais da floresta, com chão de recuperação. |
+| Primeiro encontro | Árvore em (2624, 64) e arena útil de 768 × 384 u. A patrulha e a perseguição usam os parâmetros da cena existente. |
+| Segredo e descanso | O túnel de 128 u de altura e comprimento fica em galeria elevada com apoios laterais de 96 u. O percurso por baixo segue até o descanso, com reserva de 256 × 224 u para regeneração e checkpoint futuro. |
+| Saída | Santuário aberto para travessia a pé. Mirante sem ameaças, com parede de encerramento e marcador para ligação futura. |
+
+As dimensões da tabela são de implementação. A validação manual de travessia, escala, câmera, combate e segurança consta do [checklist do blockout](BLOCKOUT_SPEC.md#checklist-para-validação-manual).

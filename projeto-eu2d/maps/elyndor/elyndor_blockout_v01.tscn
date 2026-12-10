@@ -1,0 +1,510 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://tree_enemy.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://spike_trap.tscn" id="spikes"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+[sub_resource type="RectangleShape2D" id="ledge_160"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="ledge_128"]
+size = Vector2(128, 32)
+
+[node name="ElyndorBlockout" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -30
+
+[node name="Base" type="Polygon2D" parent="Background"]
+color = Color(0.160784, 0.301961, 0.301961, 1)
+polygon = PackedVector2Array(0, -640, 5248, -640, 5248, 320, 0, 320)
+
+[node name="DistantRidge" type="Polygon2D" parent="Background"]
+color = Color(0.25098, 0.419608, 0.396078, 0.58)
+polygon = PackedVector2Array(0, 32, 0, -156, 432, -232, 768, -184, 1104, -288, 1472, -208, 1760, -272, 2144, -144, 2528, -184, 2912, -120, 3328, -200, 3680, -160, 3968, -248, 4320, -116, 4576, -34, 4864, -152, 5056, -98, 5248, -188, 5248, 160, 0, 160)
+
+[node name="NearRidge" type="Polygon2D" parent="Background"]
+color = Color(0.25098, 0.419608, 0.396078, 0.48)
+polygon = PackedVector2Array(0, -12, 288, -104, 576, -61, 896, -116, 1280, -32, 1632, -108, 1984, -30, 2272, -52, 2688, 6, 3024, -72, 3424, -23, 3840, -112, 4192, -40, 4512, 12, 4864, -18, 5152, 12, 5248, -28, 5248, 160, 0, 160)
+
+[node name="ArrivalTrunk" type="Polygon2D" parent="Background"]
+color = Color(0.14902, 0.219608, 0.180392, 0.55)
+polygon = PackedVector2Array(424, 0, 496, -118, 511, -309, 453, -457, 515, -447, 552, -369, 592, -526, 652, -512, 611, -328, 636, -177, 736, 0, 659, 0, 566, -107, 501, 0)
+
+[node name="ForestTrunkWest" type="Polygon2D" parent="Background"]
+color = Color(0.14902, 0.219608, 0.180392, 0.55)
+polygon = PackedVector2Array(658, 0, 754, -145, 776, -321, 716, -459, 784, -437, 823, -380, 866, -525, 955, -489, 892, -326, 925, -161, 1016, 0, 947, 0, 850, -109, 725, 0)
+
+[node name="ForestTrunkEast" type="Polygon2D" parent="Background"]
+color = Color(0.14902, 0.219608, 0.180392, 0.55)
+polygon = PackedVector2Array(1112, 32, 1174, -117, 1206, -278, 1148, -409, 1214, -384, 1245, -327, 1288, -502, 1352, -463, 1307, -263, 1328, -116, 1392, 64, 1330, 64, 1253, -63, 1190, 32)
+
+[node name="RefugeTrunk" type="Polygon2D" parent="Background"]
+color = Color(0.14902, 0.219608, 0.180392, 0.55)
+polygon = PackedVector2Array(3098, 64, 3240, -104, 3280, -251, 3256, -451, 3328, -512, 3346, -374, 3400, -522, 3472, -483, 3404, -252, 3444, -90, 3532, 64, 3476, 64, 3354, -94, 3220, 64)
+
+[node name="DistantMonolithA" type="Polygon2D" parent="Background"]
+color = Color(0.407843, 0.529412, 0.501961, 0.33)
+polygon = PackedVector2Array(4736, -180, 4762, -180, 4762, -55, 4736, -55)
+
+[node name="DistantMonolithB" type="Polygon2D" parent="Background"]
+color = Color(0.407843, 0.529412, 0.501961, 0.28)
+polygon = PackedVector2Array(4794, -146, 4810, -146, 4810, -60, 4794, -60)
+
+[node name="DistantMonolithC" type="Polygon2D" parent="Background"]
+color = Color(0.407843, 0.529412, 0.501961, 0.27)
+polygon = PackedVector2Array(5152, -203, 5182, -203, 5182, -91, 5152, -91)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="SolidTerrain" type="Node2D" parent="Terrain"]
+
+[node name="MainRoute" type="StaticBody2D" parent="Terrain/SolidTerrain"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/SolidTerrain/MainRoute"]
+polygon = PackedVector2Array(0, 0, 1088, 0, 1088, 32, 1344, 32, 1344, 64, 4672, 64, 4672, 96, 5248, 96, 5248, 320, 0, 320)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SolidTerrain/MainRoute"]
+color = Color(0.32549, 0.27451, 0.227451, 1)
+polygon = PackedVector2Array(0, 0, 1088, 0, 1088, 32, 1344, 32, 1344, 64, 4672, 64, 4672, 96, 5248, 96, 5248, 320, 0, 320)
+
+[node name="WalkableSurface" type="Polygon2D" parent="Terrain/SolidTerrain/MainRoute"]
+color = Color(0.454902, 0.513725, 0.352941, 1)
+polygon = PackedVector2Array(0, 0, 1088, 0, 1088, 32, 1344, 32, 1344, 64, 4672, 64, 4672, 96, 5248, 96, 5248, 108, 4660, 108, 4660, 76, 1332, 76, 1332, 44, 1076, 44, 1076, 12, 0, 12)
+
+[node name="LowerStratum" type="Polygon2D" parent="Terrain/SolidTerrain/MainRoute"]
+color = Color(0.219608, 0.176471, 0.14902, 1)
+polygon = PackedVector2Array(0, 126, 200, 152, 498, 126, 790, 152, 1088, 108, 1344, 162, 1712, 151, 2048, 174, 2448, 137, 2688, 164, 3072, 151, 3424, 177, 3712, 135, 4064, 169, 4416, 148, 4672, 182, 5032, 151, 5248, 178, 5248, 320, 0, 320)
+
+[node name="RuinBalcony" type="StaticBody2D" parent="Terrain/SolidTerrain"]
+position = Vector2(1536, -192)
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/SolidTerrain/RuinBalcony"]
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 32, 0, 32)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SolidTerrain/RuinBalcony"]
+color = Color(0.32549, 0.27451, 0.227451, 1)
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 32, 0, 32)
+
+[node name="WalkableSurface" type="Polygon2D" parent="Terrain/SolidTerrain/RuinBalcony"]
+color = Color(0.454902, 0.513725, 0.352941, 1)
+polygon = PackedVector2Array(0, 0, 512, 0, 512, 8, 0, 8)
+
+[node name="SecretGalleryFloor" type="StaticBody2D" parent="Terrain/SolidTerrain"]
+position = Vector2(3200, -192)
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/SolidTerrain/SecretGalleryFloor"]
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 32, 0, 32)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SolidTerrain/SecretGalleryFloor"]
+color = Color(0.32549, 0.27451, 0.227451, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 32, 0, 32)
+
+[node name="WalkableSurface" type="Polygon2D" parent="Terrain/SolidTerrain/SecretGalleryFloor"]
+color = Color(0.454902, 0.513725, 0.352941, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 8, 0, 8)
+
+[node name="CrawlspaceRootCeiling" type="StaticBody2D" parent="Terrain/SolidTerrain"]
+position = Vector2(3296, -352)
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/SolidTerrain/CrawlspaceRootCeiling"]
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SolidTerrain/CrawlspaceRootCeiling"]
+color = Color(0.32549, 0.27451, 0.227451, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="WalkableSurface" type="Polygon2D" parent="Terrain/SolidTerrain/CrawlspaceRootCeiling"]
+color = Color(0.454902, 0.513725, 0.352941, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 8, 0, 8)
+
+[node name="SanctuaryLintel" type="StaticBody2D" parent="Terrain/SolidTerrain"]
+position = Vector2(3712, -384)
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="Terrain/SolidTerrain/SanctuaryLintel"]
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 64, 0, 64)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SolidTerrain/SanctuaryLintel"]
+color = Color(0.32549, 0.27451, 0.227451, 1)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 64, 0, 64)
+
+[node name="WalkableSurface" type="Polygon2D" parent="Terrain/SolidTerrain/SanctuaryLintel"]
+color = Color(0.454902, 0.513725, 0.352941, 1)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 8, 0, 8)
+
+[node name="OneWayPlatforms" type="Node2D" parent="Terrain"]
+
+[node name="ForestRootWest" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(768, -64)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/ForestRootWest"]
+position = Vector2(80, 16)
+shape = SubResource("ledge_160")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/ForestRootWest"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/ForestRootWest"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 160, 8, 160, 32, 0, 32)
+
+[node name="ForestRootEast" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(1024, -64)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/ForestRootEast"]
+position = Vector2(80, 16)
+shape = SubResource("ledge_160")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/ForestRootEast"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 160, 0, 160, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/ForestRootEast"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 160, 8, 160, 32, 0, 32)
+
+[node name="RuinStepLower" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(1344, -32)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/RuinStepLower"]
+position = Vector2(64, 16)
+shape = SubResource("ledge_128")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/RuinStepLower"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/RuinStepLower"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 128, 8, 128, 32, 0, 32)
+
+[node name="RuinStepUpper" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(1440, -128)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/RuinStepUpper"]
+position = Vector2(64, 16)
+shape = SubResource("ledge_128")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/RuinStepUpper"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/RuinStepUpper"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 128, 8, 128, 32, 0, 32)
+
+[node name="GalleryStepLower" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(3008, -32)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/GalleryStepLower"]
+position = Vector2(64, 16)
+shape = SubResource("ledge_128")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/GalleryStepLower"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/GalleryStepLower"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 128, 8, 128, 32, 0, 32)
+
+[node name="GalleryStepUpper" type="StaticBody2D" parent="Terrain/OneWayPlatforms"]
+position = Vector2(3104, -128)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/OneWayPlatforms/GalleryStepUpper"]
+position = Vector2(64, 16)
+shape = SubResource("ledge_128")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="Terrain/OneWayPlatforms/GalleryStepUpper"]
+color = Color(0.580392, 0.678431, 0.654902, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
+
+[node name="Underside" type="Polygon2D" parent="Terrain/OneWayPlatforms/GalleryStepUpper"]
+color = Color(0.321569, 0.431373, 0.411765, 1)
+polygon = PackedVector2Array(0, 8, 128, 8, 128, 32, 0, 32)
+
+[node name="Structures" type="Node2D" parent="."]
+z_index = -10
+
+[node name="DestroyedPortalPlaceholder" type="Node2D" parent="Structures"]
+position = Vector2(160, 0)
+
+[node name="BrokenLeftPier" type="Polygon2D" parent="Structures/DestroyedPortalPlaceholder"]
+color = Color(0.25098, 0.419608, 0.396078, 1)
+polygon = PackedVector2Array(-80, 0, -96, -210, -79, -243, -44, -223, -31, -184, -47, 0)
+
+[node name="BrokenRightPier" type="Polygon2D" parent="Structures/DestroyedPortalPlaceholder"]
+color = Color(0.25098, 0.419608, 0.396078, 1)
+polygon = PackedVector2Array(36, 0, 44, -106, 58, -125, 73, -108, 90, -131, 97, 0)
+
+[node name="FallenLintel" type="Polygon2D" parent="Structures/DestroyedPortalPlaceholder"]
+color = Color(0.25098, 0.419608, 0.396078, 1)
+polygon = PackedVector2Array(-25, -8, -36, -42, 35, -69, 52, -53, 37, -16)
+
+[node name="LeftFragment" type="Polygon2D" parent="Structures/DestroyedPortalPlaceholder"]
+color = Color(0.501961, 0.47451, 0.415686, 1)
+polygon = PackedVector2Array(-120, 0, -126, -35, -102, -50, -82, -24, -88, 0)
+
+[node name="RightFragment" type="Polygon2D" parent="Structures/DestroyedPortalPlaceholder"]
+color = Color(0.501961, 0.47451, 0.415686, 1)
+polygon = PackedVector2Array(82, 0, 104, -44, 125, -33, 137, 0)
+
+[node name="AncientRuinsBackdrops" type="Node2D" parent="Structures"]
+
+[node name="SplitMonolith" type="Polygon2D" parent="Structures/AncientRuinsBackdrops"]
+color = Color(0.501961, 0.47451, 0.415686, 0.76)
+polygon = PackedVector2Array(1260, 32, 1281, -193, 1310, -256, 1364, -242, 1368, -139, 1355, -121, 1374, -103, 1388, 64)
+
+[node name="BrokenWall" type="Polygon2D" parent="Structures/AncientRuinsBackdrops"]
+color = Color(0.501961, 0.47451, 0.415686, 0.62)
+polygon = PackedVector2Array(1504, 64, 1504, -48, 1568, -48, 1568, -80, 1632, -80, 1632, -48, 1700, -48, 1700, 64)
+
+[node name="BalconyPiers" type="Polygon2D" parent="Structures/AncientRuinsBackdrops"]
+color = Color(0.501961, 0.47451, 0.415686, 0.66)
+polygon = PackedVector2Array(1552, 64, 1552, -176, 1976, -176, 1976, 64, 1936, 64, 1936, -136, 1592, -136, 1592, 64)
+
+[node name="RuinArch" type="Polygon2D" parent="Structures/AncientRuinsBackdrops"]
+color = Color(0.501961, 0.47451, 0.415686, 0.78)
+polygon = PackedVector2Array(1848, -192, 1848, -347, 1880, -400, 1920, -416, 1976, -416, 2016, -390, 2048, -348, 2048, -192, 2016, -192, 2016, -343, 1984, -376, 1912, -376, 1880, -343, 1880, -192)
+
+[node name="FracturedPillar" type="Polygon2D" parent="Structures/AncientRuinsBackdrops"]
+color = Color(0.501961, 0.47451, 0.415686, 0.6)
+polygon = PackedVector2Array(2112, 64, 2112, -128, 2136, -162, 2176, -147, 2176, 64)
+
+[node name="SecretGalleryBackdrop" type="Node2D" parent="Structures"]
+
+[node name="RootArch" type="Polygon2D" parent="Structures/SecretGalleryBackdrop"]
+color = Color(0.270588, 0.337255, 0.25098, 1)
+polygon = PackedVector2Array(3184, -188, 3216, -248, 3264, -278, 3296, -348, 3424, -348, 3456, -276, 3520, -248, 3536, -188, 3496, -188, 3464, -241, 3424, -256, 3296, -256, 3256, -240, 3220, -188)
+
+[node name="StonePanel" type="Polygon2D" parent="Structures/SecretGalleryBackdrop"]
+color = Color(0.501961, 0.47451, 0.415686, 0.72)
+polygon = PackedVector2Array(3424, -192, 3424, -240, 3440, -285, 3488, -285, 3504, -240, 3504, -192)
+
+[node name="AbandonedCamp" type="Node2D" parent="Structures"]
+
+[node name="LeanTo" type="Polygon2D" parent="Structures/AbandonedCamp"]
+color = Color(0.729412, 0.564706, 0.333333, 0.7)
+polygon = PackedVector2Array(3520, 64, 3552, -38, 3600, -71, 3648, -38, 3680, 64, 3654, 64, 3616, -16, 3584, -16, 3546, 64)
+
+[node name="FireRing" type="Polygon2D" parent="Structures/AbandonedCamp"]
+color = Color(0.729412, 0.564706, 0.333333, 1)
+polygon = PackedVector2Array(3568, 56, 3584, 36, 3616, 36, 3632, 56, 3616, 63, 3584, 63)
+
+[node name="SanctuaryMegaliths" type="Node2D" parent="Structures"]
+
+[node name="GatewayPiers" type="Polygon2D" parent="Structures/SanctuaryMegaliths"]
+color = Color(0.501961, 0.47451, 0.415686, 1)
+polygon = PackedVector2Array(3696, 64, 3696, -387, 3728, -420, 3856, -420, 3890, -388, 3890, 64, 3840, 64, 3840, -320, 3748, -320, 3748, 64)
+
+[node name="GuardianArch" type="Polygon2D" parent="Structures/SanctuaryMegaliths"]
+color = Color(0.501961, 0.47451, 0.415686, 0.82)
+polygon = PackedVector2Array(3904, 64, 3904, -274, 3968, -398, 4032, -464, 4256, -464, 4336, -404, 4416, -276, 4416, 64, 4352, 64, 4352, -244, 4296, -346, 4232, -396, 4056, -396, 3992, -350, 3968, -246, 3968, 64)
+
+[node name="SanctuaryFarPier" type="Polygon2D" parent="Structures/SanctuaryMegaliths"]
+color = Color(0.501961, 0.47451, 0.415686, 0.72)
+polygon = PackedVector2Array(4480, 64, 4480, -195, 4512, -233, 4558, -205, 4558, 64)
+
+[node name="OverlookLookoutStones" type="Node2D" parent="Structures"]
+
+[node name="LowParapetRemnant" type="Polygon2D" parent="Structures/OverlookLookoutStones"]
+color = Color(0.501961, 0.47451, 0.415686, 0.6)
+polygon = PackedVector2Array(4784, 96, 4784, 69, 4830, 53, 4904, 64, 4904, 96)
+
+[node name="StandingStone" type="Polygon2D" parent="Structures/OverlookLookoutStones"]
+color = Color(0.501961, 0.47451, 0.415686, 0.8)
+polygon = PackedVector2Array(5032, 96, 5032, -29, 5060, -65, 5096, -44, 5096, 96)
+
+[node name="PhysicalBounds" type="Node2D" parent="."]
+
+[node name="WestWall" type="StaticBody2D" parent="PhysicalBounds"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="PhysicalBounds/WestWall"]
+polygon = PackedVector2Array(0, -640, 32, -640, 32, 320, 0, 320)
+
+[node name="Visual" type="Polygon2D" parent="PhysicalBounds/WestWall"]
+color = Color(0.14902, 0.219608, 0.180392, 1)
+polygon = PackedVector2Array(0, -640, 32, -640, 32, 320, 0, 320)
+
+[node name="EastWall" type="StaticBody2D" parent="PhysicalBounds"]
+collision_mask = 0
+
+[node name="Collision" type="CollisionPolygon2D" parent="PhysicalBounds/EastWall"]
+polygon = PackedVector2Array(5216, -640, 5248, -640, 5248, 320, 5216, 320)
+
+[node name="Visual" type="Polygon2D" parent="PhysicalBounds/EastWall"]
+color = Color(0.14902, 0.219608, 0.180392, 1)
+polygon = PackedVector2Array(5216, -640, 5248, -640, 5248, 320, 5216, 320)
+
+[node name="Regions" type="Node2D" parent="."]
+
+[node name="Arrival" type="Marker2D" parent="Regions"]
+position = Vector2(0, 0)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/Arrival"]
+position = Vector2(448, 0)
+
+[node name="InitialClearing" type="Marker2D" parent="Regions"]
+position = Vector2(448, 0)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/InitialClearing"]
+position = Vector2(320, 0)
+
+[node name="Forest" type="Marker2D" parent="Regions"]
+position = Vector2(768, 0)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/Forest"]
+position = Vector2(640, 64)
+
+[node name="AncientRuins" type="Marker2D" parent="Regions"]
+position = Vector2(1408, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/AncientRuins"]
+position = Vector2(256, 0)
+
+[node name="Hazards" type="Marker2D" parent="Regions"]
+position = Vector2(1664, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/Hazards"]
+position = Vector2(512, 0)
+
+[node name="FirstEncounter" type="Marker2D" parent="Regions"]
+position = Vector2(2176, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/FirstEncounter"]
+position = Vector2(896, 0)
+
+[node name="OptionalExploration" type="Marker2D" parent="Regions"]
+position = Vector2(3072, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/OptionalExploration"]
+position = Vector2(384, 0)
+
+[node name="RestArea" type="Marker2D" parent="Regions"]
+position = Vector2(3456, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/RestArea"]
+position = Vector2(256, 0)
+
+[node name="Sanctuary" type="Marker2D" parent="Regions"]
+position = Vector2(3712, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/Sanctuary"]
+position = Vector2(896, 0)
+
+[node name="FinalOverlook" type="Marker2D" parent="Regions"]
+position = Vector2(4608, 64)
+
+[node name="EndOfRegion" type="Marker2D" parent="Regions/FinalOverlook"]
+position = Vector2(640, 32)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(320, 0)
+
+[node name="DestroyedPortal" type="Marker2D" parent="Markers"]
+position = Vector2(160, 0)
+
+[node name="ForestEntrance" type="Marker2D" parent="Markers"]
+position = Vector2(768, 0)
+
+[node name="FirstPlatformSection" type="Marker2D" parent="Markers"]
+position = Vector2(768, -64)
+
+[node name="FirstHazard" type="Marker2D" parent="Markers"]
+position = Vector2(1760, -192)
+
+[node name="FirstEnemyEncounter" type="Marker2D" parent="Markers"]
+position = Vector2(2624, 64)
+
+[node name="SecretEntrance" type="Marker2D" parent="Markers"]
+position = Vector2(3264, -192)
+
+[node name="SecretDiscovery" type="Marker2D" parent="Markers"]
+position = Vector2(3472, -240)
+
+[node name="RestArea" type="Marker2D" parent="Markers"]
+position = Vector2(3488, 64)
+
+[node name="FutureCheckpoint" type="Marker2D" parent="Markers"]
+position = Vector2(3584, 64)
+
+[node name="SanctuaryEntrance" type="Marker2D" parent="Markers"]
+position = Vector2(3712, 64)
+
+[node name="FutureGuardianSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(4160, 64)
+
+[node name="FinalOverlook" type="Marker2D" parent="Markers"]
+position = Vector2(4928, 96)
+
+[node name="FutureRegionExit" type="Marker2D" parent="Markers"]
+position = Vector2(5152, 96)
+
+[node name="LocationCues" type="Node2D" parent="."]
+z_index = -5
+
+[node name="SecretVestige" type="Polygon2D" parent="LocationCues"]
+color = Color(0.47451, 0.423529, 0.611765, 1)
+polygon = PackedVector2Array(3472, -262, 3486, -240, 3472, -218, 3458, -240)
+
+[node name="ExitNotch" type="Polygon2D" parent="LocationCues"]
+color = Color(0.729412, 0.564706, 0.333333, 1)
+polygon = PackedVector2Array(5136, 74, 5152, 50, 5168, 74, 5152, 63)
+
+[node name="Hazards" type="Node2D" parent="."]
+z_index = 1
+
+[node name="SpikeBedWarning" type="Polygon2D" parent="Hazards"]
+color = Color(0.713725, 0.352941, 0.282353, 1)
+polygon = PackedVector2Array(1696, -192, 1824, -192, 1824, -184, 1696, -184)
+
+[node name="SpikeTrap" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector2(1760, -192)
+
+[node name="Enemies" type="Node2D" parent="."]
+z_index = 2
+
+[node name="TreeEnemy" parent="Enemies" instance=ExtResource("tree")]
+position = Vector2(2624, 64)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(320, 0)
+z_index = 3
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target", "target_health")]
+process_physics_priority = 10
+position = Vector2(640, -120)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+script = ExtResource("camera")
+target = NodePath("../Player")
+target_health = NodePath("../Player/Health")
+dead_zone_half_size = Vector2(240, 160)
+level_bounds = Rect2(0, -640, 5248, 960)
+
+[node name="HUD" parent="." node_paths=PackedStringArray("health", "stamina") instance=ExtResource("hud")]
+health = NodePath("../Player/Health")
+stamina = NodePath("../Player/Stamina")

@@ -3,7 +3,7 @@
 **Última atualização:** 10/12/2026\
 **Motor:** Godot 4.x  
 **Técnica:** animação 2D quadro a quadro (Frame-by-frame)  
-**Estado geral:** Em desenvolvimento — especificações da primeira fase consolidadas\
+**Estado geral:** Em desenvolvimento — blockout de Elyndor v1.0 implementado, validação jogável pendente\
 **Objetivo:** desenvolver um jogo 2D com um personagem capaz de andar, pular, agachar e atacar, com animações detalhadas, naturais e consistentes. O escopo inicial permanece em uma fase jogável, com possibilidade de uma segunda fase.
 
 ## Documentação obrigatória
@@ -163,7 +163,7 @@ A vida pisca em branco ao sofrer dano, mostra a perda temporariamente em cinza, 
 
 ## Fase 03 — Primeira fase do jogo
 
-**Estado** — Direção artística, arte conceitual e consolidação técnica concluídas. Próxima etapa de cenário: blockout.
+**Estado** — Direção artística, arte conceitual, consolidação técnica e montagem provisória concluídas. Aguardando validação manual do blockout.
 
 ### Levantamento para cenários e tilesets v1.0
 
@@ -184,7 +184,8 @@ Proposta técnica de `TileMapLayer` e `TileSet` com atlas sem perdas, 47 máscar
 
 - [x] Definir a identidade da primeira fase e aprovar sua direção artística e referência principal.
 - [x] Consolidar as especificações de ambiente, tilesets e percurso.
-- [ ] Construir e validar o blockout da primeira fase.
+- [x] Construir o blockout da primeira fase e fazer a revisão estática.
+- [ ] Validar o blockout manualmente em jogo e avaliar a aprovação.
 - [ ] Criar o cenário e os recursos visuais essenciais.
 - [ ] Construir o percurso, plataformas e obstáculos necessários.
 - [ ] Definir e implementar apenas os desafios necessários ao objetivo da fase.
@@ -192,6 +193,12 @@ Proposta técnica de `TileMapLayer` e `TileSet` com atlas sem perdas, 47 máscar
 - [ ] Testar a fase completa, do início ao fim.
 
 **Critério de saída:** uma fase curta, funcional e jogável, com o personagem e as mecânicas já aprovados.
+
+### Blockout de Elyndor v1.0 — 10/12/2026
+
+Cena independente em `res://maps/elyndor/elyndor_blockout_v01.tscn`, com 5248 × 960 u, grade de 32 × 32 u e vista de 1280 × 720 u no zoom de 0,5×. O percurso vai da clareira do portal destruído ao mirante por chão contínuo, com raízes one-way, varanda opcional com espinhos, arena da árvore, galeria agachada, refúgio e santuário. A cena reutiliza protagonista, animações, movimentação, combate, vida, stamina, HUD, câmera, árvore humanoide e armadilha de espinhos.
+
+A cena foi carregada no editor Godot 4.7.2 para revisão estática. Permanecem pendentes a travessia manual, a leitura da câmera, a passagem sem stamina, as folgas, a patrulha, o combate, o ritmo e a aprovação. O guardião, o checkpoint e a conexão regional têm posições reservadas. [BLOCKOUT_SPEC.md](BLOCKOUT_SPEC.md)
 
 ## Fase 04 — Segunda fase (opcional)
 
@@ -220,7 +227,7 @@ Os oito erros identificados nas animações experimentais permanecem pendentes d
 
 ## Próximo passo
 
-**Fase 03 — Construir e validar o blockout da primeira fase de Elyndor.** Usar o [plano e os requisitos do blockout](LEVEL_DESIGN_SPEC.md#requisitos-da-próxima-etapa).
+**Fase 03 — Validar manualmente o blockout v1.0 de Elyndor.** Abrir a cena independente, executar com **F6** e registrar observações no [checklist do blockout](BLOCKOUT_SPEC.md#checklist-para-validação-manual).
 
 ### Histórico e verificações pendentes do protótipo
 
