@@ -1,0 +1,129 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/idle/bark_stalker_idle_001.png" id="idle_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/idle/bark_stalker_idle_002.png" id="idle_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/idle/bark_stalker_idle_003.png" id="idle_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/idle/bark_stalker_idle_004.png" id="idle_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_001.png" id="walk_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_002.png" id="walk_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_003.png" id="walk_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_004.png" id="walk_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_005.png" id="walk_005"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_006.png" id="walk_006"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_007.png" id="walk_007"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/walk/bark_stalker_walk_008.png" id="walk_008"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_001.png" id="run_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_002.png" id="run_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_003.png" id="run_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_004.png" id="run_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_005.png" id="run_005"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_006.png" id="run_006"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_007.png" id="run_007"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/run/bark_stalker_run_008.png" id="run_008"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_telegraph/bark_stalker_attack_telegraph_001.png" id="attack_telegraph_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_telegraph/bark_stalker_attack_telegraph_002.png" id="attack_telegraph_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_telegraph/bark_stalker_attack_telegraph_003.png" id="attack_telegraph_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_telegraph/bark_stalker_attack_telegraph_004.png" id="attack_telegraph_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_001.png" id="attack_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_002.png" id="attack_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_003.png" id="attack_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_004.png" id="attack_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_005.png" id="attack_005"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack/bark_stalker_attack_006.png" id="attack_006"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_recovery/bark_stalker_attack_recovery_001.png" id="attack_recovery_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_recovery/bark_stalker_attack_recovery_002.png" id="attack_recovery_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_recovery/bark_stalker_attack_recovery_003.png" id="attack_recovery_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/attack_recovery/bark_stalker_attack_recovery_004.png" id="attack_recovery_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/hurt/bark_stalker_hurt_001.png" id="hurt_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/hurt/bark_stalker_hurt_002.png" id="hurt_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/hurt/bark_stalker_hurt_003.png" id="hurt_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/hurt/bark_stalker_hurt_004.png" id="hurt_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_001.png" id="death_001"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_002.png" id="death_002"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_003.png" id="death_003"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_004.png" id="death_004"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_005.png" id="death_005"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_006.png" id="death_006"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_007.png" id="death_007"]
+[ext_resource type="Texture2D" path="res://sprites/bark_stalker/death/bark_stalker_death_008.png" id="death_008"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("idle_001")},
+{"duration": 1.0, "texture": ExtResource("idle_002")},
+{"duration": 1.0, "texture": ExtResource("idle_003")},
+{"duration": 1.0, "texture": ExtResource("idle_004")}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("walk_001")},
+{"duration": 1.0, "texture": ExtResource("walk_002")},
+{"duration": 1.0, "texture": ExtResource("walk_003")},
+{"duration": 1.0, "texture": ExtResource("walk_004")},
+{"duration": 1.0, "texture": ExtResource("walk_005")},
+{"duration": 1.0, "texture": ExtResource("walk_006")},
+{"duration": 1.0, "texture": ExtResource("walk_007")},
+{"duration": 1.0, "texture": ExtResource("walk_008")}],
+"loop": true,
+"name": &"walk",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("run_001")},
+{"duration": 1.0, "texture": ExtResource("run_002")},
+{"duration": 1.0, "texture": ExtResource("run_003")},
+{"duration": 1.0, "texture": ExtResource("run_004")},
+{"duration": 1.0, "texture": ExtResource("run_005")},
+{"duration": 1.0, "texture": ExtResource("run_006")},
+{"duration": 1.0, "texture": ExtResource("run_007")},
+{"duration": 1.0, "texture": ExtResource("run_008")}],
+"loop": true,
+"name": &"run",
+"speed": 15.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("attack_telegraph_001")},
+{"duration": 1.0, "texture": ExtResource("attack_telegraph_002")},
+{"duration": 1.0, "texture": ExtResource("attack_telegraph_003")},
+{"duration": 1.0, "texture": ExtResource("attack_telegraph_004")}],
+"loop": false,
+"name": &"attack_telegraph",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("attack_001")},
+{"duration": 1.0, "texture": ExtResource("attack_002")},
+{"duration": 1.0, "texture": ExtResource("attack_003")},
+{"duration": 1.0, "texture": ExtResource("attack_004")},
+{"duration": 1.0, "texture": ExtResource("attack_005")},
+{"duration": 1.0, "texture": ExtResource("attack_006")}],
+"loop": false,
+"name": &"attack",
+"speed": 16.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("attack_recovery_001")},
+{"duration": 1.0, "texture": ExtResource("attack_recovery_002")},
+{"duration": 1.0, "texture": ExtResource("attack_recovery_003")},
+{"duration": 1.0, "texture": ExtResource("attack_recovery_004")}],
+"loop": false,
+"name": &"attack_recovery",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("hurt_001")},
+{"duration": 1.0, "texture": ExtResource("hurt_002")},
+{"duration": 1.0, "texture": ExtResource("hurt_003")},
+{"duration": 1.0, "texture": ExtResource("hurt_004")}],
+"loop": false,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("death_001")},
+{"duration": 1.0, "texture": ExtResource("death_002")},
+{"duration": 1.0, "texture": ExtResource("death_003")},
+{"duration": 1.0, "texture": ExtResource("death_004")},
+{"duration": 1.0, "texture": ExtResource("death_005")},
+{"duration": 1.0, "texture": ExtResource("death_006")},
+{"duration": 1.0, "texture": ExtResource("death_007")},
+{"duration": 1.0, "texture": ExtResource("death_008")}],
+"loop": false,
+"name": &"death",
+"speed": 9.0
+}]

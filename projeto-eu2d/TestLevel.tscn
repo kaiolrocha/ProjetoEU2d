@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://da4gy6wabryii" path="res://Player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://spike_trap.tscn" id="spike_trap"]
 [ext_resource type="PackedScene" path="res://tree_enemy.tscn" id="tree_enemy"]
+[ext_resource type="PackedScene" path="res://bark_stalker.tscn" id="bark_stalker"]
 
 [sub_resource type="RectangleShape2D" id="ground"]
 size = Vector2(2400, 80)
@@ -79,3 +80,6 @@ position = Vector2(-180, 0)
 
 [node name="TreeEnemy" parent="." unique_id=2020690173 instance=ExtResource("tree_enemy")]
 position = Vector2(740, 0)
+
+[node name="BarkStalker" parent="." instance=ExtResource("bark_stalker")]
+position = Vector2(-680, 0)
