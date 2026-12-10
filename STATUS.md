@@ -123,7 +123,7 @@ A Camera2D existente segue o jogador com zoom de 0,5×, zona morta nos dois eixo
 
 **Verificação.** A Godot 4.7.2 concluiu a importação e abriu a cena principal sem erros no ensaio sem interface. Na sessão gráfica independente, o enquadramento mostrou o protagonista, alvos e plataformas. F11 entrou em tela cheia e restaurou tamanho e posição, com a partida em andamento. Uma janela aberta em 1000 × 650 exibiu a área útil de 640 × 360 centralizada, com barras nos quatro lados. A matriz de resolução de [DISPLAY_SPEC.md](DISPLAY_SPEC.md) registra os múltiplos esperados. A cobertura manual de outros monitores, do redimensionamento até o mínimo e do enquadramento durante morte e respawn segue pendente.
 
-**Próximos passos.** Durante a produção do primeiro mapa, conferir os limites com a geometria jogável e revisar o enquadramento em saltos, quedas e combate. Durante a produção do HUD, validar as molduras propostas em cenários claros e escuros e conectar a barra de vida ao sinal `health_changed`.
+**Próximos passos.** Durante a produção do primeiro mapa, conferir os limites com a geometria jogável e revisar o enquadramento em saltos, quedas e combate.
 
 **Arquivos criados.** `DISPLAY_SPEC.md`, `UI_SPEC.md`, `projeto-eu2d/display/display_settings.gd`, `projeto-eu2d/display/follow_camera.gd`, seus metadados `.gd.uid` e `projeto-eu2d/ui/hud.tscn`.
 
@@ -147,7 +147,15 @@ O controlador cobra corrida durante o deslocamento ativo e usa a frenagem existe
 
 **Verificação.** A Godot 4.7.2 importou o componente e executou a cena principal em modo sem interface e em janela independente. A conferência em jogo do saldo e das temporizações de esgotamento, combo e regeneração segue pendente.
 
-**Próxima etapa.** Produzir e implementar o HUD definitivo, conectar a barra de stamina aos sinais documentados e avaliar o balanceamento em jogo.
+**Próxima etapa.** Avaliar o balanceamento em jogo com o HUD gráfico.
+
+### HUD gráfico do protagonista v1.0
+
+Implementado em 09/12/2026 em `projeto-eu2d/ui/hud.tscn` e integrado ao cenário existente. O HUD usa dois recortes da arte `novos-movimentos/HUD-vida-stamina.png`, com molduras estáticas, canaletas vazias e preenchimentos independentes. A vida vermelha mede 112 × 16 px lógicos e a stamina verde mede 86 × 10 px. As duas barras mantêm a margem de 12 px no canto superior esquerdo.
+
+A vida pisca em branco ao sofrer dano, mostra a perda temporariamente em cinza, suaviza a cura com um brilho e pulsa em vermelho quando a vida ainda é positiva e está em 20% ou menos. A stamina acompanha o saldo real com redução rápida, retorno progressivo e pulso ao zerar. Tentativas recusadas por saldo insuficiente carecem de sinal no componente atual. O respawn restaura a apresentação dos saldos e cancela os efeitos em andamento. Os tempos, cores, opacidades e o limiar de vida crítica ficam disponíveis nos grupos **Health** e **Stamina** do Inspector. [UI_SPEC.md](UI_SPEC.md)
+
+**Verificação.** A Godot 4.7.2 importou os recursos e executou verificações na cena existente em modo sem interface e em janela independente com Forward+ e D3D12. Foram conferidos dano consecutivo, cura, vida crítica no limiar de 20%, gasto e recuperação de stamina, esgotamento por corrida e por gasto integral em um golpe, e sincronização após morte e respawn. As capturas mostraram o HUD na área útil de 1280 × 720 e de 1000 × 562, sobre fundos claro e escuro.
 
 ## Fase 03 — Primeira fase do jogo
 

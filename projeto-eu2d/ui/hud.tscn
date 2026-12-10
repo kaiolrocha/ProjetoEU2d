@@ -1,9 +1,21 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://ui/hud.gd" id="hud"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/health_frame.png" id="health_frame"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/health_track.png" id="health_track"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/health_fill.png" id="health_fill"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/health_mask.png" id="health_mask"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/stamina_frame.png" id="stamina_frame"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/stamina_track.png" id="stamina_track"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/stamina_fill.png" id="stamina_fill"]
+[ext_resource type="Texture2D" path="res://ui/hud/textures/stamina_mask.png" id="stamina_mask"]
+
 [node name="HUD" type="CanvasLayer"]
 layer = 10
+script = ExtResource("hud")
 
 [node name="Root" type="Control" parent="."]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,3 +43,130 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 3
+
+[node name="Health" type="Control" parent="Root/SafeArea/Vitals"]
+custom_minimum_size = Vector2(112, 16)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Track" type="TextureRect" parent="Root/SafeArea/Vitals/Health"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 12.0
+mouse_filter = 2
+texture = ExtResource("health_track")
+
+[node name="Frame" type="TextureRect" parent="Root/SafeArea/Vitals/Health"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 112.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("health_frame")
+
+[node name="DamageTrail" type="TextureProgressBar" parent="Root/SafeArea/Vitals/Health"]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 12.0
+mouse_filter = 2
+max_value = 102.0
+step = 1.0
+value = 0.0
+texture_progress = ExtResource("health_mask")
+
+[node name="HealthFill" type="TextureProgressBar" parent="Root/SafeArea/Vitals/Health"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 12.0
+mouse_filter = 2
+max_value = 102.0
+step = 1.0
+value = 102.0
+texture_progress = ExtResource("health_fill")
+
+[node name="HealingGlow" type="TextureProgressBar" parent="Root/SafeArea/Vitals/Health"]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 12.0
+mouse_filter = 2
+max_value = 102.0
+step = 1.0
+value = 0.0
+texture_progress = ExtResource("health_mask")
+
+[node name="DamageFlash" type="TextureProgressBar" parent="Root/SafeArea/Vitals/Health"]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 12.0
+mouse_filter = 2
+max_value = 102.0
+step = 1.0
+value = 0.0
+texture_progress = ExtResource("health_mask")
+
+[node name="Stamina" type="Control" parent="Root/SafeArea/Vitals"]
+custom_minimum_size = Vector2(86, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="Track" type="TextureRect" parent="Root/SafeArea/Vitals/Stamina"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 83.0
+offset_bottom = 7.0
+mouse_filter = 2
+texture = ExtResource("stamina_track")
+
+[node name="Frame" type="TextureRect" parent="Root/SafeArea/Vitals/Stamina"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 86.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = ExtResource("stamina_frame")
+
+[node name="StaminaPulse" type="TextureRect" parent="Root/SafeArea/Vitals/Stamina"]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 83.0
+offset_bottom = 7.0
+mouse_filter = 2
+texture = ExtResource("stamina_mask")
+
+[node name="StaminaFill" type="TextureProgressBar" parent="Root/SafeArea/Vitals/Stamina"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 83.0
+offset_bottom = 7.0
+mouse_filter = 2
+max_value = 79.0
+step = 1.0
+value = 79.0
+texture_progress = ExtResource("stamina_fill")
