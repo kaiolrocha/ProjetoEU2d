@@ -1,0 +1,533 @@
+extends CharacterBody2D
+
+signal attack_hit(target: Node, damage: int, attack: StringName)
+
+const RUN_STATES := ["run_start", "run", "run_stop"]
+const ATTACK_STATES := ["attack_1", "attack_2"]
+const NORMALIZED_SPRITE_STATES := [
+	"idle", "walk", "run_start", "run", "run_stop",
+	"jump_start", "jump_rise", "jump_apex", "jump_fall", "land",
+	"crouch_enter", "crouch_idle", "crouch_walk", "crouch_exit",
+	"attack_1", "attack_2", "hurt", "death", "death_2",
+]
+const RUN_START_DURATION := 4.0 / 16.0
+const RUN_STOP_DURATION := 4.0 / 8.0
+const RUN_FRAME_DURATION := 1.0 / 16.0
+
+@export var speed: float = 200.0
+@export var run_speed: float = 400.0
+@export_range(0.0, 1.0, 0.01) var crouch_speed_ratio: float = 0.45
+@export_range(38.0, 168.0, 1.0, "suffix:px") var crouch_collision_height: float = 106.0
+@export var jump_velocity: float = -520.0
+@export_range(0.0, 200.0, 1.0, "suffix:px/s") var jump_apex_speed_margin: float = 80.0
+
+@export_group("Attack")
+## These ranges use zero-based, inclusive indexes into SpriteFrames.
+@export var combo_frames := Vector2i(3, 7)
+@export var impact_frames := Vector2i(3, 4)
+@export var attack_1_damage: int = 10
+@export var attack_2_damage: int = 15
+
+@export_group("Damage Reaction")
+@export_range(0.0, 1000.0, 1.0, "or_greater", "suffix:px/s") var knockback_speed: float = 180.0
+@export var knockback_vertical: float = 0.0
+@export_range(1.0, 2000.0, 1.0, "or_greater", "suffix:px/s²") var knockback_deceleration: float = 900.0
+@export_range(0.0, 1.0, 0.01) var fatal_knockback_multiplier: float = 0.75
+
+@export_group("Respawn")
+@export var auto_respawn := true
+@export_range(0.0, 10.0, 0.05, "or_greater", "suffix:s") var respawn_delay: float = 2.0
+@export_range(0.01, 1.0, 0.01) var respawn_health_ratio: float = 1.0
+## Vertical distance below the spawn point that triggers recovery from a fall.
+@export_range(1.0, 3000.0, 1.0, "or_greater", "suffix:px") var fall_respawn_distance: float = 1000.0
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var legacy_sprite_position := sprite.position
+@onready var legacy_sprite_scale := sprite.scale
+@onready var legacy_sprite_offset := sprite.offset
+@onready var body_collision: CollisionShape2D = $CollisionShape2D
+@onready var standing_shape := body_collision.shape as CapsuleShape2D
+@onready var standing_center_y := body_collision.position.y
+@onready var attack_hitbox: Area2D = $AttackHitbox
+@onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
+@onready var attack_hitbox_right_x := attack_hitbox.position.x
+@onready var health: CombatHealth = $Health
+@onready var hurtbox: CombatHurtbox = $Hurtbox
+@onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var standing_hurtbox := hurtbox_collision.shape as CapsuleShape2D
+@onready var hurtbox_center_y := hurtbox_collision.position.y
+@onready var initial_collision_layer := collision_layer
+@onready var initial_flip_h := sprite.flip_h
+
+## Set a new world-space position here when a spawn system is added.
+var respawn_position: Vector2
+
+var current_state := ""
+var ground_locomotion_state := "idle"
+var attack_requested := false
+var combo_buffered := false
+var attack_finished := false
+var attack_hitbox_active := false
+var hit_targets: Dictionary[int, bool] = {}
+var run_start_direction := 0.0
+var run_transition_remaining := 0.0
+var run_transition_finished := false
+var run_stop_contact_remaining := -1.0
+var slowing_to_walk := false
+var crouched := false
+var crouch_transition_backwards := false
+var crouched_shape: CapsuleShape2D
+var stand_clearance := PhysicsShapeQueryParameters2D.new()
+var crouched_hurtbox: CapsuleShape2D
+var fallen_shape: CapsuleShape2D
+var spawn_clearance := PhysicsShapeQueryParameters2D.new()
+var death_animation := ""
+var death_visual_finished := false
+var respawn_remaining := 0.0
+var respawn_requested := false
+
+func _ready() -> void:
+	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_sync_attack_hitbox)
+	attack_hitbox.area_entered.connect(_on_attack_area_entered)
+	crouched_shape = standing_shape.duplicate() as CapsuleShape2D
+	crouched_shape.height = clampf(crouch_collision_height, standing_shape.radius * 2.0, standing_shape.height)
+	# The upper capsule shares the standing capsule's top and covers the entire added region.
+	var standing_top := standing_shape.duplicate() as CapsuleShape2D
+	standing_top.height = standing_shape.height - crouched_shape.height + standing_shape.radius * 2.0
+	stand_clearance.shape = standing_top
+	stand_clearance.exclude = [get_rid()]
+	crouched_hurtbox = standing_hurtbox.duplicate() as CapsuleShape2D
+	crouched_hurtbox.height = minf(crouched_shape.height, standing_hurtbox.height)
+	fallen_shape = standing_shape.duplicate() as CapsuleShape2D
+	fallen_shape.height = standing_shape.radius * 2.0
+	spawn_clearance.shape = standing_shape
+	spawn_clearance.exclude = [get_rid()]
+	respawn_position = global_position
+	health.damage_received.connect(_on_damage_received)
+	if health.is_dead():
+		_begin_death(0.0, -1.0 if sprite.flip_h else 1.0)
+	else:
+		_play_state("idle")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not death_animation.is_empty() or current_state == "hurt" or not event.is_action_pressed(&"attack"):
+		return
+	if current_state == "attack_1":
+		# Read the displayed frame at the press, including the final combo frame.
+		var inside_combo_window := sprite.frame >= combo_frames.x and sprite.frame <= combo_frames.y
+		if inside_combo_window and sprite.is_playing() and is_on_floor():
+			combo_buffered = true
+		return
+	var recovering := current_state in ["land", "crouch_enter", "crouch_exit"] and sprite.is_playing()
+	if current_state not in ["attack_2", "jump_start"] and not recovering and not crouched and is_on_floor():
+		attack_requested = true
+
+func _physics_process(delta: float) -> void:
+	var grounded_before := is_on_floor()
+	var wants_attack := attack_requested
+	attack_requested = false
+	if not grounded_before:
+		velocity += get_gravity() * delta
+
+	if not death_animation.is_empty():
+		_step_death(delta)
+		return
+	if current_state == "hurt":
+		if sprite.is_playing():
+			_step_knockback(delta)
+			return
+		if not grounded_before:
+			_play_state(_air_state(true))
+
+	if current_state in ATTACK_STATES:
+		if not grounded_before:
+			_play_state(_air_state(false))
+		elif not attack_finished:
+			_step_attack(delta)
+			return
+		elif current_state == "attack_1" and combo_buffered:
+			_play_state("attack_2")
+			_step_attack(delta)
+			return
+
+	# Godot stops playback at the end of the final non-looping frame.
+	var preparing_jump := grounded_before and current_state == "jump_start"
+	var jumping := preparing_jump and not sprite.is_playing()
+	var direction := Input.get_axis("move_left", "move_right")
+	var recovering := current_state == "land" and sprite.is_playing()
+	var crouch_active := crouched
+	if grounded_before and not preparing_jump and not recovering:
+		crouch_active = _update_crouch(Input.is_action_pressed("crouch"), direction)
+	if grounded_before and not preparing_jump and not crouch_active and Input.is_action_just_pressed("jump"):
+		_play_state("jump_start")
+		preparing_jump = true
+		recovering = false
+
+	if wants_attack and grounded_before and not preparing_jump and not recovering and not crouch_active:
+		ground_locomotion_state = "idle"
+		run_stop_contact_remaining = -1.0
+		slowing_to_walk = false
+		_play_state("attack_1")
+		_step_attack(delta)
+		return
+
+	if jumping:
+		velocity.y = jump_velocity
+
+	if grounded_before and not jumping and not crouch_active:
+		ground_locomotion_state = _update_ground_locomotion(direction, Input.is_action_pressed("run"), delta)
+	else:
+		if crouch_active:
+			_update_crouch_velocity(direction, delta)
+		else:
+			velocity.x = direction * speed
+		ground_locomotion_state = "idle"
+		run_stop_contact_remaining = -1.0
+		slowing_to_walk = false
+	if crouch_active and direction != 0.0:
+		sprite.flip_h = direction < 0.0
+	elif velocity.x != 0.0:
+		sprite.flip_h = velocity.x < 0.0
+	move_and_slide()
+
+	if not is_on_floor():
+		_play_state(_air_state(jumping))
+	elif not grounded_before and not current_state.is_empty():
+		_play_state("land")
+	elif (preparing_jump and not jumping) or recovering or crouch_active:
+		return
+	else:
+		if absf(get_real_velocity().x) <= 1.0:
+			if ground_locomotion_state == "walk" or (is_on_wall() and ground_locomotion_state in ["run", "run_start"]):
+				ground_locomotion_state = "idle"
+				run_stop_contact_remaining = -1.0
+		_play_state(ground_locomotion_state)
+
+func _step_attack(delta: float) -> void:
+	var frames := sprite.sprite_frames
+	var fps := frames.get_animation_speed(current_state)
+	# Use the ground braking rate, increasing it if playback ends sooner.
+	var deceleration := maxf(run_speed, speed) * maxf(1.0 / RUN_STOP_DURATION, fps / frames.get_frame_count(current_state))
+	velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
+	move_and_slide()
+	if not is_on_floor():
+		_play_state(_air_state(false))
+
+func _sync_attack_hitbox() -> void:
+	var inside_impact_window := sprite.frame >= impact_frames.x and sprite.frame <= impact_frames.y
+	var active := (
+		inside_impact_window and current_state in ATTACK_STATES
+		and sprite.is_playing() and not attack_finished and is_on_floor()
+	)
+	_set_attack_hitbox_active(active)
+
+func _set_attack_hitbox_active(active: bool) -> void:
+	if attack_hitbox_active == active:
+		return
+	attack_hitbox_active = active
+	attack_shape.set_deferred("disabled", not active)
+
+func _on_attack_area_entered(target_area: Area2D) -> void:
+	if not attack_hitbox_active or not is_on_floor() or is_ancestor_of(target_area):
+		return
+	# Each damage receiver owns its hurtboxes as direct children.
+	var target := target_area.get_parent()
+	if target == null or target == self:
+		return
+	var target_id := target.get_instance_id()
+	if hit_targets.has(target_id):
+		return
+	hit_targets[target_id] = true
+	var attack := StringName(current_state)
+	var damage := attack_1_damage if attack == &"attack_1" else attack_2_damage
+	var target_hurtbox := target_area as CombatHurtbox
+	if target_hurtbox != null:
+		var direction := Vector2.LEFT if sprite.flip_h else Vector2.RIGHT
+		target_hurtbox.take_damage(DamageHit.new(damage, global_position, direction, Vector2.INF, self))
+	attack_hit.emit(target, damage, attack)
+
+func take_damage(hit: DamageHit) -> bool:
+	return hurtbox.take_damage(hit)
+
+func _on_damage_received(hit: DamageHit, _applied_damage: int) -> void:
+	var facing := -1.0 if sprite.flip_h else 1.0
+	var impact_direction := hit.horizontal_direction(global_position)
+	var fatal := health.is_dead()
+	_cancel_actions()
+	var horizontal := absf(hit.knockback.x) if is_finite(hit.knockback.x) else knockback_speed
+	var vertical := hit.knockback.y if is_finite(hit.knockback.y) else knockback_vertical
+	var push_direction := impact_direction if impact_direction != 0.0 else -facing
+	velocity.x = push_direction * horizontal
+	velocity.y += vertical
+	if fatal:
+		velocity.x *= fatal_knockback_multiplier
+		_begin_death(impact_direction, facing)
+	else:
+		_play_state("hurt", true)
+
+func _cancel_actions() -> void:
+	attack_requested = false
+	combo_buffered = false
+	attack_finished = false
+	hit_targets.clear()
+	_set_attack_hitbox_active(false)
+	ground_locomotion_state = "idle"
+	run_start_direction = 0.0
+	run_transition_remaining = 0.0
+	run_transition_finished = false
+	run_stop_contact_remaining = -1.0
+	slowing_to_walk = false
+	crouch_transition_backwards = false
+
+func _begin_death(impact_direction: float, facing: float) -> void:
+	death_animation = "death_2" if impact_direction * facing > 0.0 else "death"
+	hurtbox.set_receiving_damage(false)
+	_play_state(death_animation if is_on_floor() else _air_state(true))
+
+func _step_knockback(delta: float) -> void:
+	move_and_slide()
+	velocity.x = move_toward(velocity.x, 0.0, knockback_deceleration * delta)
+
+func _step_death(delta: float) -> void:
+	if death_visual_finished:
+		# Keep floor contact while removing the corpse from other bodies' collision masks.
+		if body_collision.shape != fallen_shape:
+			body_collision.shape = fallen_shape
+			body_collision.position.y = standing_center_y + (standing_shape.height - fallen_shape.height) * 0.5
+			collision_layer = 0
+		respawn_remaining = maxf(0.0, respawn_remaining - delta)
+
+	var fell_out := global_position.y > respawn_position.y + fall_respawn_distance
+	var delay_elapsed := death_visual_finished and respawn_remaining <= 0.0
+	if respawn_requested or (auto_respawn and (fell_out or delay_elapsed)):
+		if _try_respawn():
+			return
+
+	_step_knockback(delta)
+	if current_state != death_animation:
+		_play_state(death_animation if is_on_floor() else _air_state(false))
+
+## Queue a manual respawn. Placement is checked during the physics step.
+func respawn() -> void:
+	if not death_animation.is_empty():
+		respawn_requested = true
+
+func _try_respawn() -> bool:
+	var collider_transform := body_collision.global_transform
+	var standing_center := Vector2(body_collision.position.x, standing_center_y)
+	# A slight upward margin avoids treating the supporting floor as an obstruction.
+	collider_transform.origin = respawn_position + global_transform.basis_xform(standing_center) + Vector2.UP * safe_margin
+	spawn_clearance.transform = collider_transform
+	spawn_clearance.collision_mask = collision_mask
+	if not get_world_2d().direct_space_state.intersect_shape(spawn_clearance, 1).is_empty():
+		return false
+
+	_cancel_actions()
+	death_animation = ""
+	death_visual_finished = false
+	respawn_remaining = 0.0
+	respawn_requested = false
+	velocity = Vector2.ZERO
+	global_position = respawn_position
+	reset_physics_interpolation()
+	collision_layer = initial_collision_layer
+	_set_crouched(false)
+	hurtbox.set_receiving_damage(true)
+	sprite.flip_h = initial_flip_h
+	_play_state("idle", true)
+	health.reset_health(respawn_health_ratio)
+	return true
+
+func _update_crouch(wants_crouch: bool, direction: float) -> bool:
+	var stay_low := wants_crouch or (crouched and not _can_stand())
+	var entering := current_state == "crouch_enter"
+	if (entering or current_state == "crouch_exit") and sprite.is_playing():
+		var backwards := entering != stay_low
+		if backwards != crouch_transition_backwards:
+			_set_crouched(stay_low)
+			# Reverse the visible sequence in place when the command changes mid-transition.
+			var frame := sprite.frame
+			var progress := sprite.frame_progress
+			sprite.play(current_state, -1.0 if backwards else 1.0, backwards)
+			sprite.set_frame_and_progress(frame, progress)
+			crouch_transition_backwards = backwards
+		return true
+
+	if stay_low and crouched:
+		_play_state("crouch_walk" if direction != 0.0 else "crouch_idle")
+	elif stay_low != crouched:
+		_set_crouched(stay_low)
+		crouch_transition_backwards = false
+		_play_state("crouch_enter" if stay_low else "crouch_exit", true)
+		return true
+	return stay_low
+
+func _update_crouch_velocity(direction: float, delta: float) -> void:
+	var target := direction * speed * crouch_speed_ratio
+	if current_state == "crouch_enter" and not crouch_transition_backwards:
+		var frames := sprite.sprite_frames
+		var fps := frames.get_animation_speed("crouch_enter")
+		var frame_count := frames.get_frame_count("crouch_enter")
+		var deceleration := maxf(run_speed, speed) * fps / frame_count
+		velocity.x = move_toward(velocity.x, target, deceleration * delta)
+	else:
+		velocity.x = target
+
+func _can_stand() -> bool:
+	var clearance_offset := Vector2(0.0, standing_shape.radius - standing_shape.height * 0.5)
+	stand_clearance.transform = body_collision.global_transform.translated_local(clearance_offset)
+	stand_clearance.collision_mask = collision_mask
+	return get_world_2d().direct_space_state.intersect_shape(stand_clearance, 1).is_empty()
+
+func _set_crouched(next_crouched: bool) -> void:
+	crouched = next_crouched
+	var shape := crouched_shape if crouched else standing_shape
+	body_collision.shape = shape
+	body_collision.position.y = standing_center_y + (standing_shape.height - shape.height) * 0.5
+	var hurtbox_shape := crouched_hurtbox if crouched else standing_hurtbox
+	hurtbox_collision.shape = hurtbox_shape
+	hurtbox_collision.position.y = hurtbox_center_y + (standing_hurtbox.height - hurtbox_shape.height) * 0.5
+
+func _air_state(jumping: bool) -> String:
+	if velocity.y < -jump_apex_speed_margin:
+		return "jump_rise"
+	# Only a rising jump passes through the apex. Stepping off a ledge
+	# starts in fall even while vertical speed is still close to zero.
+	if velocity.y <= jump_apex_speed_margin and (jumping or current_state in ["jump_rise", "jump_apex"]):
+		return "jump_apex"
+	return "jump_fall"
+
+func _update_ground_locomotion(direction: float, wants_to_run: bool, delta: float) -> String:
+	if direction == 0.0:
+		var should_brake := slowing_to_walk or ground_locomotion_state in RUN_STATES
+		slowing_to_walk = false
+		if should_brake:
+			return _brake_to_idle(delta)
+		velocity.x = 0.0
+		return "idle"
+
+	var was_waiting_for_contact := run_stop_contact_remaining >= 0.0
+	run_stop_contact_remaining = -1.0
+	if wants_to_run:
+		slowing_to_walk = false
+		return _accelerate_to_run(direction, was_waiting_for_contact, delta)
+
+	var walk_target := direction * speed
+	if slowing_to_walk or ground_locomotion_state in RUN_STATES:
+		var deceleration := maxf(run_speed, speed) / RUN_STOP_DURATION
+		velocity.x = move_toward(velocity.x, walk_target, deceleration * delta)
+		slowing_to_walk = not is_equal_approx(velocity.x, walk_target)
+	else:
+		velocity.x = walk_target
+	return "walk"
+
+func _accelerate_to_run(direction: float, was_waiting_for_contact: bool, delta: float) -> String:
+	var run_target := direction * run_speed
+	if ground_locomotion_state == "run" and velocity.x * direction > 0.0 and not was_waiting_for_contact:
+		velocity.x = run_target
+		return "run"
+
+	var turning := ground_locomotion_state == "run_start" and signf(direction) != run_start_direction
+	if ground_locomotion_state != "run_start" or turning:
+		run_start_direction = signf(direction)
+		_begin_run_transition(RUN_START_DURATION)
+		if turning and current_state == "run_start":
+			sprite.set_frame_and_progress(0, 0.0)
+			sprite.play("run_start")
+	elif _run_transition_done():
+		velocity.x = run_target
+		return "run"
+	_step_run_transition(run_target, delta)
+	return "run_start"
+
+func _brake_to_idle(delta: float) -> String:
+	if ground_locomotion_state == "run_stop":
+		if _run_transition_done():
+			velocity.x = 0.0
+			return "idle"
+	elif is_zero_approx(velocity.x):
+		return "idle"
+	else:
+		if ground_locomotion_state == "run":
+			if run_stop_contact_remaining < 0.0:
+				run_stop_contact_remaining = _time_until_run_contact()
+			if run_stop_contact_remaining > 0.0:
+				var step := minf(run_stop_contact_remaining, delta)
+				var braking_time := RUN_STOP_DURATION + run_stop_contact_remaining
+				velocity.x = move_toward(velocity.x, 0.0, absf(velocity.x) * step / braking_time)
+				run_stop_contact_remaining -= step
+				return "run"
+		run_stop_contact_remaining = -1.0
+		_begin_run_transition(RUN_STOP_DURATION)
+	_step_run_transition(0.0, delta)
+	return "run_stop"
+
+func _time_until_run_contact() -> float:
+	# Frames 4 and 8 are airborne poses. The next frame starts a new contact.
+	if sprite.animation == &"run" and sprite.is_playing() and sprite.frame % 4 == 3:
+		return (1.0 - sprite.frame_progress) * RUN_FRAME_DURATION
+	return 0.0
+
+func _begin_run_transition(duration: float) -> void:
+	run_transition_remaining = duration
+	run_transition_finished = false
+
+func _step_run_transition(target: float, delta: float) -> void:
+	var time_left := maxf(delta, run_transition_remaining)
+	velocity.x = move_toward(velocity.x, target, absf(target - velocity.x) * delta / time_left)
+	run_transition_remaining -= delta
+
+func _run_transition_done() -> bool:
+	# The deadline also releases the state if playback fails to emit its signal.
+	return run_transition_remaining <= 0.0 and (
+		current_state != ground_locomotion_state or run_transition_finished
+		or run_transition_remaining <= -RUN_FRAME_DURATION
+	)
+
+func _on_animation_finished() -> void:
+	if not death_animation.is_empty():
+		if current_state == death_animation and not death_visual_finished:
+			death_visual_finished = true
+			respawn_remaining = respawn_delay
+	elif current_state in ATTACK_STATES:
+		attack_finished = true
+		_set_attack_hitbox_active(false)
+	elif current_state == "run_start" or current_state == "run_stop":
+		run_transition_finished = true
+
+func _play_state(next_state: String, restart: bool = false) -> void:
+	if next_state == current_state:
+		if not restart:
+			return
+		sprite.stop()
+	if current_state in ATTACK_STATES:
+		combo_buffered = false
+		attack_finished = false
+		hit_targets.clear()
+		_set_attack_hitbox_active(false)
+	if next_state in ATTACK_STATES:
+		attack_hitbox.position.x = -attack_hitbox_right_x if sprite.flip_h else attack_hitbox_right_x
+	if next_state in NORMALIZED_SPRITE_STATES:
+		# Align the centered 512 px texture's pivot (256, 448) to the body's feet.
+		sprite.position = Vector2.ZERO
+		sprite.scale = Vector2(0.515, 0.515)
+		sprite.offset = Vector2(0, -192)
+	elif current_state in NORMALIZED_SPRITE_STATES:
+		sprite.position = legacy_sprite_position
+		sprite.scale = legacy_sprite_scale
+		sprite.offset = legacy_sprite_offset
+	current_state = next_state
+	var frames := sprite.sprite_frames
+	if frames != null and frames.has_animation(next_state) and frames.get_frame_count(next_state) > 0:
+		sprite.play(next_state)
+	else:
+		sprite.stop()
+		if frames != null and frames.has_animation(next_state):
+			sprite.animation = next_state
+		else:
+			sprite.visible = false
+		return
+	sprite.visible = true
+	if next_state in ATTACK_STATES:
+		_sync_attack_hitbox()

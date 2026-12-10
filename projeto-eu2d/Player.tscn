@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://da4gy6wabryii"]
+
+[ext_resource type="SpriteFrames" uid="uid://bwx5dpdcfyi4" path="res://sprites/player/player_frames.tres" id="frames"]
+[ext_resource type="Script" uid="uid://dxrtwpep3k3ur" path="res://player.gd" id="script"]
+[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 19.0
+height = 168.0
+
+[sub_resource type="RectangleShape2D" id="attack_shape"]
+size = Vector2(54, 26)
+
+[sub_resource type="CapsuleShape2D" id="hurtbox_shape"]
+radius = 19.0
+height = 164.0
+
+[node name="Player" type="CharacterBody2D" unique_id=297592745]
+script = ExtResource("script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=823141780]
+position = Vector2(0, -84)
+shape = SubResource("body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1282741564]
+texture_filter = 2
+position = Vector2(0, -84)
+scale = Vector2(0.24, 0.24)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -82)
+shape = SubResource("hurtbox_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(49, -124)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("attack_shape")
+disabled = true

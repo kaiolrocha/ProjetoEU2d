@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tree_enemy.gd" id="enemy"]
+[ext_resource type="SpriteFrames" path="res://sprites/tree-enemy/tree_enemy_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="CapsuleShape2D" id="body"]
+radius = 24.0
+height = 212.0
+
+[sub_resource type="CapsuleShape2D" id="receiver"]
+radius = 25.0
+height = 204.0
+
+[sub_resource type="RectangleShape2D" id="punch"]
+size = Vector2(80, 44)
+
+[sub_resource type="CircleShape2D" id="detection"]
+resource_local_to_scene = true
+radius = 200.0
+
+[node name="TreeEnemy" type="CharacterBody2D"]
+script = ExtResource("enemy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.22987288, 0.22987288)
+sprite_frames = ExtResource("frames")
+animation = &"enemy_idle"
+offset = Vector2(0, -474)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -106)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+damage_invulnerability = 0.4
+respawn_invulnerability = 0.0
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -102)
+shape = SubResource("receiver")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(61, -138)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("punch")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+position = Vector2(0, -82)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("detection")
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+position = Vector2(32, -6)
+target_position = Vector2(0, 22)
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -26)
+target_position = Vector2(27, 0)

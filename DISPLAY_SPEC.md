@@ -1,0 +1,89 @@
+# DISPLAY_SPEC — Exibição e câmera
+
+**Projeto** — ProjetoEU2d  
+**Versão** — 1.1  
+**Motor verificado** — Godot 4.7.2  
+**Documentos complementares** — [ANIMATION_SPEC.md](ANIMATION_SPEC.md), [UI_SPEC.md](UI_SPEC.md)
+
+> Consultar antes de produzir mapas, tilesets, fundos, cenários e novos recursos gráficos. Compor cada trecho jogável no enquadramento desta especificação e preservar as medidas físicas do mundo.
+
+## 1. Área útil e apresentação
+
+| Parâmetro | Padrão |
+|---|---|
+| Área lógica | 640 × 360, horizontal, 16:9 |
+| Janela independente | Área cliente inicial de 1280 × 720 px, redimensionável e centralizada na tela principal quando gerenciada pelo projeto |
+| Área cliente mínima | 640 × 360 px |
+| Stretch | `canvas_items`, aspecto `keep`, escala `integer` |
+| Tela cheia | F11, `Window.MODE_FULLSCREEN` |
+| Taxa de quadros | Teto de 60 FPS com VSync. Física à taxa já usada pelo projeto de 60 passos/s |
+| Renderizador | Forward+, driver D3D12 no Windows |
+| Amostragem | Linear nos sprites ilustrados atuais. Nearest como padrão para arte em grade de pixel. PNG sem perdas e sem mipmaps |
+| Pixel snapping | Desativado para transformações e vértices. Suavização da câmera em coordenadas contínuas |
+
+A área lógica fixa e o zoom uniforme de **0,5×** exibem **1280 × 720 unidades de mundo**. O protagonista ocupa cerca de **23%** da altura útil e a árvore, **30%**. Na janela inicial, essas proporções correspondem a cerca de 165 e 217 pixels físicos, respectivamente. Isso mantém a leitura das silhuetas e deixa espaço para plataformas, a trajetória do salto e a aproximação dos inimigos.
+
+A v1.0 rasterizava tudo em 640 × 360 antes de ampliar o quadro. A redução eliminava detalhes das ilustrações e o filtro Nearest realçava os degraus dos contornos. A v1.1 usa `canvas_items` para desenhar diretamente na resolução útil da janela. O filtro Linear do protagonista, dummies, árvore e espinhos preserva transições de borda mais suaves nas escalas atuais. [Godot — Stretch Mode](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html#stretch-mode)
+
+### Projeção para a tela
+
+A ampliação inteira é o maior múltiplo que cabe na área cliente. As barras em torno da imagem absorvem o espaço restante. Medidas abaixo em pixels físicos de tela cheia. No modo janela, usar a área cliente, descontando as decorações da janela e o espaço reservado pelo sistema operacional. Valores calculados a partir da regra de escala inteira da [Godot](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html).
+
+| Área disponível | Fator | Imagem útil | Barras por lado |
+|---|---:|---:|---|
+| 1280 × 720 | 2× | 1280 × 720 | 0 |
+| 1366 × 768 | 2× | 1280 × 720 | 43 px nos lados e 24 px em cima e embaixo |
+| 1920 × 1080 | 3× | 1920 × 1080 | 0 |
+| 2560 × 1440 | 4× | 2560 × 1440 | 0 |
+| 3840 × 2160 | 6× | 3840 × 2160 | 0 |
+| 2560 × 1080 (ultrawide) | 3× | 1920 × 1080 | 320 px nos lados |
+
+Em janelas intermediárias, a largura ou a altura pode exigir a redução para o múltiplo imediatamente menor. A área útil continua 16:9 e o campo de visão permanece constante. A janela inicial é uma solicitação ao sistema operacional. Em telas com pouca área útil, as decorações e a barra de tarefas podem impedir que o cliente de 1280 × 720 caiba por inteiro. O modo incorporado do editor também pode ficar abaixo do tamanho mínimo nativo. Para conferir tamanho, posição e F11, executar em uma janela independente.
+
+## 2. Medidas dos recursos ativos
+
+Silhuetas medidas no primeiro quadro de `idle` com alfa ≥ 128. A unidade de mundo é a unidade 2D usada pelos colisores do nível. No zoom inicial, **2 unidades de mundo equivalem a 1 px lógico**. Na janela inicial de 1280 × 720, cada pixel lógico cobre 2 × 2 pixels físicos que o canvas pode renderizar individualmente.
+
+| Recurso | Canvas e silhueta na textura (L × A) | Transformação visual | Silhueta no mundo (L × A) | Colisor em repouso |
+|---|---|---:|---|---|
+| Protagonista | 512 × 512, 63 × 320 px | 0,515× | ≈ 32 × 165 | Cápsula 38 × 168 em pé e 38 × 106 agachado |
+| Dummy | 512 × 512, 92 × 319 px | 0,515× | ≈ 47 × 164 | Retângulo 44 × 152 |
+| Árvore humanoide | 1264 × 1264, 274 × 944 px | 217/944 ≈ 0,230× em idle | ≈ 63 × 217 | Cápsula 48 × 212 |
+| Espinhos | PNG 2172 × 724, região 1130 × 304, silhueta 1121 × 298 px | 0,11× | ≈ 123 × 33 | Sete polígonos convexos |
+
+- Protagonista e dummy usam pivô de pés (256, 448). Os quadros ativos do jogador são PNGs de 512 × 512 px. As folhas de walk, corrida, socos e partes do salto usam células de 443 × 443 px ou 440 × 440 px, conforme a folha. Idle e hurt usam células de 627 × 627 e 543 × 724 px. As regiões legadas de `SpriteFrames` incluem 362 × 724 para ataque, 360 × 720 para agachamento e cerca de 310,29 × 724 para salto e queda.
+- A árvore usa recortes derivados de folhas de espaçamento irregular, com canvases entre 704 × 704 e 1576 × 1576 px. A escala muda por folha de acordo com a referência de 217 unidades. Preservar os pivôs e os critérios de recorte do [ANIMATION_SPEC.md](ANIMATION_SPEC.md) e do [STATUS.md](STATUS.md).
+- Caminhada e corrida do jogador usam 200 e 400 unidades/s, respectivamente. O impulso vertical de −520 unidades/s com a gravidade padrão de 980 unidades/s² resulta em uma subida aproximada de 138 unidades, antes da discretização da física. As duas plataformas existentes estão centradas a 100 e 200 unidades acima do chão.
+- A hitbox do jogador chega a 76 unidades do eixo dos pés. A da árvore chega a 101 unidades, com início de ataque a 68 e detecção a 200. O campo útil de 1280 unidades oferece distância para ler uma aproximação sem ocupar a maior parte da altura com o corpo dos personagens.
+
+### Arte para mapas
+
+Compor plataformas, armadilhas e entradas de combate à escala do mundo, usando as silhuetas e os colisores como referência. Para tilesets e fundos desenhados em pixel art, usar **1 texel para 2 unidades de mundo**, Nearest e emendas fixas alinhadas a múltiplos de 2 unidades quando viável. Para arte ilustrada, preservar o alfa e as bordas suavizadas da fonte, trabalhar com resolução suficiente para a maior apresentação esperada e usar Linear. Conferir contornos em movimento antes de aprovar arte. O snapping global poderia introduzir saltos no enquadramento e no posicionamento visual.
+
+## 3. Câmera por cenário
+
+A Camera2D existente foi movida para a raiz de `TestLevel.tscn`, com o mesmo papel de câmera ativa. O cenário liga `target` ao `CharacterBody2D` e `target_health` ao `CombatHealth`. A câmera lê a posição e a velocidade real após o passo do jogador.
+
+| Controle | Valor inicial no Inspector |
+|---|---|
+| Zoom uniforme | 0,5× |
+| Referência de enquadramento | 120 unidades acima dos pés. No centro da zona, em chão plano, os pés ficam perto de Y = 240 na viewport |
+| Zona morta | ±40 horizontal e ±56 vertical, em unidades de mundo. Área total de 40 × 56 px internos |
+| Resposta de seguimento | Exponencial a 11 s⁻¹ em X e 8 s⁻¹ em Y |
+| Antecipação horizontal | Até 160 unidades (80 px internos) com resposta exponencial de 5 s⁻¹ |
+| Limiar de antecipação | Começa acima de 24 unidades/s e chega ao máximo a 400 unidades/s. O sinal da velocidade indica o lado |
+| Limites do cenário atual | Esquerda −900, direita 1500, topo −640, fundo 320 |
+
+O limite considera a extensão visível nos dois eixos, inclusive durante a antecipação. O retângulo de `TestLevel` usa a extensão horizontal do chão e inclui as plataformas, a altura de salto e espaço abaixo do terreno. Em mapas novos, configurar `level_bounds` em coordenadas globais e prever pelo menos 1280 × 720 unidades de área apresentável no zoom de referência. Um eixo menor que a vista fica centralizado e requer arte de cobertura ou uma revisão explícita do zoom de composição. Um retângulo vazio deixa a câmera livre.
+
+A zona vertical absorve variações curtas. Subidas e quedas maiores deslocam o centro progressivamente. A morte conserva a composição horizontal e acompanha a queda suavemente no eixo vertical, dentro dos limites. O evento existente `CombatHealth.respawned` dispara após o teleporte confirmado e chama `snap_to_target()`, que zera a antecipação e atualiza imediatamente o centro. O mesmo método pode ser chamado após um teleporte futuro. O seguimento calcula o centro base separadamente do `Camera2D.offset`, que pode receber efeitos de apresentação em uma etapa futura. Qualquer efeito futuro precisa aplicar os limites também ao deslocamento final.
+
+## 4. Arquivos e integração
+
+| Caminho em relação ao projeto Godot | Responsabilidade |
+|---|---|
+| `project.godot` | Resolução, janela, aspect ratio, qualidade e ação `toggle_fullscreen` |
+| `display/display_settings.gd` | Autoload `DisplaySettings`; APIs `set_fullscreen(bool)` e `is_fullscreen()` para uma futura interface. Memoriza o retângulo da janela normal e o modo anterior, inclusive maximizado, e restaura quando o gerenciador de janelas permite |
+| `display/follow_camera.gd` | Seguimento, antecipação, zona morta, limites e reposicionamento |
+| `TestLevel.tscn` | Integra câmera, fundo que preenche a área útil e base do HUD ao cenário existente |
+| `ui/hud.tscn` | Camada de interface especificada em [UI_SPEC.md](UI_SPEC.md) |

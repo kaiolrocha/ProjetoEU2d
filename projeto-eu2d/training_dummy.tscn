@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://training_dummy.gd" id="dummy"]
+[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+[ext_resource type="Texture2D" path="res://sprites/dummy/idle/dummy_idle_001.png" id="idle_001"]
+[ext_resource type="Texture2D" path="res://sprites/dummy/hurt/dummy_hurt_001.png" id="hurt_001"]
+[ext_resource type="Texture2D" path="res://sprites/dummy/hurt/dummy_hurt_002.png" id="hurt_002"]
+[ext_resource type="Texture2D" path="res://sprites/dummy/hurt/dummy_hurt_003.png" id="hurt_003"]
+[ext_resource type="Texture2D" path="res://sprites/dummy/hurt/dummy_hurt_004.png" id="hurt_004"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle_001")
+}],
+"loop": false,
+"name": &"dummy_idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hurt_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hurt_004")
+}],
+"loop": false,
+"name": &"dummy_hurt",
+"speed": 16.0
+}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(44, 152)
+
+[sub_resource type="RectangleShape2D" id="torso"]
+size = Vector2(48, 54)
+
+[node name="TrainingDummy" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("dummy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.515, 0.515)
+sprite_frames = SubResource("frames")
+animation = &"dummy_idle"
+centered = false
+offset = Vector2(-256, -448)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -76)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+damage_invulnerability = 0.0
+respawn_invulnerability = 0.0
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -115)
+shape = SubResource("torso")

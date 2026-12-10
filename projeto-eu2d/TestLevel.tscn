@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dpxrw1rtrd25i"]
+
+[ext_resource type="PackedScene" path="res://training_dummy.tscn" id="dummy"]
+[ext_resource type="PackedScene" uid="uid://da4gy6wabryii" path="res://Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://spike_trap.tscn" id="spike_trap"]
+[ext_resource type="PackedScene" path="res://tree_enemy.tscn" id="tree_enemy"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="follow_camera"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+[sub_resource type="RectangleShape2D" id="ground"]
+size = Vector2(2400, 80)
+
+[sub_resource type="RectangleShape2D" id="platform"]
+size = Vector2(192, 20)
+
+[node name="TestLevel" type="Node2D" unique_id=574472704]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=229677322]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=496458525]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.21, 0.24, 1)
+
+[node name="Player" parent="." unique_id=1401973349 instance=ExtResource("player")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1256409773 node_paths=PackedStringArray("target", "target_health")]
+position = Vector2(0, -120)
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+process_physics_priority = 10
+script = ExtResource("follow_camera")
+target = NodePath("../Player")
+target_health = NodePath("../Player/Health")
+level_bounds = Rect2(-900, -640, 2400, 960)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=740324207]
+position = Vector2(300, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2135398869]
+shape = SubResource("ground")
+
+[node name="Visual" type="Polygon2D" parent="Ground" unique_id=1818993701]
+color = Color(0.36, 0.4, 0.35, 1)
+polygon = PackedVector2Array(-1200, -40, 1200, -40, 1200, 40, -1200, 40)
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=1533587145]
+position = Vector2(300, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=1331171561]
+position = Vector2(1, 0)
+shape = SubResource("platform")
+
+[node name="Visual" type="Polygon2D" parent="Platform1" unique_id=266578363]
+color = Color(0.5, 0.53, 0.48, 1)
+polygon = PackedVector2Array(-100, -12, 100, -12, 100, 12, -100, 12)
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=723098583]
+position = Vector2(550, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1586601520]
+shape = SubResource("platform")
+
+[node name="Visual" type="Polygon2D" parent="Platform2" unique_id=1176066398]
+color = Color(0.5, 0.53, 0.48, 1)
+polygon = PackedVector2Array(-100, -12, 100, -12, 100, 12, -100, 12)
+
+[node name="TrainingDummy01" parent="." unique_id=34708595 instance=ExtResource("dummy")]
+position = Vector2(-450, 0)
+
+[node name="TrainingDummy02" parent="." unique_id=939075824 instance=ExtResource("dummy")]
+position = Vector2(125, 0)
+
+[node name="TrainingDummy03" parent="." unique_id=1994284677 instance=ExtResource("dummy")]
+position = Vector2(1060, 0)
+
+[node name="TrainingDummy04" parent="." unique_id=929915058 instance=ExtResource("dummy")]
+position = Vector2(1111, 1)
+
+[node name="SpikeTrap" parent="." unique_id=1165760603 instance=ExtResource("spike_trap")]
+position = Vector2(-180, 0)
+
+[node name="TreeEnemy" parent="." unique_id=2020690173 instance=ExtResource("tree_enemy")]
+position = Vector2(740, 0)

@@ -1,0 +1,18 @@
+2. Outras animações que podemos adicionar
+Não precisamos produzir todas agora.
+Animação	Finalidade	Prioridade
+hurt	Receber dano	Alta
+death	Morte do personagem	Alta
+block	Defender golpes	Média
+dodge	Esquivar de ataques	Média
+attack_air	Ataque durante o salto	Média
+attack_crouch	Ataque agachado	Média
+kick	Chute	Média
+dash	Avanço rápido	Média
+slide	Deslizamento	Baixa
+climb	Escalar	Baixa
+wall_slide	Deslizar pela parede	Baixa
+wall_jump	Saltar da parede	Baixa
+sit	Sentar	Opcional
+interact	Interagir com objetos	Opcional
+victory	Comemoração	Opcional
