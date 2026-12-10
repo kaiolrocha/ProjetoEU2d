@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bss1lh86xwxj4"]
 
-[ext_resource type="Script" path="res://tree_enemy.gd" id="enemy"]
+[ext_resource type="Script" uid="uid://cwjj3eyonii8r" path="res://tree_enemy.gd" id="enemy"]
 [ext_resource type="SpriteFrames" path="res://sprites/tree-enemy/tree_enemy_frames.tres" id="frames"]
-[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
-[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" uid="uid://cwwamyy5mditt" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" uid="uid://ney0fbio2rfr" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 radius = 24.0
@@ -14,65 +14,69 @@ radius = 25.0
 height = 204.0
 
 [sub_resource type="RectangleShape2D" id="punch"]
-size = Vector2(80, 44)
+size = Vector2(88, 48)
 
 [sub_resource type="CircleShape2D" id="detection"]
 resource_local_to_scene = true
 radius = 200.0
 
-[node name="TreeEnemy" type="CharacterBody2D"]
+[node name="TreeEnemy" type="CharacterBody2D" unique_id=1857510709]
 script = ExtResource("enemy")
+attack_distance = 78.0
+attack_height_tolerance = 36.0
+attack_1_damage = 20
+attack_2_damage = 25
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506720395]
 texture_filter = 2
 scale = Vector2(0.22987288, 0.22987288)
 sprite_frames = ExtResource("frames")
 animation = &"enemy_idle"
 offset = Vector2(0, -474)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473342418]
 position = Vector2(0, -106)
 shape = SubResource("body")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=1487726733]
 script = ExtResource("health")
 damage_invulnerability = 0.4
 respawn_invulnerability = 0.0
 
-[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1139977744 node_paths=PackedStringArray("health")]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("hurtbox")
 health = NodePath("../Health")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1383273957]
 position = Vector2(0, -102)
 shape = SubResource("receiver")
 
-[node name="AttackHitbox" type="Area2D" parent="."]
-position = Vector2(61, -138)
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1175709846]
+position = Vector2(65, -136)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=2058214458]
 shape = SubResource("punch")
 disabled = true
 
-[node name="DetectionArea" type="Area2D" parent="."]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=208342645]
 position = Vector2(0, -82)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=390813211]
 shape = SubResource("detection")
 
-[node name="GroundCheck" type="RayCast2D" parent="."]
+[node name="GroundCheck" type="RayCast2D" parent="." unique_id=1699499073]
 position = Vector2(32, -6)
 target_position = Vector2(0, 22)
 
-[node name="WallCheck" type="RayCast2D" parent="."]
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=1158009328]
 position = Vector2(0, -26)
 target_position = Vector2(27, 0)

@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 const PlayerController = preload("res://player.gd")
 const IMPACT_FRAME := 4
+const HIT_FEEDBACK_DURATION := 0.14
+const HIT_FEEDBACK_OFFSET := 4.0
 const STANDING_HEIGHT := 217.0
 # Crown-to-ground reference in the source pixels, measured before the pose changes.
 const SOURCE_STANDING_HEIGHT := {
@@ -35,7 +37,7 @@ enum State { IDLE, PATROL, CHASE, ATTACK_1, ATTACK_2, RECOVERY, HURT, DEATH }
 @export_range(0.0, 10.0, 0.1, "or_greater", "suffix:s") var lose_target_delay := 2.0
 
 @export_group("Attack")
-@export_range(1.0, 200.0, 1.0, "or_greater", "suffix:px") var attack_distance := 68.0
+@export_range(1.0, 200.0, 1.0, "or_greater", "suffix:px") var attack_distance := 74.0
 @export_range(0.0, 200.0, 1.0, "or_greater", "suffix:px") var attack_height_tolerance := 34.0
 @export_range(1, 1000, 1, "or_greater", "suffix:HP") var attack_1_damage := 15
 @export_range(1, 1000, 1, "or_greater", "suffix:HP") var attack_2_damage := 20
@@ -43,6 +45,8 @@ enum State { IDLE, PATROL, CHASE, ATTACK_1, ATTACK_2, RECOVERY, HURT, DEATH }
 @export_range(0.0, 10.0, 0.05, "or_greater", "suffix:s") var attack_2_cooldown := 1.5
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var sprite_rest_position := sprite.position
+@onready var sprite_rest_color := sprite.self_modulate
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
 @onready var health: CombatHealth = $Health
 @onready var hurtbox: CombatHurtbox = $Hurtbox
@@ -67,6 +71,7 @@ var corpse_remaining := -1.0
 var target: PlayerController
 var target_visible := false
 var hit_targets: Dictionary[int, bool] = {}
+var hit_feedback_tween: Tween
 
 func _enter_tree() -> void:
 	var health_component: CombatHealth = $Health
@@ -251,7 +256,11 @@ func _is_attacking() -> bool:
 	return state == State.ATTACK_1 or state == State.ATTACK_2
 
 func _is_impact_frame() -> bool:
-	return _is_attacking() and sprite.is_playing() and sprite.frame == IMPACT_FRAME and is_on_floor()
+	var punching := (
+		(state == State.ATTACK_1 and sprite.animation == &"enemy_attack_1")
+		or (state == State.ATTACK_2 and sprite.animation == &"enemy_attack_2")
+	)
+	return punching and sprite.is_playing() and sprite.frame == IMPACT_FRAME and is_on_floor()
 
 func _sync_attack_hitbox() -> void:
 	attack_shape.set_deferred("disabled", not _is_impact_frame())
@@ -286,20 +295,37 @@ func _resume_ai() -> void:
 		_pause_patrol()
 
 func _on_damage_received(hit: DamageHit, _applied_damage: int) -> void:
-	if health.is_dead() or state == State.HURT or stagger_resistance_remaining > 0.0:
+	if health.is_dead():
 		return
-	if _is_attacking():
-		_begin_recovery()
 	var direction := hit.horizontal_direction(global_position)
 	if is_zero_approx(direction):
 		direction = -facing
+	if state == State.HURT or stagger_resistance_remaining > 0.0:
+		_show_resisted_hit(direction)
+		return
+	if _is_attacking():
+		_begin_recovery()
 	var horizontal := absf(hit.knockback.x) if is_finite(hit.knockback.x) else base_knockback_speed
 	velocity.x = direction * horizontal * knockback_multiplier
 	if is_finite(hit.knockback.y):
 		velocity.y += hit.knockback.y * knockback_multiplier
 	_set_state(State.HURT)
 
+func _show_resisted_hit(direction: float) -> void:
+	if hit_feedback_tween != null:
+		hit_feedback_tween.kill()
+	# Move and tint only the sprite so the punch can keep playing and its hitbox stays stable.
+	sprite.position = sprite_rest_position + Vector2(direction * HIT_FEEDBACK_OFFSET, 0.0)
+	sprite.self_modulate = sprite_rest_color * Color(1.0, 0.56, 0.40)
+	hit_feedback_tween = create_tween().set_parallel()
+	hit_feedback_tween.tween_property(sprite, "position", sprite_rest_position, HIT_FEEDBACK_DURATION)
+	hit_feedback_tween.tween_property(sprite, "self_modulate", sprite_rest_color, HIT_FEEDBACK_DURATION)
+
 func _on_died(_hit: DamageHit) -> void:
+	if hit_feedback_tween != null:
+		hit_feedback_tween.kill()
+	sprite.position = sprite_rest_position
+	sprite.self_modulate = sprite_rest_color
 	target = null
 	target_visible = false
 	recovery_remaining = 0.0

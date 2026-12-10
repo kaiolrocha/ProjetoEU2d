@@ -37,6 +37,7 @@ process_callback = 0
 script = ExtResource("follow_camera")
 target = NodePath("../Player")
 target_health = NodePath("../Player/Health")
+dead_zone_half_size = Vector2(240, 160)
 level_bounds = Rect2(-900, -640, 2400, 960)
 
 [node name="HUD" parent="." unique_id=1329269863 instance=ExtResource("hud")]

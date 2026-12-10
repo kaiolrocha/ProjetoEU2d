@@ -271,11 +271,11 @@ As seis folhas têm uma linha de quadros, lidos da esquerda para a direita. Os 4
 |---|---|
 | Health | 100 HP inicial e máximo, 0,4 s de invulnerabilidade, knockback de 40% sobre a base de 180 px/s, desaceleração de 900 px/s² e remoção após 3 s |
 | Patrol and Chase | 40 px/s de patrulha, 55 px/s de perseguição, raio de patrulha de 120 px, pausa de 1 s, detecção a 200 px, abandono a 260 px e espera de 2 s após perder o alvo |
-| Attack | Distância inicial de 68 px, tolerância vertical de 34 px, golpes de 15 e 20 HP e cooldowns respectivos de 1 e 1,5 s |
+| Attack | Distância inicial de 74 px, tolerância vertical de 34 px, golpes de 15 e 20 HP e cooldowns respectivos de 1 e 1,5 s |
 
-A hitbox dos socos mede 80 × 44 px, centrada em (±61, −138) a partir dos pés. A distância inicial e a área de impacto foram ampliadas após o relato de que o inimigo parava diante do jogador sem atacar.
+A hitbox dos socos mede 88 × 48 px, centrada em (±65, −136) a partir dos pés. O dano exige que a animação do soco correspondente esteja tocando e exibindo o quadro 005.
 
-Após concluir `enemy_hurt`, a árvore ganha 2 s de resistência a interrupções, ajustáveis por `stagger_resistance_duration` no grupo Health do Inspector. Durante essa janela, os golpes que passam pela invulnerabilidade habitual tiram HP sem reiniciar a reação nem aplicar recuo. A árvore pode concluir o cooldown e revidar se o jogador continuar ao alcance. Dano fatal continua levando a `DEATH` imediatamente.
+Após concluir `enemy_hurt`, a árvore ganha 2 s de resistência a interrupções, ajustáveis por `stagger_resistance_duration` no grupo Health do Inspector. Durante essa janela, os golpes que passam pela invulnerabilidade habitual tiram HP e provocam um breve tranco visual de 4 px com tonalidade avermelhada. A animação em curso e os colisores mantêm seu andamento, permitindo que a árvore revide. Dano fatal continua levando a `DEATH` imediatamente.
 
 **Verificação.** A Godot 4.7.2 importou os 40 quadros, validou o controlador e executou a cena principal sem erros após os ajustes. O encontro com a árvore foi observado na sessão gráfica inicial. Ainda falta confirmar em combate o alcance revisado e avaliar as transições visuais na versão ajustada.
 
