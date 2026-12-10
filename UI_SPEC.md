@@ -3,14 +3,16 @@
 **Projeto** — ProjetoEU2d  
 **Versão** — 1.0  
 **Motor** — Godot 4.x  
-**Documento complementar** — [DISPLAY_SPEC.md](DISPLAY_SPEC.md)
+**Documentos complementares** — [DISPLAY_SPEC.md](DISPLAY_SPEC.md), [STAMINA_SPEC.md](STAMINA_SPEC.md)
 
 ## 1. Contrato técnico vigente
 
 - A interface usa uma área lógica fixa de **640 × 360 px**, com origem no canto superior esquerdo, X para a direita e Y para baixo. Posicionar com coordenadas inteiras. O stretch inteiro mantém a escala da interface e o canvas renderiza na resolução útil da janela. Barras de preenchimento ficam fora da área de layout.
 - `res://ui/hud.tscn` contém um `CanvasLayer` independente do mundo. A camada 10 mantém a interface sobre a cena, com `follow_viewport_enabled` no valor padrão desativado. O `Control` raiz e seu `MarginContainer` ocupam a viewport por âncoras. O `VBoxContainer` de conteúdo se alinha ao topo esquerdo.
 - A margem inicial é **12 px nos quatro lados**, com área segura de **616 × 336 px**, de (12, 12) inclusive a (628, 348) exclusive. As duas barras compartilham o X inicial. A separação vertical do container é de 3 px.
-- Os nós atuais ignoram o mouse e funcionam como base vazia do HUD. A futura barra de vida deve ler `CombatHealth.current_hp` e `max_hp` ao vincular o jogador e acompanhar `health_changed(current_hp, max_hp)`. A vida atual tem máximo de 100 HP. O valor inicial previsto para a stamina é 100 pontos.
+- Os nós atuais ignoram o mouse e funcionam como base vazia do HUD. A futura barra de vida deve ler `CombatHealth.current_hp` e `max_hp` ao vincular o jogador e acompanhar `health_changed(current_hp, max_hp)`. A vida atual tem máximo de 100 HP.
+- Para a barra de stamina, vincular `Player.stamina` (`PlayerStamina`) após a inicialização da cena. Ler `current_stamina` e `max_stamina` ao vincular e acompanhar `stamina_changed(current, maximum)`. `get_stamina_ratio()` retorna a fração de preenchimento entre 0 e 1. Capacidade e saldo inicial padrão são de 100 pontos.
+- `is_exhausted()` informa o esgotamento de corrida no momento da vinculação. Os sinais `stamina_depleted` e `stamina_recovered` permitem acompanhar o início e o fim desse estado. No respawn, `stamina_changed` atualiza a barra se o saldo mudou. Usar `CombatHealth.respawned` caso a interface precise executar uma atualização visual em todo respawn. A interface consulta o componente e recebe sinais.
 
 ```text
 HUD (CanvasLayer, camada 10)

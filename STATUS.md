@@ -16,6 +16,8 @@ Antes de gerar, editar, recortar, importar ou substituir qualquer animação, co
 
 Para produzir mapas e recursos de apresentação, consultar [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md).
 
+Consultar [STAMINA_SPEC.md](STAMINA_SPEC.md) antes de implementar ou alterar mecânicas de stamina.
+
 Este STATUS registra progresso e próximas tarefas; não substitui as especificações. Atualizar os checkboxes somente após verificar as entregas e os testes correspondentes.
 
 ## Fase 01 — Personagem e animações
@@ -130,6 +132,20 @@ A Camera2D existente segue o jogador com zoom de 0,5×, zona morta nos dois eixo
 **Revisão de qualidade visual v1.1.** O render em 640 × 360 seguido de ampliação realçava os pixels e ocultava detalhes da arte ilustrada. `project.godot` usa agora `canvas_items`, que renderiza diretamente na resolução útil da janela com a mesma área lógica de 640 × 360. `Player.tscn`, `training_dummy.tscn`, `tree_enemy.tscn` e `spike_trap.tscn` usam Linear nos sprites ilustrados. A proporção, a escala inteira e o enquadramento continuam iguais. Na janela inicial, foram observados contornos mais suaves e detalhes mais definidos no protagonista, nos dummies e nos espinhos. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md) registram a mudança.
 
 **Revisão da câmera v1.2.** A câmera fica parada dentro de uma zona central de 360 × 160 px lógicos. Quando o ponto de referência do protagonista cruza um dos limites, a câmera segue suavemente a distância excedente. A antecipação por velocidade foi removida. Na Godot 4.7.2, foram conferidos o centro fixo dentro da zona, a resposta ao cruzar os limites horizontal e vertical, a parada do seguimento ao voltar para a zona, o limite direito do mapa e o reposicionamento pelo sinal de respawn. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) registra os parâmetros.
+
+### Stamina do protagonista v1.0
+
+`PlayerStamina` centraliza o saldo, os custos, a regeneração e os sinais em um nó filho de `Player`. O Inspector expõe capacidade, saldo inicial, custos da corrida e dos socos, velocidade e intervalo de regeneração e limite de retomada da corrida. O balanceamento usa 100 pontos, 10 pontos/s de corrida, 10 e 15 pontos por soco, 20 pontos/s de regeneração, espera de 1 s e limite de retomada de 20 pontos.
+
+O controlador cobra corrida durante o deslocamento ativo e usa a frenagem existente ao esgotar a stamina. A retomada exige recuperação e um novo pressionamento de Shift. Cada golpe paga seu próprio custo ao iniciar, inclusive na transição do combo. A regeneração respeita a duração das ações e o prazo desde o último gasto. Dano mantém a reação existente, morte suspende a stamina e o respawn restaura toda a capacidade.
+
+**Arquivos criados.** `projeto-eu2d/player_stamina.gd`, seu metadado `.gd.uid` e `STAMINA_SPEC.md`.
+
+**Arquivos atualizados.** `projeto-eu2d/Player.tscn`, `projeto-eu2d/player.gd`, `UI_SPEC.md` e `STATUS.md`.
+
+**Verificação.** A Godot 4.7.2 importou o componente e executou a cena principal em modo sem interface e em janela independente. A conferência em jogo do saldo e das temporizações de esgotamento, combo e regeneração segue pendente.
+
+**Próxima etapa.** Produzir e implementar o HUD definitivo, conectar a barra de stamina aos sinais documentados e avaliar o balanceamento em jogo.
 
 ## Fase 03 — Primeira fase do jogo
 

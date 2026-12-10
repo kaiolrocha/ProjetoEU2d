@@ -52,6 +52,7 @@ const RUN_FRAME_DURATION := 1.0 / 16.0
 @onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
 @onready var attack_hitbox_right_x := attack_hitbox.position.x
 @onready var health: CombatHealth = $Health
+@onready var stamina: PlayerStamina = $Stamina
 @onready var hurtbox: CombatHurtbox = $Hurtbox
 @onready var hurtbox_collision: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var standing_hurtbox := hurtbox_collision.shape as CapsuleShape2D
@@ -74,6 +75,7 @@ var run_transition_remaining := 0.0
 var run_transition_finished := false
 var run_stop_contact_remaining := -1.0
 var slowing_to_walk := false
+var run_requires_new_press := false
 var crouched := false
 var crouch_transition_backwards := false
 var crouched_shape: CapsuleShape2D
@@ -133,9 +135,12 @@ func _physics_process(delta: float) -> void:
 	if not death_animation.is_empty():
 		_step_death(delta)
 		return
+	if run_requires_new_press and stamina.can_run() and Input.is_action_just_pressed(&"run"):
+		run_requires_new_press = false
 	if current_state == "hurt":
 		if sprite.is_playing():
 			_step_knockback(delta)
+			stamina.advance_recovery(delta)
 			return
 		if not grounded_before:
 			_play_state(_air_state(true))
@@ -146,7 +151,8 @@ func _physics_process(delta: float) -> void:
 		elif not attack_finished:
 			_step_attack(delta)
 			return
-		elif current_state == "attack_1" and combo_buffered:
+		elif (current_state == "attack_1" and combo_buffered
+			and stamina.try_consume(stamina.attack_2_stamina_cost)):
 			_play_state("attack_2")
 			_step_attack(delta)
 			return
@@ -164,7 +170,8 @@ func _physics_process(delta: float) -> void:
 		preparing_jump = true
 		recovering = false
 
-	if wants_attack and grounded_before and not preparing_jump and not recovering and not crouch_active:
+	if (wants_attack and grounded_before and not preparing_jump and not recovering and not crouch_active
+		and stamina.try_consume(stamina.attack_1_stamina_cost)):
 		ground_locomotion_state = "idle"
 		run_stop_contact_remaining = -1.0
 		slowing_to_walk = false
@@ -175,8 +182,9 @@ func _physics_process(delta: float) -> void:
 	if jumping:
 		velocity.y = jump_velocity
 
+	var wants_run := Input.is_action_pressed(&"run") and stamina.can_run() and not run_requires_new_press
 	if grounded_before and not jumping and not crouch_active:
-		ground_locomotion_state = _update_ground_locomotion(direction, Input.is_action_pressed("run"), delta)
+		ground_locomotion_state = _update_ground_locomotion(direction, wants_run, delta)
 	else:
 		if crouch_active:
 			_update_crouch_velocity(direction, delta)
@@ -190,6 +198,16 @@ func _physics_process(delta: float) -> void:
 	elif velocity.x != 0.0:
 		sprite.flip_h = velocity.x < 0.0
 	move_and_slide()
+
+	# The existing run animation can persist briefly while braking for the next foot contact.
+	var running := (grounded_before and is_on_floor() and not preparing_jump and not recovering
+		and wants_run and direction != 0.0 and ground_locomotion_state in ["run_start", "run"]
+		and absf(get_real_velocity().x) > 1.0)
+	if running:
+		stamina.spend_running(delta)
+		run_requires_new_press = stamina.is_exhausted()
+	else:
+		stamina.advance_recovery(delta)
 
 	if not is_on_floor():
 		_play_state(_air_state(jumping))
@@ -205,6 +223,7 @@ func _physics_process(delta: float) -> void:
 		_play_state(ground_locomotion_state)
 
 func _step_attack(delta: float) -> void:
+	stamina.advance_recovery(delta, true)
 	var frames := sprite.sprite_frames
 	var fps := frames.get_animation_speed(current_state)
 	# Use the ground braking rate, increasing it if playback ends sooner.
@@ -336,6 +355,8 @@ func _try_respawn() -> bool:
 	hurtbox.set_receiving_damage(true)
 	sprite.flip_h = initial_flip_h
 	_play_state("idle", true)
+	run_requires_new_press = false
+	stamina.restore_full()
 	health.reset_health(respawn_health_ratio)
 	return true
 

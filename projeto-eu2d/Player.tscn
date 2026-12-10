@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dxrtwpep3k3ur" path="res://player.gd" id="script"]
 [ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://player_stamina.gd" id="stamina"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 radius = 19.0
@@ -32,6 +33,9 @@ animation = &"idle"
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("stamina")
 
 [node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
 collision_layer = 2
