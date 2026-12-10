@@ -157,8 +157,9 @@ func _test_height_and_reactions() -> void:
 	Input.action_press(&"crouch")
 	_check(await _until(func() -> bool: return _player.current_state == "crouch_idle"), "player reaches crouched posture")
 	_press(&"attack")
+	_check(await _until(func() -> bool: return _stalker.health.current_hp == 45), "real crouch punch hits the low body")
 	await _ticks(30)
-	_check(_player.current_state == "crouch_idle" and _stalker.health.current_hp == 55, "shipped crouch has no punch")
+	_check(_player.current_state == "crouch_idle" and _stalker.health.current_hp == 45, "crouch punch returns to idle after one hit")
 	Input.action_release(&"crouch")
 
 	await _setup(-170.0)

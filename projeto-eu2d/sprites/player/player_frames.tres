@@ -103,6 +103,28 @@
 [ext_resource type="Texture2D" uid="uid://bniwlyhvtrdtr" path="res://sprites/player/walk/walk_006.png" id="walk_006"]
 [ext_resource type="Texture2D" uid="uid://rcbj1bqbm63s" path="res://sprites/player/walk/walk_007.png" id="walk_007"]
 [ext_resource type="Texture2D" uid="uid://dd1xniey8pa65" path="res://sprites/player/walk/walk_008.png" id="walk_008"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_001.png" id="crouch_attack_1_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_002.png" id="crouch_attack_1_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_003.png" id="crouch_attack_1_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_004.png" id="crouch_attack_1_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_005.png" id="crouch_attack_1_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_attack_1/crouch_attack_1_006.png" id="crouch_attack_1_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_001.png" id="crouch_kick_1_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_002.png" id="crouch_kick_1_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_003.png" id="crouch_kick_1_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_004.png" id="crouch_kick_1_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_005.png" id="crouch_kick_1_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_006.png" id="crouch_kick_1_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_007.png" id="crouch_kick_1_007"]
+[ext_resource type="Texture2D" path="res://sprites/player/crouch_kick_1/crouch_kick_1_008.png" id="crouch_kick_1_008"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_001.png" id="kick_1_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_002.png" id="kick_1_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_003.png" id="kick_1_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_004.png" id="kick_1_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_005.png" id="kick_1_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_006.png" id="kick_1_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_007.png" id="kick_1_007"]
+[ext_resource type="Texture2D" path="res://sprites/player/kick_1/kick_1_008.png" id="kick_1_008"]
 
 [sub_resource type="AtlasTexture" id="attack_0"]
 atlas = ExtResource("attack")
@@ -652,4 +674,85 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_attack_1_006")
+}],
+"loop": 0,
+"name": &"crouch_attack_1",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("crouch_kick_1_008")
+}],
+"loop": 0,
+"name": &"crouch_kick_1",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("kick_1_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("kick_1_008")
+}],
+"loop": 0,
+"name": &"kick_1",
+"speed": 16.0
 }]

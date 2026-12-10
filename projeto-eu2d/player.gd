@@ -3,12 +3,12 @@ extends CharacterBody2D
 signal attack_hit(target: Node, damage: int, attack: StringName)
 
 const RUN_STATES := ["run_start", "run", "run_stop"]
-const ATTACK_STATES := ["attack_1", "attack_2"]
 const NORMALIZED_SPRITE_STATES := [
 	"idle", "walk", "run_start", "run", "run_stop",
 	"jump_start", "jump_rise", "jump_apex", "jump_fall", "land",
 	"crouch_enter", "crouch_idle", "crouch_walk", "crouch_exit",
-	"attack_1", "attack_2", "hurt", "death", "death_2",
+	"attack_1", "attack_2", "crouch_attack_1", "crouch_kick_1", "kick_1",
+	"hurt", "death", "death_2",
 ]
 const RUN_START_DURATION := 4.0 / 16.0
 const RUN_STOP_DURATION := 4.0 / 8.0
@@ -27,6 +27,9 @@ const RUN_FRAME_DURATION := 1.0 / 16.0
 @export var impact_frames := Vector2i(3, 4)
 @export var attack_1_damage: int = 10
 @export var attack_2_damage: int = 15
+@export var crouch_attack_1: PlayerMeleeAttack
+@export var crouch_kick_1: PlayerMeleeAttack
+@export var kick_1: PlayerMeleeAttack
 
 @export_group("Damage Reaction")
 @export_range(0.0, 1000.0, 1.0, "or_greater", "suffix:px/s") var knockback_speed: float = 180.0
@@ -50,7 +53,6 @@ const RUN_FRAME_DURATION := 1.0 / 16.0
 @onready var standing_center_y := body_collision.position.y
 @onready var attack_hitbox: Area2D = $AttackHitbox
 @onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
-@onready var attack_hitbox_right_x := attack_hitbox.position.x
 @onready var health: CombatHealth = $Health
 @onready var stamina: PlayerStamina = $Stamina
 @onready var hurtbox: CombatHurtbox = $Hurtbox
@@ -65,7 +67,10 @@ var respawn_position: Vector2
 
 var current_state := ""
 var ground_locomotion_state := "idle"
-var attack_requested := false
+var melee_attacks: Dictionary[String, PlayerMeleeAttack] = {}
+var active_attack: PlayerMeleeAttack
+var attack_query := PhysicsShapeQueryParameters2D.new()
+var attack_requested: StringName
 var combo_buffered := false
 var attack_finished := false
 var attack_hitbox_active := false
@@ -91,7 +96,19 @@ var respawn_requested := false
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.frame_changed.connect(_sync_attack_hitbox)
-	attack_hitbox.area_entered.connect(_on_attack_area_entered)
+	melee_attacks = {
+		"attack_1": _standing_punch(attack_1_damage, stamina.attack_1_stamina_cost),
+		"attack_2": _standing_punch(attack_2_damage, stamina.attack_2_stamina_cost),
+		"crouch_attack_1": crouch_attack_1,
+		"crouch_kick_1": crouch_kick_1,
+		"kick_1": kick_1,
+	}
+	attack_shape.shape = attack_shape.shape.duplicate()
+	attack_query.shape = attack_shape.shape
+	attack_query.collision_mask = attack_hitbox.collision_mask
+	attack_query.collide_with_bodies = false
+	attack_query.collide_with_areas = true
+	attack_query.exclude = [hurtbox.get_rid()]
 	crouched_shape = standing_shape.duplicate() as CapsuleShape2D
 	crouched_shape.height = clampf(crouch_collision_height, standing_shape.radius * 2.0, standing_shape.height)
 	# The upper capsule shares the standing capsule's top and covers the entire added region.
@@ -112,23 +129,36 @@ func _ready() -> void:
 	else:
 		_play_state("idle")
 
+func _standing_punch(damage: int, stamina_cost: float) -> PlayerMeleeAttack:
+	var punch := PlayerMeleeAttack.new()
+	punch.damage = damage
+	punch.stamina_cost = stamina_cost
+	punch.hitbox_offset = attack_hitbox.position
+	punch.hitbox_size = (attack_shape.shape as RectangleShape2D).size
+	punch.impact_frames = impact_frames
+	return punch
+
 func _unhandled_input(event: InputEvent) -> void:
-	if not death_animation.is_empty() or current_state == "hurt" or not event.is_action_pressed(&"attack"):
+	var punch_pressed := event.is_action_pressed(&"attack")
+	var kick_pressed := event.is_action_pressed(&"kick")
+	if (not punch_pressed and not kick_pressed) or not death_animation.is_empty() or current_state == "hurt":
 		return
-	if current_state == "attack_1":
+	if active_attack != null:
 		# Read the displayed frame at the press, including the final combo frame.
 		var inside_combo_window := sprite.frame >= combo_frames.x and sprite.frame <= combo_frames.y
-		if inside_combo_window and sprite.is_playing() and is_on_floor():
+		if current_state == "attack_1" and punch_pressed and inside_combo_window and sprite.is_playing() and is_on_floor():
 			combo_buffered = true
 		return
 	var recovering := current_state in ["land", "crouch_enter", "crouch_exit"] and sprite.is_playing()
-	if current_state not in ["attack_2", "jump_start"] and not recovering and not crouched and is_on_floor():
-		attack_requested = true
+	if current_state != "jump_start" and not recovering and is_on_floor():
+		# Punch wins when both inputs arrive before the same physics step.
+		if punch_pressed or attack_requested.is_empty():
+			attack_requested = &"attack" if punch_pressed else &"kick"
 
 func _physics_process(delta: float) -> void:
 	var grounded_before := is_on_floor()
-	var wants_attack := attack_requested
-	attack_requested = false
+	var requested_attack := attack_requested
+	attack_requested = &""
 	if not grounded_before:
 		velocity += get_gravity() * delta
 
@@ -145,15 +175,13 @@ func _physics_process(delta: float) -> void:
 		if not grounded_before:
 			_play_state(_air_state(true))
 
-	if current_state in ATTACK_STATES:
+	if active_attack != null:
 		if not grounded_before:
 			_play_state(_air_state(false))
 		elif not attack_finished:
 			_step_attack(delta)
 			return
-		elif (current_state == "attack_1" and combo_buffered
-			and stamina.try_consume(stamina.attack_2_stamina_cost)):
-			_play_state("attack_2")
+		elif current_state == "attack_1" and combo_buffered and _try_start_attack("attack_2"):
 			_step_attack(delta)
 			return
 
@@ -172,14 +200,14 @@ func _physics_process(delta: float) -> void:
 		preparing_jump = true
 		recovering = false
 
-	if (wants_attack and grounded_before and not preparing_jump and not recovering and not crouch_active
-		and stamina.try_consume(stamina.attack_1_stamina_cost)):
-		ground_locomotion_state = "idle"
-		run_stop_contact_remaining = -1.0
-		slowing_to_walk = false
-		_play_state("attack_1")
-		_step_attack(delta)
-		return
+	var changing_posture := current_state in ["crouch_enter", "crouch_exit"] and sprite.is_playing()
+	if not requested_attack.is_empty() and grounded_before and not preparing_jump and not recovering and not changing_posture:
+		var attack := "attack_1" if requested_attack == &"attack" else "kick_1"
+		if crouched:
+			attack = "crouch_" + attack
+		if _try_start_attack(attack):
+			_step_attack(delta)
+			return
 
 	if jumping:
 		velocity.y = jump_velocity
@@ -224,22 +252,39 @@ func _physics_process(delta: float) -> void:
 				run_stop_contact_remaining = -1.0
 		_play_state(ground_locomotion_state)
 
+func _try_start_attack(attack: String) -> bool:
+	var settings := melee_attacks.get(attack) as PlayerMeleeAttack
+	if settings == null or not stamina.try_consume(settings.stamina_cost):
+		return false
+	ground_locomotion_state = "idle"
+	run_stop_contact_remaining = -1.0
+	slowing_to_walk = false
+	_play_state(attack)
+	return true
+
 func _step_attack(delta: float) -> void:
 	stamina.advance_recovery(delta, true)
-	var frames := sprite.sprite_frames
-	var fps := frames.get_animation_speed(current_state)
-	# Use the ground braking rate, increasing it if playback ends sooner.
-	var deceleration := maxf(run_speed, speed) * maxf(1.0 / RUN_STOP_DURATION, fps / frames.get_frame_count(current_state))
-	velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
+	if crouched:
+		velocity.x = 0.0
+	else:
+		var frames := sprite.sprite_frames
+		var fps := frames.get_animation_speed(current_state)
+		# Use the ground braking rate, increasing it if playback ends sooner.
+		var deceleration := maxf(run_speed, speed) * maxf(1.0 / RUN_STOP_DURATION, fps / frames.get_frame_count(current_state))
+		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
 	move_and_slide()
 	if not is_on_floor():
 		_play_state(_air_state(false))
+		return
+	_sync_attack_hitbox()
+	if attack_hitbox_active:
+		_apply_attack_hits()
 
 func _sync_attack_hitbox() -> void:
-	var inside_impact_window := sprite.frame >= impact_frames.x and sprite.frame <= impact_frames.y
 	var active := (
-		inside_impact_window and current_state in ATTACK_STATES
+		active_attack != null and sprite.animation == StringName(current_state)
 		and sprite.is_playing() and not attack_finished and is_on_floor()
+		and sprite.frame >= active_attack.impact_frames.x and sprite.frame <= active_attack.impact_frames.y
 	)
 	_set_attack_hitbox_active(active)
 
@@ -249,24 +294,43 @@ func _set_attack_hitbox_active(active: bool) -> void:
 	attack_hitbox_active = active
 	attack_shape.set_deferred("disabled", not active)
 
-func _on_attack_area_entered(target_area: Area2D) -> void:
-	if not attack_hitbox_active or not is_on_floor() or is_ancestor_of(target_area):
-		return
-	# Each damage receiver owns its hurtboxes as direct children.
-	var target := target_area.get_parent()
-	if target == null or target == self:
-		return
-	var target_id := target.get_instance_id()
-	if hit_targets.has(target_id):
-		return
-	hit_targets[target_id] = true
+func _apply_attack_hits() -> void:
+	# As with the Bark Stalker, query the current pose after movement, without waiting for an Area2D overlap update.
+	attack_query.transform = attack_shape.global_transform
+	var space := get_world_2d().direct_space_state
+	var settings := active_attack
 	var attack := StringName(current_state)
-	var damage := attack_1_damage if attack == &"attack_1" else attack_2_damage
-	var target_hurtbox := target_area as CombatHurtbox
-	if target_hurtbox != null:
-		var direction := Vector2.LEFT if sprite.flip_h else Vector2.RIGHT
-		target_hurtbox.take_damage(DamageHit.new(damage, global_position, direction, Vector2.INF, self))
-	attack_hit.emit(target, damage, attack)
+	var direction := Vector2.LEFT if sprite.flip_h else Vector2.RIGHT
+	for overlap: Dictionary in space.intersect_shape(attack_query):
+		if not attack_hitbox_active:
+			break
+		var receiver := overlap.collider as CombatHurtbox
+		if receiver == null or is_ancestor_of(receiver):
+			continue
+		var target := receiver.get_parent()
+		var target_id := target.get_instance_id()
+		if hit_targets.has(target_id) or not _has_clear_strike(space, receiver, overlap.shape):
+			continue
+		hit_targets[target_id] = true
+		receiver.take_damage(DamageHit.new(settings.damage, global_position, direction, settings.knockback, self))
+		attack_hit.emit(target, settings.damage, attack)
+
+func _has_clear_strike(space: PhysicsDirectSpaceState2D, receiver: CombatHurtbox, shape_index: int) -> bool:
+	var owner := receiver.shape_find_owner(shape_index)
+	var target_center := receiver.to_global(receiver.shape_owner_get_transform(owner).origin)
+	var half_size := (attack_shape.shape as RectangleShape2D).size * 0.5
+	var point := attack_shape.to_local(target_center).clamp(-half_size, half_size)
+	var to := attack_shape.to_global(point)
+	var from := Vector2(global_position.x, to.y)
+	if from.is_equal_approx(to):
+		return true
+	var excluded: Array[RID] = [get_rid()]
+	var target := receiver.get_parent() as CollisionObject2D
+	if target != null:
+		excluded.append(target.get_rid())
+	var ray := PhysicsRayQueryParameters2D.create(from, to, collision_mask, excluded)
+	ray.hit_from_inside = true
+	return space.intersect_ray(ray).is_empty()
 
 func take_damage(hit: DamageHit) -> bool:
 	return hurtbox.take_damage(hit)
@@ -288,7 +352,7 @@ func _on_damage_received(hit: DamageHit, _applied_damage: int) -> void:
 		_play_state("hurt", true)
 
 func _cancel_actions() -> void:
-	attack_requested = false
+	attack_requested = &""
 	combo_buffered = false
 	attack_finished = false
 	hit_targets.clear()
@@ -509,11 +573,13 @@ func _run_transition_done() -> bool:
 	)
 
 func _on_animation_finished() -> void:
+	if sprite.animation != StringName(current_state):
+		return
 	if not death_animation.is_empty():
 		if current_state == death_animation and not death_visual_finished:
 			death_visual_finished = true
 			respawn_remaining = respawn_delay
-	elif current_state in ATTACK_STATES:
+	elif active_attack != null:
 		attack_finished = true
 		_set_attack_hitbox_active(false)
 	elif current_state == "run_start" or current_state == "run_stop":
@@ -524,13 +590,18 @@ func _play_state(next_state: String, restart: bool = false) -> void:
 		if not restart:
 			return
 		sprite.stop()
-	if current_state in ATTACK_STATES:
+	if active_attack != null:
 		combo_buffered = false
 		attack_finished = false
 		hit_targets.clear()
 		_set_attack_hitbox_active(false)
-	if next_state in ATTACK_STATES:
-		attack_hitbox.position.x = -attack_hitbox_right_x if sprite.flip_h else attack_hitbox_right_x
+	active_attack = melee_attacks.get(next_state) as PlayerMeleeAttack
+	if active_attack != null:
+		var offset := active_attack.hitbox_offset
+		if sprite.flip_h:
+			offset.x = -offset.x
+		attack_hitbox.position = offset
+		(attack_shape.shape as RectangleShape2D).size = active_attack.hitbox_size
 	if next_state in NORMALIZED_SPRITE_STATES:
 		# Align the centered 512 px texture's pivot (256, 448) to the body's feet.
 		sprite.position = Vector2.ZERO
@@ -552,5 +623,5 @@ func _play_state(next_state: String, restart: bool = false) -> void:
 			sprite.visible = false
 		return
 	sprite.visible = true
-	if next_state in ATTACK_STATES:
+	if active_attack != null:
 		_sync_attack_hitbox()

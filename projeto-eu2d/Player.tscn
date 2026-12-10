@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://player_stamina.gd" id="stamina"]
+[ext_resource type="Script" path="res://combat/player_melee_attack.gd" id="melee_attack"]
 
 [sub_resource type="CapsuleShape2D" id="body"]
 radius = 19.0
@@ -17,8 +18,38 @@ size = Vector2(54, 26)
 radius = 19.0
 height = 164.0
 
+[sub_resource type="Resource" id="crouch_attack_1"]
+script = ExtResource("melee_attack")
+damage = 10
+stamina_cost = 10.0
+hitbox_offset = Vector2(47, -62)
+hitbox_size = Vector2(30, 14)
+impact_frames = Vector2i(3, 3)
+knockback = Vector2(150, 0)
+
+[sub_resource type="Resource" id="crouch_kick_1"]
+script = ExtResource("melee_attack")
+damage = 12
+stamina_cost = 12.0
+hitbox_offset = Vector2(62, -35)
+hitbox_size = Vector2(34, 24)
+impact_frames = Vector2i(4, 4)
+knockback = Vector2(200, 0)
+
+[sub_resource type="Resource" id="kick_1"]
+script = ExtResource("melee_attack")
+damage = 15
+stamina_cost = 15.0
+hitbox_offset = Vector2(69, -101)
+hitbox_size = Vector2(28, 26)
+impact_frames = Vector2i(4, 4)
+knockback = Vector2(220, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=297592745]
 script = ExtResource("script")
+crouch_attack_1 = SubResource("crouch_attack_1")
+crouch_kick_1 = SubResource("crouch_kick_1")
+kick_1 = SubResource("kick_1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=823141780]
 position = Vector2(0, -84)
@@ -52,6 +83,7 @@ shape = SubResource("hurtbox_shape")
 position = Vector2(49, -124)
 collision_layer = 0
 collision_mask = 2
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
