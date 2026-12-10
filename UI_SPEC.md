@@ -33,7 +33,7 @@ Os PNGs RGBA em `res://ui/hud/textures/` usam compressão sem perdas e ficam sem
 | Healing | A vida avança suavemente até o novo valor. Um brilho acompanha o preenchimento e perde opacidade durante a transição. |
 | Critical Health | Com vida positiva até 20%, inclusive, a cor do preenchimento pulsa suavemente em vermelho. Ao sair dessa faixa, o preenchimento recupera a cor original. |
 | Consumo e regeneração de stamina | O preenchimento segue o saldo do componente com resposta mais rápida na redução e progressiva na recuperação. |
-| Esgotamento | A canaleta recebe um pulso verde discreto quando o saldo passa de positivo para zero, tanto na corrida quanto em um golpe que gasta o restante. |
+| Esgotamento | A canaleta recebe um pulso verde discreto quando uma corrida, um salto ou um golpe gasta o saldo restante. |
 
 O componente atual emite mudanças de saldo e sinais de esgotamento e recuperação da corrida. Uma tentativa recusada por saldo insuficiente não emite sinal.
 

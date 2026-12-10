@@ -8,6 +8,7 @@ signal stamina_recovered
 @export_range(0.01, 1000.0, 0.01, "or_greater") var max_stamina: float = 100.0
 @export_range(0.0, 1000.0, 0.01, "or_greater") var initial_stamina: float = 100.0
 @export_range(0.0, 1000.0, 0.01, "or_greater") var run_stamina_cost_per_second: float = 10.0
+@export_range(0.0, 1000.0, 0.01, "or_greater") var jump_stamina_cost: float = 10.0
 @export_range(0.0, 1000.0, 0.01, "or_greater") var attack_1_stamina_cost: float = 10.0
 @export_range(0.0, 1000.0, 0.01, "or_greater") var attack_2_stamina_cost: float = 15.0
 @export_range(0.0, 1000.0, 0.01, "or_greater") var stamina_regeneration_rate: float = 20.0
@@ -26,6 +27,7 @@ func _ready() -> void:
 	max_stamina = maxf(0.01, _nonnegative(max_stamina))
 	initial_stamina = minf(_nonnegative(initial_stamina), max_stamina)
 	run_stamina_cost_per_second = _nonnegative(run_stamina_cost_per_second)
+	jump_stamina_cost = minf(_nonnegative(jump_stamina_cost), max_stamina)
 	attack_1_stamina_cost = minf(_nonnegative(attack_1_stamina_cost), max_stamina)
 	attack_2_stamina_cost = minf(_nonnegative(attack_2_stamina_cost), max_stamina)
 	stamina_regeneration_rate = _nonnegative(stamina_regeneration_rate)

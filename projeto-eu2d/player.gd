@@ -159,13 +159,15 @@ func _physics_process(delta: float) -> void:
 
 	# Godot stops playback at the end of the final non-looping frame.
 	var preparing_jump := grounded_before and current_state == "jump_start"
-	var jumping := preparing_jump and not sprite.is_playing()
+	var jump_ready := preparing_jump and not sprite.is_playing()
+	var jumping := jump_ready and stamina.try_consume(stamina.jump_stamina_cost)
 	var direction := Input.get_axis("move_left", "move_right")
 	var recovering := current_state == "land" and sprite.is_playing()
 	var crouch_active := crouched
 	if grounded_before and not preparing_jump and not recovering:
 		crouch_active = _update_crouch(Input.is_action_pressed("crouch"), direction)
-	if grounded_before and not preparing_jump and not crouch_active and Input.is_action_just_pressed("jump"):
+	if (grounded_before and not preparing_jump and not crouch_active and Input.is_action_just_pressed("jump")
+		and stamina.can_consume(stamina.jump_stamina_cost)):
 		_play_state("jump_start")
 		preparing_jump = true
 		recovering = false
@@ -206,14 +208,14 @@ func _physics_process(delta: float) -> void:
 	if running:
 		stamina.spend_running(delta)
 		run_requires_new_press = stamina.is_exhausted()
-	else:
+	elif not jumping or stamina.jump_stamina_cost == 0.0:
 		stamina.advance_recovery(delta)
 
 	if not is_on_floor():
 		_play_state(_air_state(jumping))
 	elif not grounded_before and not current_state.is_empty():
 		_play_state("land")
-	elif (preparing_jump and not jumping) or recovering or crouch_active:
+	elif (preparing_jump and not jump_ready) or recovering or crouch_active:
 		return
 	else:
 		if absf(get_real_velocity().x) <= 1.0:

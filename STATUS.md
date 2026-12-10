@@ -149,6 +149,8 @@ O controlador cobra corrida durante o deslocamento ativo e usa a frenagem existe
 
 **Próxima etapa.** Avaliar o balanceamento em jogo com o HUD gráfico.
 
+**Custo de salto.** O impulso consome 10 pontos de stamina por padrão. O parâmetro `jump_stamina_cost` fica no nó **Stamina** do jogador. O salto exige saldo suficiente e a cobrança ocorre uma vez, quando o personagem decola. Uma preparação interrompida preserva o saldo. A barra verde acompanha o gasto pelo sinal existente e pulsa se o salto esgotar a stamina. [STAMINA_SPEC.md](STAMINA_SPEC.md)
+
 ### HUD gráfico do protagonista v1.0
 
 Implementado em 09/12/2026 em `projeto-eu2d/ui/hud.tscn` e integrado ao cenário existente. O HUD usa dois recortes da arte `novos-movimentos/HUD-vida-stamina.png`, com molduras estáticas, canaletas vazias e preenchimentos independentes. A vida vermelha mede 112 × 16 px lógicos e a stamina verde mede 86 × 10 px. As duas barras mantêm a margem de 12 px no canto superior esquerdo.
