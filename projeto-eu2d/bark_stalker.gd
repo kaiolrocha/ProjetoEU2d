@@ -366,7 +366,8 @@ func _play(animation: StringName, duration := 0.0, playback_rate := 1.0) -> void
 
 
 func _sync_pose() -> void:
-	var center := head_center
+	# The idle source has a separate calibration around the same ground pivot.
+	var center := Vector2(33.0, -45.0) if sprite.animation == &"idle" else head_center
 	var poses: Array = HEAD_POSES.get(sprite.animation, [])
 	if sprite.frame < poses.size():
 		center = poses[sprite.frame]

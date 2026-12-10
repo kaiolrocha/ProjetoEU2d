@@ -44,6 +44,9 @@ func _test_assets_and_patrol() -> void:
 			var bounds := image.get_used_rect()
 			_check(image.get_size() == Vector2i(512, 512) and bounds.has_area()
 				and Rect2i(1, 1, 510, 510).encloses(bounds), "transparent margins for %s/%d" % [animation, i])
+			if animation == &"idle":
+				var height := bounds.size.y * _stalker.sprite.scale.y
+				_check(height >= 65.0 and height <= 75.0, "idle matches the master height range")
 	_check(_stalker.sprite.scale == Vector2(0.25, 0.25)
 		and _stalker.sprite.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "uniform scale and linear filtering")
 	_check(_stalker.state == State.IDLE and is_zero_approx(_stalker.position.x), "starts idle on the floor")
