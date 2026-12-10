@@ -1,11 +1,11 @@
-# LEVEL_DESIGN_SPEC — Métricas da Vertical Slice v0.1
+# LEVEL_DESIGN_SPEC — Floresta de Elyndor: Raízes Esquecidas
 
-**Versão** — 1.0 · 10/12/2026\
-**Base** — Cena existente `TestLevel.tscn`, controladores e recursos ativos no Godot 4.7.2. Leitura de código e cenas, medição do alfa dos PNGs e cálculo do salto a 60 passos/s. O executável local abriu a cena principal em modo sem interface. As distâncias de salto abaixo são resultados do modelo discreto, com validação em jogo pendente. As dimensões recomendadas são hipóteses de blockout.
+**Versão** — 1.1 · 10/12/2026\
+**Base** — Cena existente `TestLevel.tscn`, controladores e recursos ativos no Godot 4.7.2. A revisão confere código e cenas e reaproveita as medições de alfa e o modelo de salto a 60 passos/s do levantamento v1.0. As distâncias calculadas e as dimensões propostas dependem de conferência jogável.
 
 ## Movimento, postura e stamina
 
-Unidades de mundo abreviadas como **u**. Um tile de referência mede 32 u, corresponde a 16 px na arte e ocupa 16 px lógicos no zoom vigente. Origem dos personagens no eixo dos pés, com Y positivo para baixo.
+Unidades de mundo abreviadas como **u**. Um tile de referência mede 32 u e ocupa 16 px lógicos no zoom vigente. A densidade gráfica é uma escolha de produção registrada no [TILESET_SPEC.md](TILESET_SPEC.md). Origem dos personagens no eixo dos pés, com Y positivo para baixo.
 
 | Dado efetivo | Valor | Origem e consequência |
 |---|---|---|
@@ -75,7 +75,7 @@ Medir vãos de borda a borda, altura de piso a piso e folgas pelo volume físico
 
 - **Dimensões e contatos.** Silhueta em idle de ≈63 × 217 u. Corpo 48 × 212 u centrado em (0, −106). Hurtbox 50 × 204 u em (0, −102). Golpes escolhem entre duas animações de 8 quadros a 8 FPS, com impacto no quadro 005. O retângulo de impacto mede 88 × 48 u, centrado em (±65, −136), logo abrange 21 a 109 u à frente e Y de −160 a −112. Inicia a até 78 u na horizontal e com diferença vertical de até 36 u. Dano efetivo de 20 ou 25 HP e recuperação de 1 ou 1,5 s após o fim da animação. Consulta de linha na altura do soco bloqueia ataque através de corpos na máscara 1.
 - **Patrulha e perseguição.** 40 e 55 u/s, raio de patrulha 120 u em relação ao nascimento (faixa nominal de 240 u), pausa de 1 s. Na cena inicia em X = 740 u, patrulha nominal X = 620–860 u. Detecção por área circular de 200 u em (0, −82), sobreposição da hurtbox e distância entre origens de até 200 u. A perseguição desconsidera alvos a mais de 260 u em X do ponto de nascimento e perde referência após 2 s sem detecção. Detecção por área pode alcançar o outro lado de uma parede. A verificação de obstrução está no golpe.
-- **Paredes, bordas e plataformas.** Raios de chão em (±32, −6) até Y = +16 e de parede em Y = −26 até ±27 u. Além dos raios, `test_move` consulta a próxima passada do corpo. Na patrulha, borda/parede inverte a direção com pausa. Em perseguição, para e aguarda diante da obstrução. Move-se por piso contínuo, ao nível e com altura suficiente. Colocá-la diretamente no piso da arena ou na plataforma designada. A IA carece de salto, corrida e caminho entre desníveis.
+- **Paredes, bordas e plataformas.** Raios de chão em (±32, −6) até Y = +16 e de parede em Y = −26 até ±27 u. Além dos raios, `test_move` consulta a próxima passada do corpo. Na patrulha, borda/parede inverte a direção com pausa. Em perseguição, para diante da obstrução. O critério de abandono consulta a posição do alvo em relação ao nascimento, portanto o comportamento observado e o ponto de retorno devem ser conferidos em campo. Move-se por piso contínuo, ao nível e com altura suficiente. Colocá-la diretamente no piso da arena ou na plataforma designada. A IA carece de salto, corrida e caminho entre desníveis.
 - **Dano e morte.** Knockback padrão de 72 u/s (40% de 180), desaceleração de 900 u/s² e trava na borda enquanto em `hurt` e apoiada, com 2 s de resistência a interrupção após a reação. Em morte zera o deslocamento horizontal, desativa detecção e dano, conserva apoio com círculo de 48 u de diâmetro centrado em (0, −24) e sai da camada corporal. O envelope da animação no sentido original vai de X ≈−66 a +83 u e Y ≈−221 a +1,2 u. O último quadro mede ≈149 × 41 u em alfa ≥128. Permanece por 3 s após terminar a morte.
 
 | Espaço de combate | Recomendação de área livre | Critério |
@@ -87,15 +87,31 @@ Medir vãos de borda a borda, altura de piso a piso e folgas pelo volume físico
 
 ## Estrutura preliminar da fase
 
-Percurso horizontal de referência com **4160 × 960 u de área apresentável** (2080 × 480 px de referência, 130 × 30 tiles, cerca de 3,25 × 1,33 vistas). As larguras abaixo são faixas consecutivas antes de dobras de percurso. A fase pode usar níveis alternativos curtos ou uma rota superior opcional, sem somar largura à caixa da câmera.
+**Proposta para o blockout** — 5248 × 960 u de área apresentável (164 × 30 células físicas, cerca de 4,1 × 1,33 vistas). A proposta anterior de 4160 × 960 u reservava apenas 512 u para o encerramento. Inserir ali a arena e o mirante comprimiria o combate, a saída e o respiro final. A proposta adiciona 1088 u de largura para dar espaço próprio ao santuário e ao mirante. A altura inicial de 960 u continua plausível para um percurso predominantemente horizontal, com desníveis e ramais curtos. Ajustar ambos os eixos após conferir a câmera, as rotas e o encontro especial.
 
-| Trecho | Largura em u / px de referência / tiles / vistas | Intenção e geometria |
-|---|---|---|
-| Nascimento seguro | 640 / 320 / 20 / 0,50 | Piso livre, primeiros 256 u sem perigo, espaço atrás e à frente para ler os controles e o HUD. |
-| Movimentação | 640 / 320 / 20 / 0,50 | Caminhada e agachamento com vão de 128 u de altura opcional. Patamar de 32 u e plataforma ≥128 u com caminho de contorno. |
-| Plataformas e armadilha | 768 / 384 / 24 / 0,60 | Saltos fáceis entre apoios visíveis, uma instância de espinhos e aproximação plana. Rota completa a pé para quem estiver sem stamina. |
-| Encontro com a árvore | 960 / 480 / 30 / 0,75 | Área útil de combate de 768 × 384 u integrada ao trecho, com margem de leitura na entrada e recuo sem espinhos. |
-| Exploração e reserva de checkpoint | 640 / 320 / 20 / 0,50 | Pequeno retorno ou ramal superior de até dois degraus. Reservar 256 × 224 u para um futuro checkpoint e pausa segura. |
-| Área final e saída | 512 / 256 / 16 / 0,40 | Encerramento seguro, vão visual para uma ligação futura e cobertura de fundo até o limite da câmera. |
+Tomar X = 0 na borda esquerda e Y = 0 no piso de chegada como referência. As faixas agrupam momentos da progressão e podem compartilhar o mesmo enquadramento. Coordenadas, larguras e cotas abaixo são hipóteses para a primeira montagem.
 
-No blockout futuro, começar pelo piso e áreas de respiro com formas simples. Confirmar alturas livres, trajetória, pouso com atraso e direção invertida, aproximação com stamina vazia, deslocamento agachado de ida e volta, leitura de perigos no enquadramento, arena com knockback e retorno ao nascimento. Conferir colisores e raios em debug, com geometria provisória no mesmo mapa de trabalho. Montar ramais e entradas de região só após validar a passagem principal. Manter escala estável entre mapas, pares de pontos de entrada/saída, espaço de chegada equivalente à área segura e limites de câmera próprios. O método de troca de cenas, a persistência e o sistema de checkpoints ficam pendentes de definição.
+| Faixa X em u | Largura e células | Momentos na ordem da rota | Implantação de partida |
+|---|---:|---|---|
+| 0–768 | 768 · 24 | 1. Chegada e portal destruído → 2. Clareira inicial segura | Nascimento proposto em (320, 0), vestígios em torno de X = 160, fora da faixa de circulação. Piso livre, espaço para ler HUD e ambiente, sem ameaça ou desnível obrigatório. |
+| 768–1408 | 640 · 20 | 3. Introdução à movimentação → 4. Exploração da floresta | Caminhada e corrida em piso plano. Breve passagem opcional sob raiz com 128 u de altura e saída livre para levantar. Via principal a pé. |
+| 1408–2176 | 768 · 24 | 5. Ruínas e vestígios ancestrais → 6. Plataformas e perigos contextuais | Enquadrar um marco megalítico antes da primeira armadilha. Candidato de espinhos em (1760, 0), em variante de rota com contorno a pé. Patamar opcional de 32 u, vãos de 64–96 u e pista de 96–128 u. Fundo recuperável. |
+| 2176–3072 | 896 · 28 | 7. Primeiro encontro com a árvore humanoide | Nascimento candidato em (2624, 0), patrulha nominal X = 2504–2744. Reservar cerca de 768 × 384 u úteis em piso contínuo para aproximação, socos, reação, recuo e passagem após o combate. |
+| 3072–3712 | 640 · 20 | 8. Passagens secretas → 9. Descanso | Ramal curto sob raízes ou acima de um desnível, com retorno ao caminho. Refúgio candidato perto de (3488, 0), espaço livre de 256 × 224 u e sem acesso da árvore. Reserva para checkpoint futuro. |
+| 3712–4608 | 896 · 28 | 10. Santuário ancestral e encontro especial | Separar espaço de leitura do acesso e piso útil da arena. A largura é uma reserva baseada na arena de uma árvore; guardião, comportamento, dimensões finais e condição de encerramento dependem de definição. |
+| 4608–5248 | 640 · 20 | 11. Mirante final e ligação futura | Travessia segura a partir da saída do santuário. Marco de observação candidato em X ≈ 4928. Cobrir a borda da câmera e reservar fechamento físico provisório onde a transição será conectada. |
+
+### Câmera, segurança e retomada
+
+- Para a caixa inicial `Rect2(0, −640, 5248, 960)`, o centro da câmera pode ir de X = 640 a 4608 e Y = −280 a −40. O snap no nascimento proposto (320, 0) coloca o centro em (640, −120). A vista inicial cobre X = 0–1280 e Y = −480–240. A vista final, com o centro no limite direito, cobre X = 3968–5248. Isolar o mirante da patrulha, da detecção e do alcance do futuro guardião, inclusive se parte do santuário ainda estiver visível.
+- Conferir a caixa inicial com e sem clamp, no primeiro quadro e durante espera, respawn e primeiros passos. Considerar os limites reais da câmera, zona efetiva de ±240 u em X e ±160 u em Y, offset dos pés e envelopes visuais de todas as poses inimigas. Mesmo na ponta nominal de patrulha mais próxima, a árvore proposta está além da vista inicial. Verificar também a aproximação e perseguição, que dependem da posição do alvo e do caminho. Evitar detecção através de paredes na chegada e no refúgio com distância ou separação física suficiente.
+- Dar ao jogador tempo de ver o inimigo e recuar antes da troca de golpes. Confirmar no blockout a margem de ≥160 u de recuo e de distância entre espinhos e zona de combate, usando a perseguição em ambas as direções. Para a leitura, manter visíveis a linha de apoio, o próximo pouso e a silhueta dos atores nas bordas e sob a área reservada ao HUD.
+- Proteger o nascimento e a pausa após o combate com piso contínuo, sem colisões sobre o ponto de reaparecimento. O refúgio dá espaço para regeneração naturalmente. A recuperação de HP ou ativação de checkpoint depende de sistema futuro. Reservar saída caminhável e segura do santuário ao mirante, incluindo retorno em direção à arena conforme a regra futura de conclusão.
+
+### Requisitos da próxima etapa
+
+1. Registrar o retângulo de câmera, o caminho obrigatório e os retornos. Marcar posição de nascimento, vestígios do portal, limites físicos, ruínas, plataformas, espinhos, ramal, ponto de descanso, árvore, arena e mirante em unidades de mundo. Usar formas provisórias e medir a extensão visível nos extremos de subida e queda.
+2. Conferir manualmente a passagem com as cápsulas em pé e agachada, a movimentação a 200/400/90 u/s, a preparação do salto a partir de caminhada ou corrida, o pouso e o retorno em direção inversa. Usar o envelope modelado de 142,3 u de subida e ≈216 u no mesmo nível como referência para folgas, com rota a pé para stamina vazia. Medir tetos, distância de preparação e largura dos apoios.
+3. Posicionar a armadilha visível antes da decisão. Reservar piso para o knockback da armadilha (180 u/s horizontal e impulso de 220 u/s para cima, compensando a queda) e dos golpes comuns. Conferir a separação do combate, os raios da árvore, o envelope visual de morte, o alcance do jogador de 76 u e da árvore de 109 u e o retorno ao ponto de nascimento.
+4. Usar percurso obrigatório compatível com o repertório existente. Esquiva, bloqueio, ataque aéreo, salto duplo, coyote time, jump buffer e descida obrigatória por plataforma one-way ficam fora do percurso. Confirmar travessia por baixo e apoio por cima antes de depender de one-way. Usar fossos recuperáveis ou barreiras enquanto a queda do jogador vivo carecer de recuperação.
+5. Representar portal, santuário e saída regional por reservas espaciais. A cronologia do portal, guardião e condição de resolução, checkpoint e persistência, eventual zona de morte, itens e transição de mapas são dependências futuras. Revisar dimensões, ancoragens e segurança do mirante depois de definir esses sistemas.

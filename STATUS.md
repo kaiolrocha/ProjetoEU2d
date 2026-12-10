@@ -3,7 +3,7 @@
 **Última atualização:** 10/12/2026\
 **Motor:** Godot 4.x  
 **Técnica:** animação 2D quadro a quadro (Frame-by-frame)  
-**Estado geral:** Em desenvolvimento — Fase 01  
+**Estado geral:** Em desenvolvimento — especificações da primeira fase consolidadas\
 **Objetivo:** desenvolver um jogo 2D com um personagem capaz de andar, pular, agachar e atacar, com animações detalhadas, naturais e consistentes. O escopo inicial permanece em uma fase jogável, com possibilidade de uma segunda fase.
 
 ## Documentação obrigatória
@@ -16,7 +16,7 @@ Antes de gerar, editar, recortar, importar ou substituir qualquer animação, co
 
 Para produzir mapas e recursos de apresentação, consultar [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md).
 
-Consultar também [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_WORKFLOW.md](TILESET_WORKFLOW.md) e [TILESET_ERRORS.md](TILESET_ERRORS.md). Para valores efetivos do cenário de teste nesta revisão, usar as medidas do levantamento v1.0.
+Consultar também [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_WORKFLOW.md](TILESET_WORKFLOW.md) e [TILESET_ERRORS.md](TILESET_ERRORS.md). A direção aprovada está em [ART_DIRECTION_SPEC.md](ART_DIRECTION_SPEC.md). Para métricas efetivas e propostas de cenário, consultar a revisão atual das especificações.
 
 Consultar [STAMINA_SPEC.md](STAMINA_SPEC.md) antes de implementar ou alterar mecânicas de stamina.
 
@@ -24,7 +24,7 @@ Este STATUS registra progresso e próximas tarefas; não substitui as especifica
 
 ## Fase 01 — Personagem e animações
 
-**Estado:** Em andamento. Prioridade atual.
+**Estado:** Em andamento, com validações de animação pendentes.
 
 ### 1.1 — Arte e mudança de técnica
 
@@ -58,7 +58,7 @@ Cada checkbox abaixo representa uma animação com arte revisada, PNGs normaliza
 - [ ] `walk` v2.0 — oito quadros de uma única folha, 12 FPS e loop de aproximadamente 0,67 s. Aguardando avaliação visual pelo usuário.
 - [ ] `run` v1.0 — ciclo implementado e integrado à locomoção no chão. Oito quadros, 16 FPS, reprodução a 1,0× e loop de 0,5 s. Avaliação na Godot pendente.
 - [ ] `run_start` v1.0 — partida integrada ao movimento no chão, com aceleração progressiva. Quatro quadros, 16 FPS e duração de 0,25 s. Avaliação em jogo pendente.
-- [ ] `run_stop` v1.0 — frenagem progressiva até `idle` ao soltar a direção. Quatro quadros, 12 FPS e duração aproximada de 0,33 s. Avaliação em jogo pendente.
+- [ ] `run_stop` v1.0 — frenagem progressiva até `idle` ao soltar a direção. Quatro quadros, 8 FPS e duração nominal de 0,5 s. Avaliação em jogo pendente.
 
 #### Salto
 
@@ -163,11 +163,11 @@ A vida pisca em branco ao sofrer dano, mostra a perda temporariamente em cinza, 
 
 ## Fase 03 — Primeira fase do jogo
 
-**Estado:** Levantamento técnico concluído. Produção de arte e construção da fase pendentes.
+**Estado** — Direção artística, arte conceitual e consolidação técnica concluídas. Próxima etapa de cenário: blockout.
 
 ### Levantamento para cenários e tilesets v1.0
 
-Em 10/12/2026, foram conferidos os recursos ativos, as cenas e scripts. A Godot 4.7.2 local abriu a cena principal em modo sem interface. A área lógica é de 640 × 360 px, zoom de 0,5×, vista de 1280 × 720 u e zona morta efetiva de ±240 u na horizontal e ±160 u na vertical. A escala recomendada para o cenário é de **1 texel por 2 unidades de mundo**, com célula de **16 × 16 px (32 × 32 u)** e aproximadamente **40 × 22,5 tiles por vista**. A silhueta neutra mede ≈165 u no protagonista e 217 u na árvore.
+Em 10/12/2026, foram conferidos os recursos ativos, as cenas e scripts. A Godot 4.7.2 local abriu a cena principal em modo sem interface. A área lógica é de 640 × 360 px, zoom de 0,5×, vista de 1280 × 720 u e zona morta efetiva de ±240 u na horizontal e ±160 u na vertical. O levantamento v1.0 usou **16 px por célula de 32 u (0,5 texel/u)** como referência. A vista cobre **40 × 22,5 células físicas** em todas as densidades estudadas. A silhueta neutra mede ≈165 u no protagonista e 217 u na árvore.
 
 Caminhada a 200 u/s, corrida a 400 u/s e caminhada agachada a 90 u/s. O salto usa impulso de −520 u/s, gravidade de 980 u/s² e velocidade horizontal de até 200 u/s desde a decolagem, inclusive em corrida. O cálculo a 60 passos/s dá ápice de 142,3 u em 0,53 s, ≈1,08 s de voo e ≈216 u de deslocamento ideal no mesmo nível. A travessia em jogo com alturas e vãos novos segue pendente. O salto custa 10 pontos de stamina e necessita de preparação antes da borda. Para a primeira rota, preferir patamares de até 32 u, vãos de 64–96 u com desvio a pé e pouso de pelo menos 96 u.
 
@@ -175,9 +175,16 @@ Proposta técnica de `TileMapLayer` e `TileSet` com atlas sem perdas, 47 máscar
 
 **Documentos criados.** [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_WORKFLOW.md](TILESET_WORKFLOW.md) e [TILESET_ERRORS.md](TILESET_ERRORS.md).
 
-**Próximas etapas de cenário.** Definir direção e aprovar o conceito externo, consolidar materiais e paleta, conferir o salto na fase de blockout e então produzir o primeiro lote. Bioma, nome da região, paleta, iluminação, atmosfera, referência conceitual, arquitetura e materiais predominantes seguem em aberto.
+### Aprovação visual e consolidação técnica v1.1 — 10/12/2026
 
-- [ ] Definir tema, ambiente e objetivo da primeira fase.
+- **Região e arte aprovadas.** Floresta de Elyndor: Raízes Esquecidas, primeira referência visual registrada como [elyndor_concept_v01.png](arte-conceitual/cenarios/ancient_forest/elyndor_concept_v01.png). A ficha mantém DA-001 a DA-037 e registra **DA-038** (portal destruído após a chegada, com vestígios), **DA-039** (enquadramento inicial livre de inimigos e clareira segura) e **DA-040** (primeiro conceito como referência estética principal). [ART_DIRECTION_SPEC.md](ART_DIRECTION_SPEC.md)
+- **Exibição e gameplay conferidos por leitura.** O override da câmera em `TestLevel.tscn` usa ±240 u horizontais, em lugar dos ±360 u padrão do script, e ±160 u verticais. A árvore inicia o golpe a até 78 u e sua hitbox alcança 109 u. A caminhada é de 200 u/s, o ataque usa X e a animação `run_stop` usa 8 FPS. O protótipo tem uma plataforma sólida e sua face desenhada fica 2 u acima da colisão. A cópia local oculta a armadilha, que continua com sua área de dano configurada. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) · [TILESET_ERRORS.md](TILESET_ERRORS.md)
+- **Densidade, atlas e fundos.** Recomenda-se comparar 16, 32 e 64 px por célula física de 32 u, começando por 32 px e Linear. A alternativa de 128 px foi calculada para avaliar o custo de densidade alta. Os atlas candidatos de 32 px medem 320 × 240 px para solo e 160 × 40 px para plataformas. Fundos, ruínas e vegetação têm propostas de densidade e cobertura por plano. [TILESET_SPEC.md](TILESET_SPEC.md) · [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md)
+- **Blockout.** A proposta de 5248 × 960 u contempla chegada segura, introdução aos controles, ruínas, travessia, primeira árvore, segredos, descanso, santuário e mirante seguro. Validar em jogo as dimensões, saltos, postura, câmera nos extremos, percurso sem stamina, combate e one-way. Ainda dependem de definição o encontro especial e sua resolução, a sequência do portal, checkpoints, limites de queda do jogador vivo e a transição de região. Validar a densidade e a filtragem em movimento antes de aprovar a arte de produção. [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md)
+
+- [x] Definir a identidade da primeira fase e aprovar sua direção artística e referência principal.
+- [x] Consolidar as especificações de ambiente, tilesets e percurso.
+- [ ] Construir e validar o blockout da primeira fase.
 - [ ] Criar o cenário e os recursos visuais essenciais.
 - [ ] Construir o percurso, plataformas e obstáculos necessários.
 - [ ] Definir e implementar apenas os desafios necessários ao objetivo da fase.
@@ -213,7 +220,11 @@ Os oito erros identificados nas animações experimentais permanecem pendentes d
 
 ## Próximo passo
 
-**Fase 01, item 1.3 — Avaliar visualmente a locomoção na Godot.**
+**Fase 03 — Construir e validar o blockout da primeira fase de Elyndor.** Usar o [plano e os requisitos do blockout](LEVEL_DESIGN_SPEC.md#requisitos-da-próxima-etapa).
+
+### Histórico e verificações pendentes do protótipo
+
+**Fase 01, item 1.3 — Avaliar visualmente a locomoção na Godot.** Os registros de 09/12 descrevem o estado das entregas naquela data. Para parâmetros atuais, usar as especificações vigentes.
 
 1. Avaliar os ciclos de `idle`, `walk` e `run`, as transições `run_start` e `run_stop`, a inversão de direção e o ritmo das passadas em relação à velocidade.
 2. Avaliar o salto parado, andando e correndo, a saída de uma borda, a aterrissagem e a interrupção de `land` com um novo salto no cenário existente.

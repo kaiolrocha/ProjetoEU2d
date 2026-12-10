@@ -1,7 +1,7 @@
 # ANIMATION_SPEC — Especificações de animação
 
 **Projeto:** ProjetoEU2d  
-**Versão:** 1.8 — dano e morte direcional  
+**Versão** — 1.9 · parâmetros vigentes de locomoção e combate\
 **Motor:** Godot 4.x  
 **Técnica:** animação 2D quadro a quadro (frame-by-frame)  
 **Arquivos complementares:** `ANIMATION_ERRORS.md` e `ANIMATION_WORKFLOW.md`
@@ -162,7 +162,7 @@ Quantidades e FPS são metas de produção, não exigências absolutas. Primeiro
 - Folha RGBA `novos-movimentos/walk.png`, também presente em `sprites/player/walk/walk.png` no projeto Godot. A imagem mede 1774 × 887 px. A grade útil de 1772 × 886 px contém oito células de 443 × 443 px, em quatro colunas e duas linhas. Dois pixels excedentes à direita e um embaixo ficam fora do recorte.
 - Redução proporcional única de 443 para 345 px por célula (fator aproximado de 0,779), estimada pela comparação com `player_master.png`. As células reduzidas usam a mesma translação (82, 115) em canvas de 512 × 512 px, com eixo X = 256 e referência do chão em Y = 448. A altura visível varia de 312 a 320 px conforme a pose.
 - `SpriteFrames` usa somente os oito PNGs RGBA individuais de `sprites/player/walk/`, na ordem `walk_001.png` a `walk_008.png`, da esquerda para a direita e de cima para baixo. A direção original é a direita.
-- Loop a 12 FPS e velocidade de reprodução 1,0, com ciclo de aproximadamente 0,67 s. `idle` e `walk` compartilham posição local (0, 0), escala 0,515 e offset (0, −192) no `AnimatedSprite2D` centralizado. A direção usa `flip_h` e a velocidade de movimento permanece em 250 px/s.
+- Loop a 12 FPS e velocidade de reprodução 1,0, com ciclo de aproximadamente 0,67 s. `idle` e `walk` compartilham posição local (0, 0), escala 0,515 e offset (0, −192) no `AnimatedSprite2D` centralizado. A direção usa `flip_h` e a velocidade vigente é de 200 u/s em `player.gd`, sem override da cena.
 - Avaliação visual na Godot pendente, incluindo a assimetria das poses de balanço registrada em ANIM-009.
 
 ### 5.3. Jump — salto e aterrissagem
@@ -194,8 +194,8 @@ Quantidades e FPS são metas de produção, não exigências absolutas. Primeiro
 - Cada soco possui antecipação, aceleração, extensão/contato e recuperação. O tronco e o quadril podem girar moderadamente; o outro braço permanece coerente com a guarda.
 - O segundo soco deve começar a partir de uma pose compatível com a recuperação do primeiro quando usado em sequência.
 - Não duplicar mãos ou braços, trocar o lado anatômico, introduzir fragmentos de outro quadro ou alongar membros para aumentar alcance.
-- A ação `attack` usa J. Um pressionamento inicia `attack_1` no chão, fora do salto, da aterrissagem e do agachamento. Um novo pressionamento nos quadros 004–008 (índices 3–7) armazena um único `attack_2`, que começa no fim do primeiro golpe. A perda de contato com o chão cancela o golpe e limpa o comando armazenado.
-- A área de impacto compartilhada é um retângulo de 54 × 26 px centrado em (49, −124) à direita ou (−49, −124) à esquerda, a partir dos pés. Ela observa áreas receptoras na camada 2 (`Hurtbox`) nos quadros 004–005 (índices 3–4). Cada área receptora deve ser filha direta do alvo. A cada golpe, `attack_hit(target, damage, attack)` é emitido no máximo uma vez por alvo, com dano inicial de 10 ou 15 para integração futura.
+- A ação `attack` está vinculada à tecla física X em `project.godot`. Um pressionamento inicia `attack_1` no chão, fora do salto, da aterrissagem e do agachamento. Um novo pressionamento nos quadros 004–008 (índices 3–7) armazena um único `attack_2`, que começa no fim do primeiro golpe. A perda de contato com o chão cancela o golpe e limpa o comando armazenado.
+- A área de impacto compartilhada é um retângulo de 54 × 26 px centrado em (49, −124) à direita ou (−49, −124) à esquerda, a partir dos pés. Ela observa áreas receptoras na camada 2 (`Hurtbox`) nos quadros 004–005 (índices 3–4). Cada área receptora deve ser filha direta do alvo. A cada golpe, `attack_hit(target, damage, attack)` é emitido no máximo uma vez por alvo, com dano de 10 ou 15 entregue via `DamageHit` ao sistema de combate vigente.
 - Não desenhar movimento global do personagem no sprite; eventual avanço do golpe é decisão de jogabilidade, separado da arte.
 
 As folhas `novos-movimentos/attack_1.png` e `novos-movimentos/attack_2.png` medem 1774 × 887 px. O recorte lê as células de 443 × 443 px por linhas e descarta dois pixels excedentes à direita e um embaixo. Todos os quadros usam a mesma redução proporcional para 335 × 335 px. No canvas RGBA de 512 × 512 px, a translação é (96, 118) para o jab e (96, 124) para o cross, conforme a altura do chão nas folhas. As duas sequências compartilham pivô (256, 448), escala 0,515 e offset (0, −192) no personagem.

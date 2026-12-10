@@ -1,7 +1,7 @@
 # DISPLAY_SPEC — Exibição e câmera
 
 **Projeto** — ProjetoEU2d  
-**Versão** — 1.3  
+**Versão** — 1.4\
 **Motor verificado** — Godot 4.7.2  
 **Documentos complementares** — [ANIMATION_SPEC.md](ANIMATION_SPEC.md), [UI_SPEC.md](UI_SPEC.md)
 
@@ -18,7 +18,7 @@
 | Tela cheia | F11, `Window.MODE_FULLSCREEN` |
 | Taxa de quadros | Teto de 60 FPS com VSync. Física à taxa já usada pelo projeto de 60 passos/s |
 | Renderizador | Forward+, driver D3D12 no Windows |
-| Amostragem | Linear nos sprites ilustrados atuais. Nearest como padrão para arte em grade de pixel. PNG sem perdas e sem mipmaps |
+| Amostragem | Nearest por padrão de projeto e no HUD. Linear nos sprites ilustrados atuais. PNG sem perdas e sem mipmaps nos recursos amostrados |
 | Pixel snapping | Desativado para transformações e vértices. Suavização da câmera em coordenadas contínuas |
 
 A área lógica fixa e o zoom uniforme de **0,5×** exibem **1280 × 720 unidades de mundo**. O protagonista ocupa cerca de **23%** da altura útil e a árvore, **30%**. Na janela inicial, essas proporções correspondem a cerca de 165 e 217 pixels físicos, respectivamente. Isso mantém a leitura das silhuetas e deixa espaço para plataformas, a trajetória do salto e a aproximação dos inimigos.
@@ -54,22 +54,22 @@ Silhuetas medidas no primeiro quadro de `idle` com alfa ≥ 128. A unidade de mu
 
 - Protagonista e dummy usam pivô de pés (256, 448). Os quadros ativos do jogador são PNGs de 512 × 512 px. As folhas de walk, corrida, socos e partes do salto usam células de 443 × 443 px ou 440 × 440 px, conforme a folha. Idle e hurt usam células de 627 × 627 e 543 × 724 px. As regiões legadas de `SpriteFrames` incluem 362 × 724 para ataque, 360 × 720 para agachamento e cerca de 310,29 × 724 para salto e queda.
 - A árvore usa recortes derivados de folhas de espaçamento irregular, com canvases entre 704 × 704 e 1576 × 1576 px. A escala muda por folha de acordo com a referência de 217 unidades. Preservar os pivôs e os critérios de recorte do [ANIMATION_SPEC.md](ANIMATION_SPEC.md) e do [STATUS.md](STATUS.md).
-- Caminhada e corrida do jogador usam 200 e 400 unidades/s, respectivamente. O impulso vertical de −520 unidades/s com a gravidade padrão de 980 unidades/s² resulta em uma subida aproximada de 138 unidades, antes da discretização da física. As duas plataformas existentes estão centradas a 100 e 200 unidades acima do chão.
-- A hitbox do jogador chega a 76 unidades do eixo dos pés. A da árvore chega a 101 unidades, com início de ataque a 68 e detecção a 200. O campo útil de 1280 unidades oferece distância para ler uma aproximação sem ocupar a maior parte da altura com o corpo dos personagens.
+- Caminhada e corrida do jogador usam 200 e 400 unidades/s, respectivamente. A caminhada agachada usa 90 u/s. O impulso vertical de −520 u/s e a gravidade padrão de 980 u/s² resultam em 138 u no modelo contínuo e 142,3 u no modelo discreto a 60 Hz do [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md). Na cena atual existe uma plataforma sólida centrada 100 u acima do chão. Seu topo físico fica em Y = −110 u e o visual em Y = −112 u.
+- A hitbox do jogador chega a 76 unidades do eixo dos pés. A da árvore chega a 109 unidades (centro a 65 u do eixo e meia largura de 44 u), com início de ataque a até 78 u e detecção a 200 u. O valor de 78 u vem do override de `tree_enemy.tscn`. O campo útil de 1280 unidades oferece distância para ler uma aproximação sem ocupar a maior parte da altura com o corpo dos personagens.
 
 ### Arte para mapas
 
-Compor plataformas, armadilhas e entradas de combate à escala do mundo, usando as silhuetas e os colisores como referência. Para tilesets e fundos desenhados em pixel art, usar **1 texel para 2 unidades de mundo**, Nearest e emendas fixas alinhadas a múltiplos de 2 unidades quando viável. Para arte ilustrada, preservar o alfa e as bordas suavizadas da fonte, trabalhar com resolução suficiente para a maior apresentação esperada e usar Linear. Conferir contornos em movimento antes de aprovar arte. O snapping global poderia introduzir saltos no enquadramento e no posicionamento visual.
+Compor plataformas, armadilhas e entradas de combate à escala do mundo, usando as silhuetas e os colisores como referência. Para Elyndor, comparar 16, 32 e 64 px por célula física de 32 u. A recomendação provisória é 32 px com Linear para terreno pictórico, sujeita à comparação visual com Nearest. Fundos usam densidade por plano. [TILESET_SPEC.md](TILESET_SPEC.md) · [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md) Para arte ilustrada, preservar o alfa e as bordas suavizadas da fonte, trabalhar com resolução suficiente para a maior apresentação esperada e usar Linear. Conferir contornos em movimento antes de aprovar arte. O snapping global poderia introduzir saltos no enquadramento e no posicionamento visual.
 
 ## 3. Câmera por cenário
 
 A Camera2D existente foi movida para a raiz de `TestLevel.tscn`, com o mesmo papel de câmera ativa. O cenário liga `target` ao `CharacterBody2D` e `target_health` ao `CombatHealth`. A câmera lê a posição após o passo do jogador. A antecipação por velocidade foi removida na v1.2.
 
-| Controle | Valor inicial no Inspector |
+| Controle | Valor efetivo em TestLevel |
 |---|---|
 | Zoom uniforme | 0,5× |
 | Referência de enquadramento | 120 unidades acima dos pés. No centro da zona, em chão plano, os pés ficam perto de Y = 240 na viewport |
-| Zona morta | ±360 horizontal e ±160 vertical, em unidades de mundo. Área total de 360 × 160 px lógicos, entre X = 140 e 500 e Y = 100 e 260 para o ponto de referência do jogador |
+| Zona morta | ±240 u em X e ±160 u em Y. Área total de 240 × 160 px lógicos, entre X = 200 e 440 e Y = 100 e 260 para o ponto de referência do jogador. O padrão do script é ±360 u em X, sobrescrito na cena. |
 | Resposta de seguimento | Exponencial a 11 s⁻¹ em X e 12 s⁻¹ em Y. Segue a distância excedente à zona morta em cada eixo |
 | Limites do cenário atual | Esquerda −900, direita 1500, topo −640, fundo 320 |
 

@@ -1,9 +1,9 @@
 # TILESET_WORKFLOW — Produção e aprovação de cenários
 
-**Versão** — 1.0 · 10/12/2026\
+**Versão** — 1.1 · 10/12/2026\
 **Referências** — [TILESET_SPEC.md](TILESET_SPEC.md), [ENVIRONMENT_SPEC.md](ENVIRONMENT_SPEC.md), [LEVEL_DESIGN_SPEC.md](LEVEL_DESIGN_SPEC.md), [TILESET_ERRORS.md](TILESET_ERRORS.md) e [ANIMATION_WORKFLOW.md](ANIMATION_WORKFLOW.md).
 
-O fluxo usa a mesma lógica de referência principal, lotes pequenos, revisão por sobreposição e aprovação após verificação em projeto adotada para as animações. Nesta etapa, preenche-se o levantamento. As demais etapas são critérios para a produção futura.
+O fluxo usa a mesma lógica de referência principal, lotes pequenos, revisão por sobreposição e aprovação após verificação em projeto adotada para as animações. Elyndor concluiu a consolidação técnica. As etapas de blockout, validação de densidade e produção permanecem futuras.
 
 | Etapa | Saída e critério de aceitação |
 |---|---|
@@ -13,12 +13,12 @@ O fluxo usa a mesma lógica de referência principal, lotes pequenos, revisão p
 | 4. Aprovação conceitual | Identificar a referência principal aprovada, versão, materiais, valores de contraste, paleta e regras de luz. Registrar a aprovação antes de produzir o atlas. |
 | 5. Consolidação das especificações | Revisar grade, tipos de solo, máscaras, escala e exportação junto da referência aprovada. Anotar o impacto de mudanças e preservar a versão anterior aprovada. |
 | 6. Blockout | Validar passagem, lançamento, pouso, agachamento, rota a pé, visibilidade e combate com geometria provisória. Registrar medidas confirmadas e pendências antes de produzir o lote completo. |
-| 7. Produção em lotes | Primeiro lote pequeno com superfície, parede, canto externo, canto interno e preenchimento de referência. Após aprovar os encaixes, completar 47 máscaras do solo e quatro peças de plataforma. Fazer fundos e decorações em lotes próprios. |
+| 7. Produção em lotes | Primeiro lote pequeno com superfície, parede, canto externo, canto interno e preenchimento de referência. Comparar as densidades do TILESET_SPEC em contexto e aprovar densidade, filtro e encaixes antes de completar 47 máscaras do solo e quatro peças de plataforma. Fazer fundos e decorações em lotes próprios. |
 | 8. Dimensões | Conferir largura/altura reais, incluindo margens, separação, células reservadas e proporção. Cada recorte corresponde às coordenadas da especificação. |
 | 9. Transparência | Validar canal alfa real, cantos, halos, bordas contaminadas e fragmentos em fundo claro e escuro. Células e faixas reservadas têm alfa zero. |
 | 10. Alinhamento | Sobrepor peças ao modelo de grade e montar fileiras, colunas e quinas a 1× e em ampliação inteira. Confirmar origem, linha de chão e continuidade da faixa física. |
 | 11. Conexões | Montar solo compacto, vazios internos, faixa de uma célula, quinas, degraus, paredes e bloco isolado. Conferir as 47 máscaras e as quatro terminações de plataforma. As emendas devem ficar imperceptíveis. |
-| 12. Importação no Godot | Importar em Lossless, com Nearest para pixel art, mipmaps desligados e sem limite de tamanho. Conferir recorte, padding e atlas em movimento nas escalas de janela inicial e fracionária. |
+| 12. Importação no Godot | Importar a comparação inicial em Lossless e sem mipmaps ou redução de tamanho. Conferir Nearest e Linear nos candidatos, em movimento e repouso, na janela mínima, inicial e em fullscreen inteiro e fracionário. Inspecionar padding e emendas. |
 | 13. Terrenos | Configurar o `TileSet`, atlas, peering bits e terreno vazio. Adicionar e apagar células, verificando que o terreno refaz cantos e bordas. Variações da mesma máscara mantêm contato idêntico. |
 | 14. Colisões | Comparar contorno e collider em debug. Percorrer chão, parede, teto e emendas. Testar travessia de baixo e pouso de cima em one-way, raios da árvore e isolamento de decoração e espinhos. |
 | 15. Montagem dos cenários | Revisar o mapa sob câmera real e HUD. Conferir repetição de fundo, cobertura em quedas, ida e volta, visibilidade de obstáculos e legibilidade durante combate. |
