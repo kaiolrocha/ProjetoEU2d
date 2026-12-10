@@ -7,7 +7,7 @@
 
 ## 1. Contrato técnico vigente
 
-- A interface usa uma área lógica fixa de **640 × 360 px**, com origem no canto superior esquerdo, X para a direita e Y para baixo. Posicionar com coordenadas inteiras. O stretch inteiro mantém a escala da interface e o canvas renderiza na resolução útil da janela. Barras de preenchimento ficam fora da área de layout.
+- A interface usa uma área lógica fixa de **640 × 360 px**, com origem no canto superior esquerdo, X para a direita e Y para baixo. Posicionar com coordenadas lógicas inteiras. O stretch fracionário amplia a interface proporcionalmente e o canvas renderiza na resolução útil da janela. Barras de preenchimento ficam fora da área de layout.
 - `res://ui/hud.tscn` contém um `CanvasLayer` independente do mundo. A camada 10 mantém a interface sobre a cena, com `follow_viewport_enabled` no valor padrão desativado. O `Control` raiz e seu `MarginContainer` ocupam a viewport por âncoras. O `VBoxContainer` de conteúdo se alinha ao topo esquerdo.
 - A margem inicial é **12 px nos quatro lados**, com área segura de **616 × 336 px**, de (12, 12) inclusive a (628, 348) exclusive. As duas barras compartilham o X inicial. A separação vertical do container é de 3 px.
 - Os nós atuais ignoram o mouse e funcionam como base vazia do HUD. A futura barra de vida deve ler `CombatHealth.current_hp` e `max_hp` ao vincular o jogador e acompanhar `health_changed(current_hp, max_hp)`. A vida atual tem máximo de 100 HP.
@@ -45,6 +45,6 @@ Manter o contorno escuro sobre fundos claros e o filete claro sobre fundos escur
 
 ## 3. Entrega futura dos recursos gráficos
 
-- Gerar um componente por arquivo, sem texto, fundo de cenário, sombra externa, marca de corte ou xadrez desenhado. Usar **PNG RGBA**, compressão sem perdas, alfa zero fora da arte e filtragem Nearest na Godot. Preparar os PNGs finais nas dimensões lógicas da tabela e conferir em ampliação inteira. Uma imagem de origem maior pode ser normalizada antes da importação.
+- Gerar um componente por arquivo, sem texto, fundo de cenário, sombra externa, marca de corte ou xadrez desenhado. Usar **PNG RGBA**, compressão sem perdas e alfa zero fora da arte. Preparar os PNGs finais nas dimensões lógicas da tabela e conferir em escalas inteiras e fracionárias. Nearest é a referência para arte em grade. Em molduras ilustradas com linhas finas, avaliar Linear se a escala fracionária tornar a espessura irregular. Uma imagem de origem maior pode ser normalizada antes da importação.
 - A moldura e a canaleta vazia formam a base estática na caixa externa. O preenchimento é um PNG separado nas dimensões internas, alinhado em (2, 2) dentro da caixa. Manter a moldura fixa e recortar o preenchimento da esquerda para a direita pela fração atual/máximo. Converter a largura visível para pixels inteiros e garantir 0 px e largura completa nos extremos. Um `TextureProgressBar` em modo esquerda → direita, ou um `Control` que recorte a textura, pode aplicar essa regra. Evitar comprimir a textura ou seus ornamentos conforme o valor varia.
 - Usar minúsculas e `snake_case`. Na produção, salvar recursos ativos em `res://ui/hud/textures/` com nomes como `health_frame.png`, `health_fill.png`, `stamina_frame.png` e `stamina_fill.png`. Manter a cena base em `res://ui/hud.tscn`. Guardar referências e originais de geração na pasta de produção, fora das texturas ativas.

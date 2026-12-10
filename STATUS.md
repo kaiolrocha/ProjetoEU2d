@@ -133,6 +133,8 @@ A Camera2D existente segue o jogador com zoom de 0,5×, zona morta nos dois eixo
 
 **Revisão da câmera v1.2.** A câmera fica parada dentro de uma zona central de 360 × 160 px lógicos. Quando o ponto de referência do protagonista cruza um dos limites, a câmera segue suavemente a distância excedente. A antecipação por velocidade foi removida. Na Godot 4.7.2, foram conferidos o centro fixo dentro da zona, a resposta ao cruzar os limites horizontal e vertical, a parada do seguimento ao voltar para a zona, o limite direito do mapa e o reposicionamento pelo sinal de respawn. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) registra os parâmetros.
 
+**Revisão de escala v1.3.** A janela usa escala fracionária com `canvas_items` e aspecto `keep`. O jogo ocupa o maior retângulo 16:9 disponível. A escala inteira anterior limitava uma prévia intermediária a 1280 × 720 até haver espaço para 1920 × 1080. Na janela independente maximizada, a imagem passou a ocupar a altura útil, com barras laterais correspondentes ao formato da área cliente. [DISPLAY_SPEC.md](DISPLAY_SPEC.md) e [UI_SPEC.md](UI_SPEC.md) registram a escala atual.
+
 ### Stamina do protagonista v1.0
 
 `PlayerStamina` centraliza o saldo, os custos, a regeneração e os sinais em um nó filho de `Player`. O Inspector expõe capacidade, saldo inicial, custos da corrida e dos socos, velocidade e intervalo de regeneração e limite de retomada da corrida. O balanceamento usa 100 pontos, 10 pontos/s de corrida, 10 e 15 pontos por soco, 20 pontos/s de regeneração, espera de 1 s e limite de retomada de 20 pontos.

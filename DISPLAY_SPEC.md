@@ -1,7 +1,7 @@
 # DISPLAY_SPEC — Exibição e câmera
 
 **Projeto** — ProjetoEU2d  
-**Versão** — 1.2  
+**Versão** — 1.3  
 **Motor verificado** — Godot 4.7.2  
 **Documentos complementares** — [ANIMATION_SPEC.md](ANIMATION_SPEC.md), [UI_SPEC.md](UI_SPEC.md)
 
@@ -14,7 +14,7 @@
 | Área lógica | 640 × 360, horizontal, 16:9 |
 | Janela independente | Área cliente inicial de 1280 × 720 px, redimensionável e centralizada na tela principal quando gerenciada pelo projeto |
 | Área cliente mínima | 640 × 360 px |
-| Stretch | `canvas_items`, aspecto `keep`, escala `integer` |
+| Stretch | `canvas_items`, aspecto `keep`, escala `fractional` |
 | Tela cheia | F11, `Window.MODE_FULLSCREEN` |
 | Taxa de quadros | Teto de 60 FPS com VSync. Física à taxa já usada pelo projeto de 60 passos/s |
 | Renderizador | Forward+, driver D3D12 no Windows |
@@ -27,18 +27,19 @@ A v1.0 rasterizava tudo em 640 × 360 antes de ampliar o quadro. A redução eli
 
 ### Projeção para a tela
 
-A ampliação inteira é o maior múltiplo que cabe na área cliente. As barras em torno da imagem absorvem o espaço restante. Medidas abaixo em pixels físicos de tela cheia. No modo janela, usar a área cliente, descontando as decorações da janela e o espaço reservado pelo sistema operacional. Valores calculados a partir da regra de escala inteira da [Godot](https://docs.godotengine.org/en/stable/tutorials/rendering/multiple_resolutions.html).
+A escala fracionária usa o maior retângulo em 16:9 que cabe na área cliente. As barras preenchem a diferença de proporção. No modo janela e na prévia incorporada, a área útil desconta as decorações, a barra de ferramentas e o espaço reservado pelo sistema. As medidas abaixo são estimativas em pixels físicos, sujeitas ao arredondamento do motor. [Godot — Stretch Scale Mode](https://docs.godotengine.org/en/4.7/tutorials/rendering/multiple_resolutions.html#stretch-scale-mode)
 
 | Área disponível | Fator | Imagem útil | Barras por lado |
 |---|---:|---:|---|
 | 1280 × 720 | 2× | 1280 × 720 | 0 |
-| 1366 × 768 | 2× | 1280 × 720 | 43 px nos lados e 24 px em cima e embaixo |
+| 1366 × 768 | ≈ 2,13× | ≈ 1365 × 768 | Até 1 px no total pelo arredondamento |
+| 1656 × 932 (exemplo de prévia) | ≈ 2,59× | ≈ 1656 × 932 | Até 1 px no total pelo arredondamento |
 | 1920 × 1080 | 3× | 1920 × 1080 | 0 |
 | 2560 × 1440 | 4× | 2560 × 1440 | 0 |
 | 3840 × 2160 | 6× | 3840 × 2160 | 0 |
 | 2560 × 1080 (ultrawide) | 3× | 1920 × 1080 | 320 px nos lados |
 
-Em janelas intermediárias, a largura ou a altura pode exigir a redução para o múltiplo imediatamente menor. A área útil continua 16:9 e o campo de visão permanece constante. A janela inicial é uma solicitação ao sistema operacional. Em telas com pouca área útil, as decorações e a barra de tarefas podem impedir que o cliente de 1280 × 720 caiba por inteiro. O modo incorporado do editor também pode ficar abaixo do tamanho mínimo nativo. Para conferir tamanho, posição e F11, executar em uma janela independente.
+A v1.3 usa escala fracionária para que tamanhos intermediários aproveitem a janela mantendo o campo de visão. Na prévia incorporada, o menu da barra do jogo deve estar em **Keep Aspect Ratio** para redimensionar o espaço da prévia em 16:9. A área útil continua abaixo da barra do editor. Para testar F11, desativar **Embed Game on Next Play** e iniciar novamente em janela independente. Em telas com pouca área útil, as decorações e a barra de tarefas podem impedir que o cliente inicial de 1280 × 720 caiba por inteiro. [Godot — Game embedding](https://docs.godotengine.org/en/4.7/tutorials/editor/game_embedding.html)
 
 ## 2. Medidas dos recursos ativos
 
