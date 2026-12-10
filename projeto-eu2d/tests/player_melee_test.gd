@@ -147,7 +147,20 @@ func _test_low_contact() -> void:
 		await _until(func() -> bool: return _player.current_state == "idle")
 		_tap(KEY_C)
 		await _ticks(33)
-		_check(stalker.health.current_hp == 33, "standing kick misses the low target on level ground")
+		_check(stalker.health.current_hp == 33, "standing kick still misses at the low kick's longer distance")
+		stalker.position.x = direction * 68.0
+		_impact_log.clear()
+		_tap(KEY_C)
+		_check(await _until(func() -> bool: return stalker.health.current_hp == 18),
+			"rising standing kick hits the nearby Corteceiro for 15 HP")
+		_check(_player.attack_hitbox.position == Vector2(direction * 54.0, -62.0)
+			and _impact_log == [3], "standing kick mirrors the short contact on frame 004")
+		_check(await _until(func() -> bool: return _player.sprite.animation == &"kick_1" and _player.sprite.frame == 4),
+			"standing kick reaches full extension")
+		_check(_player.attack_hitbox.position == Vector2(direction * 69.0, -101.0)
+			and _player.attack_shape.shape.size == Vector2(28, 26), "frame 005 restores the original standing kick rectangle")
+		await _until(func() -> bool: return _player.current_state == "idle")
+		_check(stalker.health.current_hp == 18 and _impact_log == [3], "full extension and recovery add no damage to the low target")
 
 func _test_live_stalker() -> void:
 	await _setup()
@@ -222,11 +235,11 @@ func _test_live_stalker() -> void:
 func _test_guardian_and_wall() -> void:
 	await _setup()
 	var guardian: Guardian = GUARDIAN.instantiate()
-	guardian.position.x = 88.0
+	guardian.position.x = 83.0
 	_stage.add_child(guardian)
 	guardian.set_physics_process(false)
 	await _ticks(3)
-	var wall := _box(Vector2(42, -102), Vector2(8, 52))
+	var wall := _box(Vector2(42, -100), Vector2(8, 104))
 	_tap(KEY_C)
 	await _ticks(35)
 	_check(guardian.health.current_hp == 100, "scenario wall blocks a kick that overlaps the Guardian")
@@ -237,6 +250,7 @@ func _test_guardian_and_wall() -> void:
 	_check(await _until(func() -> bool: return guardian.health.current_hp == 85), "standing kick reaches the Guardian without the wall")
 	_check(guardian.state == Guardian.State.HURT and guardian.velocity.x > 0.0, "Guardian staggers with horizontal knockback")
 	await _until(func() -> bool: return _player.current_state == "idle")
+	_check(_impact_log == [3], "overlapping the Guardian on both active frames produces only one contact")
 	_tap(KEY_C)
 	await _ticks(35)
 	_check(guardian.health.current_hp == 85 and guardian.health.is_invulnerable(), "Guardian invulnerability absorbs the next kick")

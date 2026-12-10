@@ -7,5 +7,7 @@ extends Resource
 @export var hitbox_size := Vector2(1, 1)
 ## Inclusive zero-based indexes into SpriteFrames.
 @export var impact_frames := Vector2i.ZERO
+## Right-facing rectangles relative to the feet, keyed by active frame index.
+@export var hitbox_overrides: Dictionary[int, Rect2] = {}
 ## INF on either axis uses the receiver's default for that axis.
 @export var knockback := Vector2.INF

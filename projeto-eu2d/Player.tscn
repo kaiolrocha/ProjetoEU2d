@@ -42,7 +42,10 @@ damage = 15
 stamina_cost = 15.0
 hitbox_offset = Vector2(69, -101)
 hitbox_size = Vector2(28, 26)
-impact_frames = Vector2i(4, 4)
+impact_frames = Vector2i(3, 4)
+hitbox_overrides = Dictionary[int, Rect2]({
+3: Rect2(46, -70, 16, 16)
+})
 knockback = Vector2(220, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=297592745]

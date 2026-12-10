@@ -286,7 +286,24 @@ func _sync_attack_hitbox() -> void:
 		and sprite.is_playing() and not attack_finished and is_on_floor()
 		and sprite.frame >= active_attack.impact_frames.x and sprite.frame <= active_attack.impact_frames.y
 	)
+	if active and not active_attack.hitbox_overrides.is_empty():
+		_update_attack_geometry(sprite.frame)
 	_set_attack_hitbox_active(active)
+
+func _update_attack_geometry(frame: int) -> void:
+	var size := active_attack.hitbox_size
+	var offset := active_attack.hitbox_offset
+	if active_attack.hitbox_overrides.has(frame):
+		var hitbox: Rect2 = active_attack.hitbox_overrides[frame]
+		size = hitbox.size
+		offset = hitbox.get_center()
+	if sprite.flip_h:
+		offset.x = -offset.x
+	if attack_hitbox.position != offset:
+		attack_hitbox.position = offset
+	var rectangle := attack_shape.shape as RectangleShape2D
+	if rectangle.size != size:
+		rectangle.size = size
 
 func _set_attack_hitbox_active(active: bool) -> void:
 	if attack_hitbox_active == active:
@@ -597,11 +614,7 @@ func _play_state(next_state: String, restart: bool = false) -> void:
 		_set_attack_hitbox_active(false)
 	active_attack = melee_attacks.get(next_state) as PlayerMeleeAttack
 	if active_attack != null:
-		var offset := active_attack.hitbox_offset
-		if sprite.flip_h:
-			offset.x = -offset.x
-		attack_hitbox.position = offset
-		(attack_shape.shape as RectangleShape2D).size = active_attack.hitbox_size
+		_update_attack_geometry(0)
 	if next_state in NORMALIZED_SPRITE_STATES:
 		# Align the centered 512 px texture's pivot (256, 448) to the body's feet.
 		sprite.position = Vector2.ZERO
