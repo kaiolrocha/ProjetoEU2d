@@ -4,7 +4,7 @@
 
 São **160 itens**. O inventário reúne as 119 sequências históricas de Terrain Traversal, 10 de Ledge Grab, 2 chutes, 8 expansões opcionais, 7 propostas novas da Etapa 1 e 14 ideias registradas em `novos-movimentos/outros movimentos possiveis.txt`. A seção prioritária reúne **21 itens** ligados à mecânica que o usuário aprovou, com o ajuste de altura do pulo agachado verificado na Godot. Os itens dependentes de protótipo, reuso ou decisão artística continuam pendentes.
 
-**Refazer arte** identifica as cinco folhas provisórias, inclusive as referências aproveitáveis de 42 u. **Folha local** indica uma origem encontrada sem aprovação ou importação final. **Pose local** indica apenas o primeiro quadro encontrado. Os números de quadros herdados são estimativas para planejamento. Um traço indica que a contagem será fechada após as poses-chave.
+**Em teste** identifica as três novas folhas ativas no jogo. **Refazer arte** identifica as referências provisórias ainda em revisão, inclusive as de 42 u. **Folha local** indica uma origem encontrada sem aprovação ou importação final. **Pose local** indica apenas o primeiro quadro encontrado. Os números de quadros herdados são estimativas para planejamento. Um traço indica que a contagem será fechada após as poses-chave.
 
 ## Medidas de referência
 
@@ -41,9 +41,9 @@ Coordenadas de referência do pivô, em u, relativas à superfície inicial. O �
 
 | Animação | Quadros previstos | Altura e geometria | ΔX do pivô | Apoio dos pés | Apoio das mãos | Situação |
 |---|---:|---|---|---|---|---|
-| `step_up` | 6 | >4–32 u · produzir em 32 u · checar 8/16/24 | 50 u a 32 u · X −38 → −19,45 → −9,50 → +12 | Posterior sustenta embaixo · líder assenta no topo antes da troca de peso · segundo pé só sobe depois. | Livres, contrapasso. | Refazer arte · `step_up.png` |
-| `micro_step_down` | 4 | >4–16 u · produzir em 16 u · checar 8 u | 42,61 u a 8 u · 45,81 u a 16 u | Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto. | Livres. | Refazer arte · `micro_step_down.png` |
-| `step_down` | 6 | >16–32 u · produzir em 32 u · checar 17/24 | 46,21–52,21 u para 17–32 u · X −19 → +33,21 a 32 u | Posterior sustenta junto ao lábio · líder recebe carga embaixo · posterior recolhe. | Livres, sem tocar a face. | Refazer arte · `step_down_gemini.png` |
+| `step_up` | 4 | >4–32 u · produzir em 32 u · checar 8/16/24 | 50 u a 32 u · X −38 → −19,45 → −9,50 → +12 | Posterior sustenta embaixo · líder assenta no topo antes da troca de peso · segundo pé só sobe depois. | Livres, contrapasso. | Em teste · `step_up.png` |
+| `micro_step_down` | 4 | >4–16 u · produzir em 16 u · checar 8 u | 42,61 u a 8 u · 45,81 u a 16 u | Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto. | Livres. | Em teste · `micro_step_down.png` |
+| `step_down` | 6 | >16–32 u · produzir em 32 u · checar 17/24 | 46,21–52,21 u para 17–32 u · X −19 → +33,21 a 32 u | Posterior sustenta junto ao lábio · líder recebe carga embaixo · posterior recolhe. | Livres, sem tocar a face. | Em teste · `step_down.png` |
 | `high_step_up` | 8 | >32–42 u · referência 42 u · checar 33 u no motor | 50 u a 42 u · X −38 → +12, com elevação maior que em 32 u | Posterior plantado na preparação · líder toca topo antes do avanço do corpo. | Livres, equilibram o tronco. | Refazer arte · `high_step_up_gemini.png` |
 | `high_step_down` | 8 | >32–42 u · referência 42 u · checar 33 u no motor | 53,41 u a 42 u · X −19 → +34,41 | Posterior flexiona no topo · líder alcança o piso inferior e carrega antes da próxima passada. | Livres. | Refazer arte · `high_step_down_gemini.png` |
 | `tall_step_up` | — | >42–65 u · preparar 56 u e conferir 63–65 u | 50 u a 56/65 u · a 65 u a cápsula sobe em X −19,45 antes de cruzar | Posterior carregado embaixo · líder alcança topo · transferência libera posterior. Conferir ANIM-022 em 65 u. | Livres · separar da escalada. | A produzir |

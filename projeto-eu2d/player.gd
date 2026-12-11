@@ -5,6 +5,7 @@ signal stepped_up(height: float)
 
 const RUN_STATES := ["run_start", "run", "run_stop"]
 const TRAVERSAL_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
+const ACTIVE_STEP_ART := [&"step_up", &"micro_step_down", &"step_down"]
 const TerrainTraversal := preload("res://terrain_traversal.gd")
 const TraversalConfig := preload("res://terrain_traversal_config.gd")
 const NORMALIZED_SPRITE_STATES := [
@@ -329,12 +330,21 @@ func _step_traversal(delta: float, direction: float) -> void:
 
 	if valid and not completed:
 		var preview := String(step.technique)
-		if traversal_config.preview_step_art and not step.crouched and sprite.sprite_frames.has_animation(preview):
+		var active_art := step.technique in ACTIVE_STEP_ART
+		if (active_art or traversal_config.preview_step_art) and not step.crouched and sprite.sprite_frames.has_animation(preview):
 			_play_state(preview)
 			sprite.pause()
-			var last := sprite.sprite_frames.get_frame_count(preview) - 1
-			var frame := minf(last, last * step.elapsed / step.duration)
-			sprite.set_frame_and_progress(floori(frame), fposmod(frame, 1.0))
+			var count := sprite.sprite_frames.get_frame_count(preview)
+			var frame := count * step.elapsed / step.duration
+			if active_art:
+				# Keep the preparatory poses on the source support. The remaining
+				# poses follow the capsule's transfer, including when running.
+				var preparation := 2.0 if step.technique == &"step_down" else 1.0
+				if step.elapsed < step.commit_time:
+					frame = preparation * step.elapsed / step.commit_time
+				else:
+					frame = lerpf(preparation, float(count), inverse_lerp(step.commit_time, step.duration, step.elapsed))
+			sprite.set_frame_and_progress(mini(count - 1, floori(frame)), fposmod(frame, 1.0))
 		elif step.technique == TerrainTraversal.CLIMB or (not step.crouched and not step.committed()
 			and absf(global_position.x - start.x) < 0.1):
 			_play_state("idle")

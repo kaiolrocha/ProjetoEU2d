@@ -19,11 +19,11 @@ layer = 2
 [node name="Preview" type="CheckButton" parent="CanvasLayer"]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -176.0
+offset_left = -211.0
 offset_top = 8.0
 offset_right = -8.0
 focus_mode = 0
-text = "Arte provisória"
+text = "Prévia dos degraus altos"
 
 [node name="Navigation" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 2

@@ -54,7 +54,8 @@ func _cross(height: float, direction: float, running: bool, descending: bool, ex
 	var min_stamina := _player.stamina.current_stamina
 	var correct_orientation := true
 	var still_at_lip := 0
-	var clean_sprite := true
+	var correct_sprite := true
+	var shown_frames: Array[int] = []
 	for i in 135:
 		await physics_frame
 		var step := _player.traversal.active
@@ -63,7 +64,10 @@ func _cross(height: float, direction: float, running: bool, descending: bool, ex
 			if not techniques.has(step.technique):
 				techniques.append(step.technique)
 			correct_orientation = correct_orientation and _player.sprite.flip_h == (direction < 0.0)
-			clean_sprite = clean_sprite and _player.sprite.animation != step.technique
+			var animated := step.technique in [&"step_up", &"micro_step_down", &"step_down"]
+			correct_sprite = correct_sprite and ((_player.sprite.animation == step.technique) == animated)
+			if animated and _player.sprite.frame not in shown_frames:
+				shown_frames.append(_player.sprite.frame)
 			if descending and not step.committed() and _player.is_on_floor() and _player.position.distance_to(last) < 0.05:
 				still_at_lip += 1
 		airborne_animation = airborne_animation or _player.current_state in ["jump_fall", "land"]
@@ -81,7 +85,13 @@ func _cross(height: float, direction: float, running: bool, descending: bool, ex
 	else:
 		_check(_player.position.x * direction < 0.0 and absf(_player.position.y) < 0.25, "bloqueio em %s" % label)
 	_check(airborne_animation == (expected == Terrain.EDGE), "transição aérea em %s" % label)
-	_check(clean_sprite and correct_orientation, "orientação e arte opcional em %s" % label)
+	_check(correct_sprite and correct_orientation, "orientação e animação correta em %s" % label)
+	if expected in [&"step_up", &"micro_step_down", &"step_down"]:
+		var last_frame := _player.sprite.sprite_frames.get_frame_count(expected) - 1
+		var sorted_frames := shown_frames.duplicate()
+		sorted_frames.sort()
+		_check(not shown_frames.is_empty() and shown_frames == sorted_frames and shown_frames[-1] == last_frame,
+			"progressão até a pose de saída em %s: %s" % [label, shown_frames])
 	if descending and height >= 65.0:
 		_check(still_at_lip >= 4, "pausa com apoio na borda em %s (ticks: %d)" % [label, still_at_lip])
 	if not running:

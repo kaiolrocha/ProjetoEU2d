@@ -129,8 +129,6 @@
 [ext_resource type="Texture2D" path="res://sprites/player/step_up/step_up_002.png" id="step_up_002"]
 [ext_resource type="Texture2D" path="res://sprites/player/step_up/step_up_003.png" id="step_up_003"]
 [ext_resource type="Texture2D" path="res://sprites/player/step_up/step_up_004.png" id="step_up_004"]
-[ext_resource type="Texture2D" path="res://sprites/player/step_up/step_up_005.png" id="step_up_005"]
-[ext_resource type="Texture2D" path="res://sprites/player/step_up/step_up_006.png" id="step_up_006"]
 [ext_resource type="Texture2D" path="res://sprites/player/micro_step_down/micro_step_down_001.png" id="micro_step_down_001"]
 [ext_resource type="Texture2D" path="res://sprites/player/micro_step_down/micro_step_down_002.png" id="micro_step_down_002"]
 [ext_resource type="Texture2D" path="res://sprites/player/micro_step_down/micro_step_down_003.png" id="micro_step_down_003"]
@@ -800,12 +798,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("step_up_004")
-}, {
-"duration": 1.0,
-"texture": ExtResource("step_up_005")
-}, {
-"duration": 1.0,
-"texture": ExtResource("step_up_006")
 }],
 "loop": 0,
 "name": &"step_up",

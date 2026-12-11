@@ -31,16 +31,14 @@ Em cada revisão, registre tempo ou quadro, posição do pivô, coordenadas das 
 - [x] Registrar o padrão de canvas, escala, pivô e perfil.
 - [ ] Aprovar poses-chave da arte final nas cenas de teste.
 
-## Primeiro movimento — step_up (6 quadros)
+## Primeiro movimento — step_up (4 quadros em teste)
 
 Proposta para degrau de 32 u, após validar a física. Aprovar primeiro as poses-chave de entrada, contato, transferência e recuperação; os demais quadros vêm depois. O keymaster é material de referência, não quadro adicional.
 
 - [ ] `step_up_001.png` — Aproximação e antecipação.
 - [ ] `step_up_002.png` — Elevação da perna livre.
-- [ ] `step_up_003.png` — Contato do pé líder no topo.
-- [ ] `step_up_004.png` — Transferência de peso e elevação do corpo.
-- [ ] `step_up_005.png` — Avanço da segunda perna.
-- [ ] `step_up_006.png` — Recuperação para a próxima passada.
+- [ ] `step_up_003.png` — Contato do pé líder com transferência de peso.
+- [ ] `step_up_004.png` — Recuperação e saída para a próxima passada.
 
 ## Critérios para concluir cada sequência
 
@@ -52,17 +50,15 @@ Proposta para degrau de 32 u, após validar a física. Aprovar primeiro as poses
 
 ## Inventário por etapa
 
-### P2 — Referências provisórias — 5 animações / 32 quadros
+### P2 — Arte em teste e referências — 5 animações / 30 quadros
 
 As caixas abaixo registram revisão de arte dos quadros provisórios. Consulte as poses-chave acima e o inventário vigente para os movimentos novos da Etapa 1. Os intermediários serão numerados após a aprovação do gabarito.
 
-- [ ] `step_up` — 6 quadros (`step_up_001.png` a `step_up_006.png`)
+- [ ] `step_up` — 4 quadros (`step_up_001.png` a `step_up_004.png`)
   - [ ] `step_up_001.png`
   - [ ] `step_up_002.png`
   - [ ] `step_up_003.png`
   - [ ] `step_up_004.png`
-  - [ ] `step_up_005.png`
-  - [ ] `step_up_006.png`
 - [ ] `micro_step_down` — 4 quadros (`micro_step_down_001.png` a `micro_step_down_004.png`)
   - [ ] `micro_step_down_001.png`
   - [ ] `micro_step_down_002.png`

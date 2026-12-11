@@ -2,7 +2,11 @@
 
 ## Revisão vigente — movimentação primeiro
 
-A revisão responde à avaliação do usuário em 32, 33, 42, 63, 64, 65 e 96 u, nas duas escadas, no apoio estreito e sob o teto. Os cinco sprites de estudo permanecem disponíveis no botão **Arte provisória** da cena de testes. Por padrão, a avaliação usa os ciclos de locomoção do personagem. O tempo e a posição da cápsula independem da duração ou dos quadros desses sprites. A escolha das animações finais e suas distâncias será feita após a aprovação da movimentação.
+### Lote visual em teste
+
+`step_up` (4 quadros), `micro_step_down` (4) e `step_down` (6) usam as folhas mais recentes de `novos-movimentos/` e estão ativos no jogo para caminhada e corrida em pé. Os intervalos são subida acima de 4 até 32 u, descida acima de 4 até 16 u e descida acima de 16 até 32 u, respectivamente. O relógio da física controla a preparação e a transferência. Na cena dedicada, a opção de prévia se aplica às artes de degraus altos. O contato das solas e a continuidade visual deste lote aguardam o teste do usuário.
+
+A revisão responde à avaliação do usuário em 32, 33, 42, 63, 64, 65 e 96 u, nas duas escadas, no apoio estreito e sob o teto. A validação inicial da física usou os ciclos de locomoção. O tempo e a posição da cápsula continuam independentes da duração ou dos quadros da arte em teste.
 
 | Situação | Comportamento do protótipo |
 |---|---|
@@ -21,7 +25,7 @@ Abra `res://tests/TerrainTraversalTest.tscn` na Godot 4.7.2 e pressione **F6**. 
 
 - Em **42 u**, suba, aproxime-se da borda e solte a direção enquanto ainda está sobre o topo.
 - Em **65 u**, segure a direção durante a pausa na borda para descer. Em **96 u**, pressione **Espaço** junto à face para subir e mantenha a direção na outra borda para testar a queda.
-- Percorra **Escada regular**, **Escada irregular** e **Apoio estreito** com a arte provisória desativada, caminhando e correndo nos dois sentidos.
+- Percorra **Escada regular**, **Escada irregular** e **Apoio estreito** caminhando e correndo nos dois sentidos. O controle **Prévia dos degraus altos** torna visíveis as artes de referência dos degraus altos.
 - Em **Teto baixo**, segure **S** antes do teto. Em **Pulo agachado**, mantenha **S** e pressione **Espaço** pouco antes do vão de 28 u.
 
 ### Verificações da revisão
