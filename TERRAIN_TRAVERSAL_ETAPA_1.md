@@ -1,5 +1,37 @@
 # Terrain Traversal v1.0 — Etapa 1
 
+## Revisão vigente — movimentação primeiro
+
+A revisão responde à avaliação do usuário em 32, 33, 42, 63, 64, 65 e 96 u, nas duas escadas, no apoio estreito e sob o teto. Os cinco sprites de estudo permanecem disponíveis no botão **Arte provisória** da cena de testes. Por padrão, a avaliação usa os ciclos de locomoção do personagem. O tempo e a posição da cápsula independem da duração ou dos quadros desses sprites. A escolha das animações finais e suas distâncias será feita após a aprovação da movimentação.
+
+| Situação | Comportamento do protótipo |
+|---|---|
+| Subidas em pé até 65 u | Automáticas com direção pressionada. A cápsula aproxima-se sobre o apoio antes de subir e contorna a quina dentro do espaço livre. A altura e a velocidade de entrada definem o tempo. |
+| Descidas em pé até 65 u | Automáticas com apoio inferior válido. A passagem de 65 u faz uma pausa de 0,10 s ainda no apoio superior. A faixa de 63 e 64 u mantém a descida contínua. |
+| Borda acima de 65 u ou sem apoio alcançável | Pausa de 0,10 s e queda pela gravidade convencional se a direção continuar pressionada. Soltar ou inverter antes do comprometimento permite permanecer no apoio, inclusive durante a aproximação da borda de 42 u. |
+| Face acima de 65 e até 96 u | Escalada assistida quando se pressiona **Espaço** com direção para a face, ainda sobre o chão. A cápsula tem 0,12 s de preparação junto à face. A subida exige topo sólido, espaço e área de apoio de 36 u verificada por sondagens, e cobra o custo de um salto. A pose de apoio com braços fica para a produção artística. |
+| Patamar estreito | Verifica o chão sob o centro da cápsula e valida a quina com a forma real. O teste usa um apoio de 10 u de largura × 32 u de altura. Caminhar sobre ele mantém o ritmo horizontal dos trechos livres em 96% do passo normal, com tempo adicional para vencer a altura. |
+| Agachado | Transpõe degraus de até 24 u usando a cápsula de 106 u. **Espaço** permite um pulo baixo a 235 u/s de impulso inicial, limitado pelo teto, com o custo normal de salto. A cápsula permanece baixa durante o voo e a postura só pode voltar a subir com espaço livre. |
+
+As escadas são atravessadas mantendo a passada de caminhada ou corrida entre os degraus. Cada ressalto usa as próprias sondagens. Os pontos do percurso e o tempo acumulado em segundos podem ser registrados pelo parâmetro `debug_events` do Inspector para a futura especificação de animação. A colisão é testada na previsão e em cada trecho efetivo. A assistência continua sujeita à mesma máscara de terreno, com os filtros de plataforma unidirecional, inimigo e perigo.
+
+### Como avaliar esta revisão
+
+Abra `res://tests/TerrainTraversalTest.tscn` na Godot 4.7.2 e pressione **F6**. Os patamares manuais são 4, 8, 16, 24, 32, 42, 56, 65, 80, 96 e 112 u. As alturas quase idênticas seguem cobertas na suíte de limites e deram lugar a casos mais espaçados no seletor. Use **Esquerda** e **Direita** para reiniciar a estação de lados opostos.
+
+- Em **42 u**, suba, aproxime-se da borda e solte a direção enquanto ainda está sobre o topo.
+- Em **65 u**, segure a direção durante a pausa na borda para descer. Em **96 u**, pressione **Espaço** junto à face para subir e mantenha a direção na outra borda para testar a queda.
+- Percorra **Escada regular**, **Escada irregular** e **Apoio estreito** com a arte provisória desativada, caminhando e correndo nos dois sentidos.
+- Em **Teto baixo**, segure **S** antes do teto. Em **Pulo agachado**, mantenha **S** e pressione **Espaço** pouco antes do vão de 28 u.
+
+### Verificações da revisão
+
+A cópia versionada passou nas 880 verificações da suíte de Terrain Traversal a 30 e 60 FPS fixos. As suítes de Auto Step-Up, combate e Corteceiro também passaram. A travessia de 180 u com o apoio estreito de 10 × 32 u levou 61 passos de física em ambos os sentidos, cerca de 0,12 s acima da referência de 200 u/s em terreno plano. A cena dedicada foi percorrida com entrada simulada em Forward+/D3D12. A caminhada em Elyndor transpôs os dois degraus de 32 u do trecho de floresta nos dois sentidos sem entrar em queda. A avaliação manual da sensação de movimento segue aberta.
+
+## Histórico — primeira integração das animações
+
+As tabelas, os parâmetros e os resultados a seguir registram a primeira implementação. Para avaliar o projeto atual, use a revisão de movimentação acima.
+
 ## Classificação e animações
 
 | Técnica | Desnível | Quadros | FPS na caminhada / corrida | Duração nominal na caminhada / corrida |

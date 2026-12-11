@@ -16,6 +16,15 @@ dead_zone_half_size = Vector2(240, 160)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 2
 
+[node name="Preview" type="CheckButton" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 8.0
+offset_right = -8.0
+focus_mode = 0
+text = "Arte provisória"
+
 [node name="Navigation" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 2
 anchor_top = 1.0
@@ -44,10 +53,11 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -233.0
-offset_top = -49.0
+offset_left = -210.0
+offset_top = -91.0
 offset_right = -10.0
-offset_bottom = -8.0
+offset_bottom = -43.0
+grow_horizontal = 0
 horizontal_alignment = 2
 theme_override_font_sizes/font_size = 12
-text = "A/D ou ←/→  ·  Shift corre\nEspaço salta  ·  S agacha"
+text = "A/D ou setas · Shift corre\nS agacha · Espaço salta\nEspaço na face alta escala"

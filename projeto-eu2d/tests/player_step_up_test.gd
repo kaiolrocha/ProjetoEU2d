@@ -139,21 +139,20 @@ func _configuration() -> void:
 
 	await _setup(Vector2(900.0, 0.0))
 	_player.traversal_config.high_step_up_limit = 50.0
-	_player.traversal_config.visual_offset_limit = 0.0
 	_player.stamina.stamina_regeneration_rate = 0.0
 	_player.stamina.try_consume(100.0)
 	Input.action_press(&"move_right")
 	await _ticks(70)
 	_check(_steps.size() == 1 and absf(_player.position.y + 50.0) < 0.2
 		and _player.stamina.current_stamina == 0.0 and _player.sprite.position.y == 0.0,
-		"a 50 u step works at the configured limit with empty stamina and visual offset disabled")
+		"a 50 u step works at the configured limit with empty stamina")
 
 func _actions() -> void:
 	await _setup(Vector2(180.0, 0.0))
 	Input.action_press(&"crouch")
 	Input.action_press(&"move_right")
 	await _ticks(45)
-	_check(_steps.is_empty() and _player.crouched and _player.position.x < 220.0, "crouched movement cannot climb")
+	_check(_steps.size() == 1 and _player.crouched and _player.position.x > 233.0, "crouched movement can cross a low step")
 
 	await _setup(Vector2(195.0, 0.0))
 	Input.action_press(&"move_right")
@@ -238,8 +237,8 @@ func _obstructed_landings() -> void:
 	_add_shape(too_narrow, Vector2(5.0, 24.0))
 	Input.action_press(&"move_right")
 	await _ticks(45)
-	_check(_steps.is_empty() and absf(_player.position.y) < 0.2 and _player.position.x < 182.5,
-		"rejects a lip without depth for the top probe")
+	_check(_steps.size() == 1 and _player.position.x > 185.0 and not _overlaps_solid(),
+		"transfers safely across a short lip")
 
 func _tile_layers() -> void:
 	for one_way in [false, true]:

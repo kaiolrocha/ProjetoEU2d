@@ -2,102 +2,65 @@ extends RefCounted
 
 const Config := preload("res://terrain_traversal_config.gd")
 const MICRO := &"adjusted_locomotion"
+const EDGE := &"edge_drop"
+const CLIMB := &"assisted_climb"
 const HAZARDS := &"terrain_traversal_hazard"
 const FLAT_NORMAL := 0.98
 const HEIGHT_EPSILON := 0.02
 const OCCUPANCY_SAMPLE := 4.0
 
-# Zero-based frame positions: commitment, weight transfer, release of the old support.
-# On descent the leading foot reaches forward before the body leaves the lip.
-const EVENTS := {
-	&"step_up": Vector3(1.2, 3, 4),
-	&"high_step_up": Vector3(1.15, 4, 5),
-	&"micro_step_down": Vector3(1.15, 2, 2),
-	&"step_down": Vector3(1.8, 3, 3),
-	&"high_step_down": Vector3(3, 4, 5),
-}
-const UP_CONTACT := {&"step_up": 2.0, &"high_step_up": 3.0}
-const DESCENT_TIMES := {
-	&"micro_step_down": Vector2(1.95, 2.95),
-	&"step_down": Vector2(2.75, 4.25),
-	&"high_step_down": Vector2(3.9, 6.15),
-}
-
-# Sole landmarks on the normalized canvas, starting at the contact frame.
-# The visible leading boot is tracked without inferring left/right anatomy.
-const LEADING_SOLE := {
-	&"step_up": [Vector2(315, 410), Vector2(317, 420), Vector2(301, 411)],
-	&"high_step_up": [Vector2(335, 378), Vector2(322, 401), Vector2(314, 401), Vector2(313, 402), Vector2(301, 405)],
-	&"micro_step_down": [Vector2(322, 440), Vector2(315, 446), Vector2(290, 444)],
-	&"step_down": [Vector2(315, 437), Vector2(290, 445), Vector2(286, 444)],
-	&"high_step_down": [Vector2(310, 451), Vector2(281, 446), Vector2(282, 446), Vector2(280, 443)],
-}
-
 class Step:
 	var technique: StringName
 	var source: Vector2
-	var landing: Vector2
-	var foot_anchor: Vector2
-	var landing_rid: RID
-	var touchdown_surface: Vector2
+	var support: Vector2
+	var support_rid: RID
 	var direction: float
 	var height: float
-	var start: Vector2
-	var contact: Vector2
-	var departure: Vector2
-	var corner: Vector2
-	var touchdown: Vector2
-	var finish: Vector2
-	var frames: float
-	var fps: float
-	var elapsed_frames := 0.0
-	var events: Vector3
-	var corner_frame: float
-	var touchdown_frame: float
+	var crouched: bool
+	var points := PackedVector2Array()
+	var times := PackedFloat32Array()
+	var elapsed := 0.0
+	var commit_time := 0.0
+	var duration := 0.0
+
+	func add_point(point: Vector2, horizontal: float, vertical: float) -> void:
+		if not points.is_empty():
+			var motion := (point - points[-1]).abs()
+			if motion.length_squared() < 0.0001:
+				return
+			duration += maxf(motion.x / horizontal, motion.y / vertical)
+		points.append(point)
+		times.append(duration)
+
+	func hold(seconds: float) -> void:
+		if seconds > 0.0:
+			duration += seconds
+			points.append(points[-1])
+			times.append(duration)
 
 	func committed() -> bool:
-		return elapsed_frames >= events.x
+		return elapsed >= commit_time - 0.00001
 
 	func landed() -> bool:
-		return elapsed_frames >= touchdown_frame
+		return technique != EDGE and finished()
 
-	func departure_frame() -> float:
-		return lerpf(events.x, corner_frame, inverse_lerp(contact.x, corner.x, departure.x)) if height > 0.0 else events.x
-
-	func point_at(frame: float) -> Vector2:
-		if frame <= events.x:
-			return start.lerp(contact, frame / events.x)
-		var leaving := departure_frame()
-		if frame <= leaving:
-			return contact.lerp(departure, inverse_lerp(events.x, leaving, frame))
-		if frame <= corner_frame:
-			return departure.lerp(corner, inverse_lerp(leaving, corner_frame, frame))
-		if frame <= touchdown_frame:
-			return corner.lerp(touchdown, inverse_lerp(corner_frame, touchdown_frame, frame))
-		return touchdown.lerp(finish, inverse_lerp(touchdown_frame, frames, frame))
+	func finished() -> bool:
+		return elapsed >= duration - 0.00001
 
 var active: Step
 var config: Config
 var _body: CharacterBody2D
 var _collision: CollisionShape2D
-var _capsule: CapsuleShape2D
+var _occupancy_shape: CapsuleShape2D
 var _ray := PhysicsRayQueryParameters2D.new()
 var _occupancy := PhysicsShapeQueryParameters2D.new()
 
 func _init(body: CharacterBody2D, shape: CollisionShape2D, settings: Config) -> void:
 	_body = body
 	_collision = shape
-	_capsule = shape.shape as CapsuleShape2D
 	config = settings
 	_ray.exclude = [body.get_rid()]
 	_occupancy.exclude = [body.get_rid()]
-	# Ignore contact with the outer skin when checking one-way geometry, which
-	# test_move can legitimately skip on its pass-through side.
-	var inset := maxf(body.safe_margin * 2.0, 0.2)
-	var inner := _capsule.duplicate() as CapsuleShape2D
-	inner.radius -= inset
-	inner.height -= 2.0 * inset
-	_occupancy.shape = inner
 
 func classify(height: float) -> StringName:
 	var size := absf(height) - HEIGHT_EPSILON
@@ -106,7 +69,7 @@ func classify(height: float) -> StringName:
 	if height < 0.0 and size > config.high_step_up_limit:
 		return &""
 	if height > 0.0 and size > config.high_step_down_limit:
-		return &""
+		return EDGE
 	if size <= config.micro_tolerance:
 		return MICRO
 	if height < 0.0:
@@ -115,24 +78,22 @@ func classify(height: float) -> StringName:
 		return &"micro_step_down"
 	return &"step_down" if size <= config.step_down_limit else &"high_step_down"
 
-func probe(direction: float, frames: SpriteFrames) -> Step:
-	if not config.enabled or not _body.get_platform_velocity().is_zero_approx():
+func probe(direction: float, speed: float, crouched: bool, climb_pressed := false) -> Step:
+	if not config.enabled or is_zero_approx(direction) or not _body.get_platform_velocity().is_zero_approx():
 		return null
+	var capsule := _collision.shape as CapsuleShape2D
 	var origin := _body.global_position
-	var feet_offset := _collision.global_position.y - origin.y + _capsule.height * _collision.global_scale.y * 0.5
-	var feet := origin + Vector2.DOWN * feet_offset
-	var current := _support_at(feet.x, feet.y, _body.floor_snap_length + config.clearance)
+	var feet_offset := _collision.global_position.y - origin.y + capsule.height * absf(_collision.global_scale.y) * 0.5
+	var current := _support_at(origin.x, origin.y + feet_offset, _body.floor_snap_length + config.clearance)
 	if current.is_empty():
 		return null
-	var ground: Vector2 = current.position
-	var radius := _capsule.radius * _collision.global_scale.x
+	var radius := capsule.radius * absf(_collision.global_scale.x)
 	var gap := maxf(config.clearance, _body.safe_margin * 3.0)
-	var face := _cast(ground + Vector2.UP * gap,
-		ground + Vector2(direction * (radius + config.look_ahead), -gap))
+	var ground: Vector2 = current.position
+	var face := _cast(ground + Vector2.UP * gap, ground + Vector2(direction * (radius + config.look_ahead), -gap))
 	var rise_reference := ground.y
 	if not face.is_empty() and face.normal.y < -FLAT_NORMAL:
-		# Look past a shallow ramp for an actual riser. The ramp itself stays
-		# with move_and_slide, and its height is excluded from the step.
+		# Keep ramps in normal movement, but measure a riser from the slope at its foot.
 		var ramp_clearance := gap + (radius + config.look_ahead) * 0.21
 		face = _cast(ground + Vector2.UP * ramp_clearance,
 			ground + Vector2(direction * (radius + config.look_ahead), -ramp_clearance))
@@ -141,161 +102,169 @@ func probe(direction: float, frames: SpriteFrames) -> Step:
 				ground.y - ramp_clearance, ramp_clearance + gap)
 			if not ramp.is_empty():
 				rise_reference = ramp.position.y
-	var lip: float
-	var landing: Dictionary
 	var step := Step.new()
-	if not face.is_empty():
-		var normal: Vector2 = face.normal
-		if normal.x * direction >= -0.9 or not _is_terrain(face):
-			return null
-		lip = face.position.x
-		landing = _support_at(lip + direction * gap * 2.0, rise_reference - config.high_step_up_limit,
-			config.high_step_up_limit + gap)
-		if landing.is_empty() or landing.rid != face.rid:
-			return null
-		var approach := maxf(0.0, (lip - origin.x) * direction - radius - gap - 4.0)
-		step.contact = origin if not is_equal_approx(rise_reference, ground.y) else origin + Vector2.RIGHT * direction * approach
-		step.departure = step.contact
-		step.corner = Vector2(lip - direction * (radius + gap), landing.position.y - feet_offset - gap)
-		step.landing = Vector2(lip + direction * config.minimum_depth, landing.position.y)
-	else:
-		# Locate the first edge within the look-ahead. The near-side sample
-		# prevents a second drop or a ramp farther ahead from setting the height.
-		var near := 0.0
-		var far := config.look_ahead
-		if not _support_at(ground.x + direction * far, ground.y, config.support_tolerance).is_empty():
-			return null
-		for i in 6:
-			var sample := (near + far) * 0.5
-			if _support_at(ground.x + direction * sample, ground.y, config.support_tolerance).is_empty():
-				far = sample
-			else:
-				near = sample
-		lip = ground.x + direction * far
-		landing = _support_at(lip + direction * gap * 2.0, ground.y, config.high_step_down_limit + gap)
-		if landing.is_empty() or landing.position.y <= ground.y:
-			return null
-		step.contact = Vector2(lip - direction * gap, origin.y)
-		step.departure = Vector2(lip + direction * radius * 0.55, origin.y)
-		var initial_drop := minf(radius * 0.3, (landing.position.y - ground.y) * 0.4)
-		step.corner = Vector2(lip + direction * (radius + gap), origin.y + initial_drop)
-		step.landing = Vector2(lip + direction * (radius + gap + gap * 2.0), landing.position.y)
-	step.height = landing.position.y - rise_reference
-	step.technique = classify(step.height)
-	if step.technique.is_empty():
-		return null
 	step.direction = direction
-	step.start = origin
 	step.source = ground
-	step.foot_anchor = Vector2(lip + direction * (5.0 if step.height < 0.0 else radius * 1.4), landing.position.y)
-	var touchdown_surface := step.landing
-	# Continue forward during the descent when the first lower tread is deep
-	# enough. Short treads keep the near landing so the next step stays distinct.
-	if step.height > 0.0 and _landing_depth_valid(step.landing):
-		var distance := config.look_ahead * (0.5 if step.technique == MICRO else 1.0)
-		var extended := step.landing + Vector2.RIGHT * direction * distance
-		if _landing_depth_valid(extended):
-			var extended_finish := extended - Vector2.DOWN * (feet_offset + _body.safe_margin)
-			if _clear(step.corner, extended_finish):
-				step.landing = extended
-				var midpoint := touchdown_surface.lerp(extended, 0.5)
-				if _landing_depth_valid(midpoint):
-					touchdown_surface = midpoint
-	step.touchdown = touchdown_surface - Vector2.DOWN * (feet_offset + _body.safe_margin)
-	step.touchdown_surface = touchdown_surface
-	step.finish = step.landing - Vector2.DOWN * (feet_offset + _body.safe_margin)
-	var support := _support_at(step.landing.x, step.landing.y, config.support_tolerance)
-	if support.is_empty() or not _landing_depth_valid(step.landing):
+	step.crouched = crouched
+	step.points.append(origin)
+	step.times.append(0.0)
+	if not face.is_empty():
+		if face.normal.x * direction >= -0.9 or not _is_terrain(face):
+			return null
+		if not _plan_rise(step, face, rise_reference, feet_offset, radius, gap, speed, climb_pressed):
+			return null
+	elif climb_pressed or not _plan_descent(step, feet_offset, radius, gap, speed):
 		return null
-	step.landing_rid = support.rid
-	if step.technique == MICRO:
-		step.frames = 4.0
-		step.fps = step.frames / config.micro_adjustment_time
-		step.events = Vector3(1.5, 2.0, 2.5)
-	else:
-		step.frames = frames.get_frame_count(step.technique)
-		step.fps = frames.get_animation_speed(step.technique)
-		step.events = EVENTS[step.technique]
-	var times: Vector2 = DESCENT_TIMES.get(step.technique, Vector2(step.events.z, step.frames))
-	if step.height > 0.0 and step.technique == MICRO:
-		times = Vector2(2.4, 3.5)
-	step.corner_frame = times.x
-	step.touchdown_frame = times.y
-	if (not _clear(step.start, step.contact) or not _clear(step.contact, step.departure) or not _clear(step.departure, step.corner)
-		or not _clear(step.corner, step.touchdown) or not _clear(step.touchdown, step.finish)):
-		return null
+	for i in range(1, step.points.size()):
+		if not _clear(step.points[i - 1], step.points[i]):
+			return null
 	return step
+
+func _plan_rise(step: Step, face: Dictionary, ground_y: float, feet_offset: float, radius: float,
+		gap: float, speed: float, climb_pressed: bool) -> bool:
+	var direction := step.direction
+	var lip: float = face.position.x
+	var max_rise := config.crouched_step_limit if step.crouched else config.high_step_up_limit
+	if climb_pressed and not step.crouched:
+		max_rise = config.climb_limit
+	var top := _support_at(lip + direction * gap * 2.0, ground_y - max_rise, max_rise + gap)
+	if top.is_empty() or top.rid != face.rid:
+		return false
+	step.height = top.position.y - ground_y
+	if -step.height > max_rise + HEIGHT_EPSILON:
+		return false
+	var climbing := climb_pressed and -step.height > config.high_step_up_limit + HEIGHT_EPSILON
+	if climb_pressed and not climbing:
+		return false
+	step.technique = CLIMB if climbing else classify(step.height)
+	if step.technique.is_empty():
+		return false
+	var desired_depth := config.climb_support_depth if climbing else 12.0
+	# A short lip still supports the rounded foot when its centre reaches the top.
+	var finish_x := lip + direction * desired_depth
+	var support := _at_level(finish_x, top.position.y)
+	var narrow := support.is_empty() and not climbing
+	if narrow:
+		finish_x = lip + direction * gap * 3.0
+		support = _at_level(finish_x, top.position.y)
+	if support.is_empty() or (climbing and _at_level(lip + direction * desired_depth * 1.5, top.position.y).is_empty()):
+		return false
+	step.support = support.position
+	step.support_rid = support.rid
+	var origin := step.points[0]
+	var approach_x := lip - direction * (radius + gap)
+	if not is_equal_approx(ground_y, step.source.y) or (approach_x - origin.x) * direction < 0.0:
+		approach_x = origin.x
+	var top_y: float = support.position.y - feet_offset
+	var tall := -step.height > 42.0
+	var horizontal := speed * (config.tall_speed_ratio if tall else config.shallow_speed_ratio)
+	var vertical := 250.0 if climbing else (460.0 if narrow else clampf(horizontal * 1.55, 275.0, 465.0))
+	step.add_point(Vector2(approach_x, origin.y), speed, vertical)
+	if climbing:
+		step.hold(config.climb_preparation)
+	elif tall and step.duration < 0.055:
+		step.hold(0.055 - step.duration)
+	step.commit_time = step.duration
+	var knee_y := minf(origin.y, top_y + radius * 0.42)
+	step.add_point(Vector2(approach_x, knee_y), horizontal, vertical)
+	var corner_x := lip - direction * radius * 0.5
+	if (corner_x - approach_x) * direction < 0.0:
+		corner_x = approach_x
+	step.add_point(Vector2(corner_x, top_y - gap), horizontal, vertical)
+	step.add_point(Vector2(finish_x, top_y - _body.safe_margin), horizontal, vertical)
+	return true
+
+func _plan_descent(step: Step, feet_offset: float, radius: float, gap: float, speed: float) -> bool:
+	var origin := step.points[0]
+	var ground := step.source
+	var direction := step.direction
+	var far := config.look_ahead
+	if not _at_level(ground.x + direction * far, ground.y).is_empty():
+		return false
+	var near := 0.0
+	for i in 7:
+		var sample := (near + far) * 0.5
+		if _at_level(ground.x + direction * sample, ground.y).is_empty():
+			far = sample
+		else:
+			near = sample
+	var lip := ground.x + direction * far
+	# A slope that continues below the ray is ordinary walking terrain.
+	var first := _support_at(lip + direction * gap * 2.0, ground.y, config.high_step_down_limit + gap)
+	if not first.is_empty() and first.normal.y > -0.999:
+		return false
+	step.height = INF if first.is_empty() else first.position.y - ground.y
+	if is_finite(step.height) and step.height <= config.support_tolerance + HEIGHT_EPSILON:
+		return false
+	var landing_x := lip + direction * (radius + gap * 3.0)
+	var support := {} if first.is_empty() else _at_level(landing_x, first.position.y)
+	var cautious := step.height >= config.cautious_drop_height - HEIGHT_EPSILON or support.is_empty()
+	var assisted := not support.is_empty() and step.height <= config.high_step_down_limit + HEIGHT_EPSILON
+	if step.crouched and step.height > config.crouched_step_limit:
+		assisted = false
+	step.technique = classify(step.height) if assisted else EDGE
+	var approach := Vector2(ground.x + direction * maxf(near - gap, 0.0), origin.y)
+	step.add_point(approach, speed, speed)
+	if cautious:
+		step.hold(config.edge_pause)
+	step.commit_time = step.duration
+	if not assisted:
+		# Hand off to gravity just past the lip, without taking the body all the
+		# way over empty space at its previous height.
+		step.add_point(Vector2(lip + direction * maxf(2.5, gap * 3.0), origin.y), speed, speed)
+		return true
+	step.support = support.position
+	step.support_rid = support.rid
+	var horizontal := speed * config.shallow_speed_ratio
+	var vertical := clampf(horizontal * 1.55, 250.0, 430.0)
+	step.add_point(Vector2(lip + direction * radius * 0.55, origin.y), horizontal, vertical)
+	step.add_point(Vector2(lip + direction * (radius + gap), origin.y + minf(radius * 0.3, step.height * 0.4)), horizontal, vertical)
+	var extended := _at_level(landing_x + direction * minf(14.0, step.height * 0.4), support.position.y)
+	if not extended.is_empty():
+		var extended_point: Vector2 = extended.position - Vector2.DOWN * (feet_offset + _body.safe_margin)
+		if _clear(step.points[-1], extended_point):
+			step.support = extended.position
+			step.support_rid = extended.rid
+	step.add_point(step.support - Vector2.DOWN * (feet_offset + _body.safe_margin), horizontal, vertical)
+	return true
 
 func begin(step: Step) -> void:
 	active = step
 	_debug("início")
 
-func visual_offset(scale: Vector2) -> Vector2:
-	var anchors: Array = LEADING_SOLE.get(active.technique, [])
-	if anchors.is_empty() or config.visual_offset_limit <= 0.0:
-		return Vector2.ZERO
-	var ascending := active.height < 0.0
-	var anchor_start := 2.0 if ascending else active.events.x
-	var age := active.elapsed_frames - anchor_start
-	var blend_start := -0.35 if ascending else 0.0
-	if age <= blend_start:
-		return Vector2.ZERO
-	var contact_age := maxf(age, 0.0)
-	var index := mini(floori(contact_age), anchors.size() - 1)
-	var next := mini(index + 1, anchors.size() - 1)
-	var local: Vector2 = (anchors[index].lerp(anchors[next], fposmod(contact_age, 1.0)) - Vector2(256, 448)) * scale
-	local.x *= active.direction
-	var correction := active.foot_anchor - _body.global_position - local
-	var weight := minf(smoothstep(blend_start, 0.0 if ascending else 0.75, age),
-		1.0 - smoothstep(active.events.z, active.frames, active.elapsed_frames))
-	# Keep the sole aligned vertically first. Any remaining correction is
-	# available for keeping the boot near its horizontal contact point.
-	var limit := config.visual_offset_limit
-	correction.y = clampf(correction.y, -limit, limit)
-	var horizontal_limit := sqrt(maxf(0.0, limit * limit - correction.y * correction.y))
-	correction.x = clampf(correction.x, -horizontal_limit, horizontal_limit)
-	return correction * weight
-
-## Advances every crossed path segment, even when a single tick spans several frames.
-func advance(delta: float, running: bool) -> bool:
-	var landing := _support_at(active.landing.x, active.landing.y, config.support_tolerance)
-	if (landing.is_empty() or landing.rid != active.landing_rid or not _landing_depth_valid(active.landing)
-		or (not active.landed() and active.touchdown_surface != active.landing and not _landing_depth_valid(active.touchdown_surface))
-		or (not active.committed() and _support_at(active.source.x, active.source.y, config.support_tolerance).is_empty())):
-		_debug("apoio perdido")
+func advance(delta: float) -> bool:
+	if not active.committed() and _at_level(active.source.x, active.source.y).is_empty():
 		return false
-	var old_frame := active.elapsed_frames
-	var rate := config.playback_rate * (config.run_rate if running else 1.0)
-	var next_frame := minf(active.frames, old_frame + delta * active.fps * rate)
-	for frame: float in [active.events.x, active.departure_frame(), active.corner_frame, active.touchdown_frame, next_frame]:
-		if frame <= active.elapsed_frames or frame > next_frame:
+	if active.technique != EDGE:
+		var support := _at_level(active.support.x, active.support.y)
+		if support.is_empty() or support.rid != active.support_rid:
+			return false
+	var limit := minf(active.elapsed + delta, active.duration)
+	for i in range(1, active.times.size()):
+		var end := active.times[i]
+		if active.elapsed >= end:
 			continue
-		var target := active.point_at(frame)
+		var next := minf(limit, end)
+		var progress := inverse_lerp(active.times[i - 1], end, next)
+		var target := active.points[i - 1].lerp(active.points[i], progress)
 		if not _clear(_body.global_position, target):
-			_debug("trajetória bloqueada")
+			_debug("percurso interrompido")
 			return false
 		var motion := target - _body.global_position
 		if not motion.is_zero_approx():
 			_body.move_and_collide(motion, false, _body.safe_margin)
 		if _body.global_position.distance_to(target) > config.support_tolerance:
-			_debug("movimento interrompido")
 			return false
-		active.elapsed_frames = frame
-	if config.debug_events:
-		var lead_contact: float = UP_CONTACT.get(active.technique, active.touchdown_frame)
-		var timeline := [Vector2(active.events.x, 0), Vector2(active.events.y, 1), Vector2(active.events.z, 2), Vector2(lead_contact, 3)]
-		timeline.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x or (a.x == b.x and a.y < b.y))
-		for event: Vector2 in timeline:
-			if old_frame < event.x and next_frame >= event.x:
-				_debug(["comprometimento", "transferência", "liberação", "contato líder"][int(event.y)])
+		active.elapsed = next
+		if next >= limit:
+			break
 	return true
 
-func _landing_depth_valid(point: Vector2) -> bool:
-	for offset: float in [-config.minimum_depth * 0.5, 0.0, config.minimum_depth * 0.5]:
-		var support := _support_at(point.x + offset, point.y, config.support_tolerance)
-		if support.is_empty() or absf(support.position.y - point.y) > config.support_tolerance:
-			return false
-	return true
+func _at_level(x: float, y: float) -> Dictionary:
+	var hit := _support_at(x, y, config.support_tolerance)
+	if hit.is_empty() or absf(hit.position.y - y) > config.support_tolerance:
+		return {}
+	return hit
 
 func _support_at(x: float, y: float, below: float) -> Dictionary:
 	var hit := _cast(Vector2(x, y - config.clearance), Vector2(x, y + below + HEIGHT_EPSILON))
@@ -332,17 +301,47 @@ func _clear(from: Vector2, to: Vector2) -> bool:
 	if not motion.is_zero_approx() and _body.test_move(
 		_body.global_transform.translated(from - _body.global_position), motion, null, _body.safe_margin):
 		return false
+	var capsule := _collision.shape as CapsuleShape2D
+	if _occupancy_shape != capsule:
+		_occupancy_shape = capsule
+		var inner := capsule.duplicate() as CapsuleShape2D
+		var inset := maxf(_body.safe_margin * 2.0, 0.2)
+		inner.radius -= inset
+		inner.height -= 2.0 * inset
+		_occupancy.shape = inner
 	var shape_transform := _collision.global_transform.translated(from - _body.global_position)
 	if _crosses_hazard(shape_transform, motion):
 		return false
 	var samples := maxi(1, ceili(motion.length() / OCCUPANCY_SAMPLE))
 	_occupancy.collision_mask = _body.collision_mask
 	var space := _body.get_world_2d().direct_space_state
+	var feet := shape_transform * Vector2(0.0, capsule.height * 0.5)
 	for index in range(1, samples + 1):
-		_occupancy.transform = shape_transform.translated(motion * (float(index) / samples))
-		if not space.intersect_shape(_occupancy, 1).is_empty():
-			return false
+		var offset := motion * (float(index) / samples)
+		_occupancy.transform = shape_transform.translated(offset)
+		for hit: Dictionary in space.intersect_shape(_occupancy):
+			if not _under_one_way(hit, feet, feet + offset):
+				return false
 	return true
+
+func _under_one_way(hit: Dictionary, start_feet: Vector2, next_feet: Vector2) -> bool:
+	var body := hit.collider as StaticBody2D
+	if body == null:
+		return false
+	var owner := body.shape_find_owner(hit.shape)
+	if not body.is_shape_owner_one_way_collision_enabled(owner):
+		return false
+	var placement := body.global_transform * body.shape_owner_get_transform(owner)
+	var inner_side := placement.y.normalized()
+	for index in body.shape_owner_get_shape_count(owner):
+		if body.shape_owner_get_shape_index(owner, index) != hit.shape:
+			continue
+		var shape := body.shape_owner_get_shape(owner, index)
+		var top := placement * Vector2(0.0, shape.get_rect().position.y)
+		# Existing locomotion may already be inside the thickness of a one-way
+		# from below. A step stays legal there while its feet remain below the top.
+		return minf((start_feet - top).dot(inner_side), (next_feet - top).dot(inner_side)) > _body.safe_margin
+	return false
 
 func _crosses_hazard(from: Transform2D, motion: Vector2) -> bool:
 	for hazard in _body.get_tree().get_nodes_in_group(HAZARDS):
@@ -355,10 +354,10 @@ func _crosses_hazard(from: Transform2D, motion: Vector2) -> bool:
 			var shape_transform := area.global_transform * area.shape_owner_get_transform(owner)
 			for index in area.shape_owner_get_shape_count(owner):
 				var shape := area.shape_owner_get_shape(owner, index)
-				if _capsule.collide_with_motion(from, motion, shape, shape_transform, Vector2.ZERO):
+				if (_collision.shape as CapsuleShape2D).collide_with_motion(from, motion, shape, shape_transform, Vector2.ZERO):
 					return true
 	return false
 
 func _debug(event: String) -> void:
 	if config.debug_events:
-		print("Terrain Traversal ", event, " ", active.technique, " ", active.height, " u, direção ", active.direction)
+		print("Terrain Traversal ", event, " ", active.technique, " ", active.height, " u, ", active.duration, " s, ", active.points)

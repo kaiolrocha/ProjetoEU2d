@@ -172,11 +172,16 @@ func _physics_process(delta: float) -> void:
 	if traversal.active != null:
 		var step := traversal.active
 		var wants_jump := Input.is_action_just_pressed("jump") and stamina.can_consume(stamina.jump_stamina_cost)
-		var interrupt := (direction * step.direction <= 0.0 or wants_jump
-			or Input.is_action_pressed("crouch") or not requested_attack.is_empty())
+		var wants_crouch := Input.is_action_pressed("crouch")
+		var changes_posture := wants_crouch != step.crouched and (wants_crouch or _can_stand())
+		var changes_direction := direction * step.direction <= 0.0 and step.technique != TerrainTraversal.CLIMB
+		var interrupt := changes_direction or wants_jump or changes_posture or not requested_attack.is_empty()
 		if is_on_floor() and (not step.committed() or step.landed()) and interrupt:
 			traversal.active = null
-			_play_state(ground_locomotion_state)
+			if changes_direction and step.height > 0.0:
+				velocity.x = 0.0
+				ground_locomotion_state = "idle"
+			_play_state(_traversal_locomotion(direction))
 		else:
 			_step_traversal(delta, direction)
 			return
@@ -215,14 +220,26 @@ func _physics_process(delta: float) -> void:
 	var crouch_active := crouched
 	if grounded_before and not preparing_jump and not recovering:
 		crouch_active = _update_crouch(Input.is_action_pressed("crouch"), direction)
-	if (grounded_before and not preparing_jump and not crouch_active and Input.is_action_just_pressed("jump")
-		and stamina.can_consume(stamina.jump_stamina_cost)):
-		_play_state("jump_start")
-		preparing_jump = true
-		recovering = false
-
 	var changing_posture := current_state in ["crouch_enter", "crouch_exit"] and sprite.is_playing()
-	if not requested_attack.is_empty() and grounded_before and not preparing_jump and not recovering and not changing_posture:
+	if (grounded_before and not preparing_jump and Input.is_action_just_pressed("jump")
+		and stamina.can_consume(stamina.jump_stamina_cost)):
+		if crouched and not changing_posture:
+			# Under a roof, launch only if the capsule can actually leave the floor.
+			if not test_move(global_transform, Vector2.UP * 2.0):
+				jumping = stamina.try_consume(stamina.jump_stamina_cost)
+		elif not crouch_active:
+			if not recovering and direction != 0.0:
+				var climb := traversal.probe(signf(direction), speed, false, true)
+				if climb != null and stamina.try_consume(stamina.jump_stamina_cost):
+					sprite.flip_h = direction < 0.0
+					traversal.begin(climb)
+					_step_traversal(delta, direction)
+					return
+			_play_state("jump_start")
+			preparing_jump = true
+			recovering = false
+
+	if not requested_attack.is_empty() and grounded_before and not preparing_jump and not jumping and not recovering and not changing_posture:
 		var attack := "attack_1" if requested_attack == &"attack" else "kick_1"
 		if crouched:
 			attack = "crouch_" + attack
@@ -231,7 +248,7 @@ func _physics_process(delta: float) -> void:
 			return
 
 	if jumping:
-		velocity.y = jump_velocity
+		velocity.y = -traversal_config.crouch_hop_speed if crouched else jump_velocity
 
 	var wants_run := Input.is_action_pressed(&"run") and stamina.can_run() and not run_requires_new_press
 	if grounded_before and not jumping and not crouch_active:
@@ -248,17 +265,12 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = direction < 0.0
 	elif velocity.x != 0.0:
 		sprite.flip_h = velocity.x < 0.0
-	if (grounded_before and not preparing_jump and not jumping and not recovering and not crouch_active
-		and active_attack == null and current_state in TRAVERSAL_STATES and direction * velocity.x > 0.0
+	if (grounded_before and not preparing_jump and not jumping and not recovering and not changing_posture
+		and active_attack == null and (current_state in TRAVERSAL_STATES or crouched) and direction * velocity.x > 0.0
 		and is_zero_approx(velocity.y)):
-		var step := traversal.probe(signf(direction), sprite.sprite_frames)
+		var step := traversal.probe(signf(direction), absf(velocity.x), crouched)
 		if step != null:
 			traversal.begin(step)
-			if step.technique != TerrainTraversal.MICRO:
-				_play_state(String(step.technique))
-				sprite.pause()
-			else:
-				_play_state(ground_locomotion_state)
 			_step_traversal(delta, direction)
 			return
 	move_and_slide()
@@ -273,7 +285,9 @@ func _physics_process(delta: float) -> void:
 	elif not jumping or stamina.jump_stamina_cost == 0.0:
 		stamina.advance_recovery(delta)
 
-	if not is_on_floor():
+	if crouched and (not is_on_floor() or not grounded_before):
+		_play_state(_traversal_locomotion(direction))
+	elif not is_on_floor():
 		_play_state(_air_state(jumping))
 	elif not grounded_before and not current_state.is_empty():
 		_play_state("land")
@@ -289,10 +303,11 @@ func _physics_process(delta: float) -> void:
 func _step_traversal(delta: float, direction: float) -> void:
 	var step := traversal.active
 	var running := (direction * step.direction > 0.0 and Input.is_action_pressed("run")
-		and stamina.can_run() and not run_requires_new_press and ground_locomotion_state in ["run_start", "run"])
+		and not step.crouched and step.technique != TerrainTraversal.CLIMB and stamina.can_run()
+		and not run_requires_new_press and ground_locomotion_state in ["run_start", "run"])
 	var start := global_position
-	var valid := traversal.advance(delta, running)
-	var completed := valid and step.elapsed_frames >= step.frames
+	var valid := traversal.advance(delta)
+	var completed := valid and step.finished()
 	var ground_snap := floor_snap_length
 	var entry_speed := velocity.x
 	# move_and_collide does not refresh CharacterBody2D's floor state. Use the
@@ -313,10 +328,18 @@ func _step_traversal(delta: float, direction: float) -> void:
 		return
 
 	if valid and not completed:
-		if step.technique != TerrainTraversal.MICRO:
-			var frame := floori(step.elapsed_frames)
-			sprite.set_frame_and_progress(frame, step.elapsed_frames - frame)
-			sprite.position = traversal.visual_offset(sprite.scale)
+		var preview := String(step.technique)
+		if traversal_config.preview_step_art and not step.crouched and sprite.sprite_frames.has_animation(preview):
+			_play_state(preview)
+			sprite.pause()
+			var last := sprite.sprite_frames.get_frame_count(preview) - 1
+			var frame := minf(last, last * step.elapsed / step.duration)
+			sprite.set_frame_and_progress(floori(frame), fposmod(frame, 1.0))
+		elif step.technique == TerrainTraversal.CLIMB or (not step.crouched and not step.committed()
+			and absf(global_position.x - start.x) < 0.1):
+			_play_state("idle")
+		else:
+			_play_state(_traversal_locomotion(step.direction))
 		return
 
 	traversal.active = null
@@ -324,7 +347,7 @@ func _step_traversal(delta: float, direction: float) -> void:
 	if not is_on_floor():
 		# Preserve the actual horizontal travel when handing off from a disrupted route.
 		velocity.x = (global_position.x - start.x) / delta
-		_play_state(_air_state(false))
+		_play_state(_traversal_locomotion(direction) if crouched else _air_state(false))
 		return
 	if completed and step.height < 0.0:
 		stepped_up.emit(-step.height)
@@ -333,14 +356,14 @@ func _step_traversal(delta: float, direction: float) -> void:
 	var wants_run := Input.is_action_pressed("run") and stamina.can_run() and not run_requires_new_press
 	if direction != 0.0:
 		sprite.flip_h = direction < 0.0
-	ground_locomotion_state = _update_ground_locomotion(direction, wants_run, delta)
-	var previous := current_state
-	_play_state(ground_locomotion_state)
-	if completed and previous != current_state and current_state in ["walk", "run"]:
-		# The final traversal pose leads with the forward boot, as do the
-		# first contacts in these cycles. Micro descent exits on frame 4.
-		var start_frame := 4 if step.technique == &"micro_step_down" else 0
-		sprite.set_frame_and_progress(start_frame, 0.0)
+	if not crouched:
+		ground_locomotion_state = _update_ground_locomotion(direction, wants_run, delta)
+	_play_state(_traversal_locomotion(direction))
+
+func _traversal_locomotion(direction: float) -> String:
+	if crouched:
+		return "crouch_walk" if direction != 0.0 else "crouch_idle"
+	return ground_locomotion_state
 
 func _try_start_attack(attack: String) -> bool:
 	var settings := melee_attacks.get(attack) as PlayerMeleeAttack
