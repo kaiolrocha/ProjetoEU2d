@@ -257,7 +257,7 @@ func _crouch(direction: float) -> void:
 		await physics_frame
 		best = minf(best, _player.position.y)
 		crouched_in_air = crouched_in_air and _player.crouched
-	_check(crouched_in_air and best <= -20 and best >= -34 and _player.position.x * direction > 14 and _player.is_on_floor(),
+	_check(crouched_in_air and best <= -31 and best >= -35 and _player.position.x * direction > 14 and _player.is_on_floor(),
 		"pulo agachado atravessa 28 u (antes %s, ápice %.2f, posição %s, SP %s)" % [before, best, _player.position, _player.stamina.current_stamina])
 
 func _stop_on_lip(direction: float) -> void:

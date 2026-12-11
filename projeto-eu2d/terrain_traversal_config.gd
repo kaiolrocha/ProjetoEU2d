@@ -23,6 +23,6 @@ extends Resource
 @export_range(0.2, 1.0, 0.01) var tall_speed_ratio := 0.82
 @export_range(0.0, 0.25, 0.01, "suffix:s") var edge_pause := 0.10
 @export_range(0.0, 0.25, 0.01, "suffix:s") var climb_preparation := 0.12
-@export_range(120.0, 330.0, 1.0, "suffix:u/s") var crouch_hop_speed := 235.0
+@export_range(120.0, 330.0, 1.0, "suffix:u/s") var crouch_hop_speed := 245.0
 @export var preview_step_art := false
 @export var debug_events := false

@@ -1,0 +1,1159 @@
+# ProjetoEU2d — Checklist de poses e quadros
+
+- Base em `TERRAIN_TRAVERSAL_SPEC.md` v1.0, seções 16, 18 e 19.
+- Inventário principal histórico de 119 sequências-base e 882 quadros estimados.
+- Expansões históricas separadas de 8 sequências e 54 quadros.
+
+A movimentação da Etapa 1 recebeu aprovação para seguir à produção de arte, com o ajuste do pulo agachado verificado na Godot. A [lista técnica](TERRAIN_TRAVERSAL_CHECKLIST.md) e a [lista visual](animation_tracker.html) têm as alturas, o deslocamento e os apoios de cada movimento. As caixas de quadro registram aprovação visual. As cinco sequências provisórias estão importadas e seus quadros ainda dependem de revisão de identidade e contato. As contagens históricas são estimativas e podem mudar após a aprovação das poses-chave.
+
+## Poses-chave da Etapa 1
+
+No perfil-base, X = 0 é a face ou o lábio, X positivo é para a direita e Y positivo é para baixo. As cotas abaixo são gabaritos de revisão. As posições propostas de sola e palma precisam ser aprovadas com a pose no jogo.
+
+- [ ] **Subidas de 32 e 42 u.** Conferir posterior em Y = 0, líder no topo em Y = −32 ou −42 u, transferência e saída. Use o topo com X positivo para o ponto de carga do líder. Compare primeiro 42 u com a folha de referência já existente.
+- [ ] **Subidas altas de 56 e 65 u.** Mostrar preparação abaixo, alcance da líder, topo e transferência sem alongar a perna ou antecipar a soltura da posterior. Em 65 u, revisar o ANIM-022 no quadro em que a sola líder recebe peso.
+- [ ] **Descidas de 16, 32, 42 e 65 u.** Fixar a posterior no topo em Y = 0, colocar a líder no nível de destino (+16/+32/+42/+65 u) no contato e liberar posterior depois. Capturar passagem contínua de 63/64 u e pausa em 65 u.
+- [ ] **Tampo de 10 × 32 u.** Marcar face inicial em X = 0, face de saída em X = +10, topo em Y = −32 u e piso em Y = 0. Mostrar carga na parte central da sola dentro do tampo. Manter mãos livres durante as duas trocas.
+- [ ] **Escalada de 96 u.** Preparar com as solas em Y = 0, aproximar a primeira palma da quina (0, −96), confirmar a segunda, sustentar durante tração, colocar joelho/pé no topo e liberar as mãos após a transferência. Conferir a janela de 0,12 s na face e a saída física em X = +24 u no perfil medido.
+- [ ] **Agachado até 24 u.** Conferir o alcance de ambas as solas no gabarito de teto baixo. Na subida o líder assenta em Y = −24 u; na descida, em Y = +24 u. Preservar a cápsula de 106 u e o gesto contido das mãos.
+- [ ] **Pulo agachado.** Aprovar a última sola no impulso, uma pose aérea compacta perto do ápice de 32,72 u e a absorção no primeiro apoio. Testar no plano e no vão de 28 u, com saída parada e móvel. As mãos ficam livres.
+- [ ] **Caminhada e corrida em escada.** Mostrar a troca de pé líder de um degrau para o outro sem reiniciar a pose anterior. Usar trechos de 50 u no gabarito regular e irregular, alternando altura das solas conforme o piso real.
+- [ ] **Chegada à borda, espera e soltura.** Registrar sola no lado seguro, centro estável durante a pausa, soltura do último pé e entrada aérea. Em 42 u, conferir repouso quando a direção é solta. Em 65 e 96 u, conferir a pausa e o comportamento próprio de cada altura.
+- [ ] **Variantes de corrida.** Comparar apoio, comprimento da passada e tempo da execução em 32, 42 e 65 u com as medidas de corrida da lista técnica. Aprovar a saída diretamente ligada ao ciclo vigente.
+
+Em cada revisão, registre tempo ou quadro, posição do pivô, coordenadas das duas solas e das palmas quando carregadas, ordem de contato e ordem de liberação. Compare identidade, calçado, cor da roupa e tatuagens com o sprite-mestre sob a mesma luz. O avanço físico e a elevação da cápsula vêm do percurso do jogo.
+
+## Antes de produzir
+
+- [x] P0 — Conferir relatório, implementação e documentação atual.
+- [x] P1 — Conferir a física validada pelo usuário e capturar as trajetórias de referência.
+- [x] Cruzar a lista com os recursos ativos e arquivos de origem disponíveis.
+- [x] Registrar o padrão de canvas, escala, pivô e perfil.
+- [ ] Aprovar poses-chave da arte final nas cenas de teste.
+
+## Primeiro movimento — step_up (6 quadros)
+
+Proposta para degrau de 32 u, após validar a física. Aprovar primeiro as poses-chave de entrada, contato, transferência e recuperação; os demais quadros vêm depois. O keymaster é material de referência, não quadro adicional.
+
+- [ ] `step_up_001.png` — Aproximação e antecipação.
+- [ ] `step_up_002.png` — Elevação da perna livre.
+- [ ] `step_up_003.png` — Contato do pé líder no topo.
+- [ ] `step_up_004.png` — Transferência de peso e elevação do corpo.
+- [ ] `step_up_005.png` — Avanço da segunda perna.
+- [ ] `step_up_006.png` — Recuperação para a próxima passada.
+
+## Critérios para concluir cada sequência
+
+- [ ] Poses-chave aprovadas antes dos intermediários.
+- [ ] Identidade, continuidade anatômica e membros de apoio conferidos (ANIM-020).
+- [ ] Contatos e transferência de peso coerentes; sem apoio no vazio.
+- [ ] PNGs individuais com alfa real, escala e pivô consistentes; sem cenário ou guias.
+- [ ] Integração e validação manual no Godot antes de expandir variantes.
+
+## Inventário por etapa
+
+### P2 — Referências provisórias — 5 animações / 32 quadros
+
+As caixas abaixo registram revisão de arte dos quadros provisórios. Consulte as poses-chave acima e o inventário vigente para os movimentos novos da Etapa 1. Os intermediários serão numerados após a aprovação do gabarito.
+
+- [ ] `step_up` — 6 quadros (`step_up_001.png` a `step_up_006.png`)
+  - [ ] `step_up_001.png`
+  - [ ] `step_up_002.png`
+  - [ ] `step_up_003.png`
+  - [ ] `step_up_004.png`
+  - [ ] `step_up_005.png`
+  - [ ] `step_up_006.png`
+- [ ] `micro_step_down` — 4 quadros (`micro_step_down_001.png` a `micro_step_down_004.png`)
+  - [ ] `micro_step_down_001.png`
+  - [ ] `micro_step_down_002.png`
+  - [ ] `micro_step_down_003.png`
+  - [ ] `micro_step_down_004.png`
+- [ ] `step_down` — 6 quadros (`step_down_001.png` a `step_down_006.png`)
+  - [ ] `step_down_001.png`
+  - [ ] `step_down_002.png`
+  - [ ] `step_down_003.png`
+  - [ ] `step_down_004.png`
+  - [ ] `step_down_005.png`
+  - [ ] `step_down_006.png`
+- [ ] `high_step_up` — 8 quadros (`high_step_up_001.png` a `high_step_up_008.png`)
+  - [ ] `high_step_up_001.png`
+  - [ ] `high_step_up_002.png`
+  - [ ] `high_step_up_003.png`
+  - [ ] `high_step_up_004.png`
+  - [ ] `high_step_up_005.png`
+  - [ ] `high_step_up_006.png`
+  - [ ] `high_step_up_007.png`
+  - [ ] `high_step_up_008.png`
+- [ ] `high_step_down` — 8 quadros (`high_step_down_001.png` a `high_step_down_008.png`)
+  - [ ] `high_step_down_001.png`
+  - [ ] `high_step_down_002.png`
+  - [ ] `high_step_down_003.png`
+  - [ ] `high_step_down_004.png`
+  - [ ] `high_step_down_005.png`
+  - [ ] `high_step_down_006.png`
+  - [ ] `high_step_down_007.png`
+  - [ ] `high_step_down_008.png`
+
+### P3 — Núcleo de aterrissagem e queda controlada — 12 animações / 78 quadros
+
+- [ ] `landing_prepare` — 4 quadros (`landing_prepare_001.png` a `landing_prepare_004.png`)
+  - [ ] `landing_prepare_001.png`
+  - [ ] `landing_prepare_002.png`
+  - [ ] `landing_prepare_003.png`
+  - [ ] `landing_prepare_004.png`
+- [ ] `land_light` — 4 quadros (`land_light_001.png` a `land_light_004.png`)
+  - [ ] `land_light_001.png`
+  - [ ] `land_light_002.png`
+  - [ ] `land_light_003.png`
+  - [ ] `land_light_004.png`
+- [ ] `land_medium` — 6 quadros (`land_medium_001.png` a `land_medium_006.png`)
+  - [ ] `land_medium_001.png`
+  - [ ] `land_medium_002.png`
+  - [ ] `land_medium_003.png`
+  - [ ] `land_medium_004.png`
+  - [ ] `land_medium_005.png`
+  - [ ] `land_medium_006.png`
+- [ ] `land_heavy` — 8 quadros (`land_heavy_001.png` a `land_heavy_008.png`)
+  - [ ] `land_heavy_001.png`
+  - [ ] `land_heavy_002.png`
+  - [ ] `land_heavy_003.png`
+  - [ ] `land_heavy_004.png`
+  - [ ] `land_heavy_005.png`
+  - [ ] `land_heavy_006.png`
+  - [ ] `land_heavy_007.png`
+  - [ ] `land_heavy_008.png`
+- [ ] `land_critical` — 12 quadros (`land_critical_001.png` a `land_critical_012.png`)
+  - [ ] `land_critical_001.png`
+  - [ ] `land_critical_002.png`
+  - [ ] `land_critical_003.png`
+  - [ ] `land_critical_004.png`
+  - [ ] `land_critical_005.png`
+  - [ ] `land_critical_006.png`
+  - [ ] `land_critical_007.png`
+  - [ ] `land_critical_008.png`
+  - [ ] `land_critical_009.png`
+  - [ ] `land_critical_010.png`
+  - [ ] `land_critical_011.png`
+  - [ ] `land_critical_012.png`
+- [ ] `controlled_drop` — 6 quadros (`controlled_drop_001.png` a `controlled_drop_006.png`)
+  - [ ] `controlled_drop_001.png`
+  - [ ] `controlled_drop_002.png`
+  - [ ] `controlled_drop_003.png`
+  - [ ] `controlled_drop_004.png`
+  - [ ] `controlled_drop_005.png`
+  - [ ] `controlled_drop_006.png`
+- [ ] `land_forward_recovery` — 6 quadros (`land_forward_recovery_001.png` a `land_forward_recovery_006.png`)
+  - [ ] `land_forward_recovery_001.png`
+  - [ ] `land_forward_recovery_002.png`
+  - [ ] `land_forward_recovery_003.png`
+  - [ ] `land_forward_recovery_004.png`
+  - [ ] `land_forward_recovery_005.png`
+  - [ ] `land_forward_recovery_006.png`
+- [ ] `land_backward_recovery` — 6 quadros (`land_backward_recovery_001.png` a `land_backward_recovery_006.png`)
+  - [ ] `land_backward_recovery_001.png`
+  - [ ] `land_backward_recovery_002.png`
+  - [ ] `land_backward_recovery_003.png`
+  - [ ] `land_backward_recovery_004.png`
+  - [ ] `land_backward_recovery_005.png`
+  - [ ] `land_backward_recovery_006.png`
+- [ ] `land_to_run` — 6 quadros (`land_to_run_001.png` a `land_to_run_006.png`)
+  - [ ] `land_to_run_001.png`
+  - [ ] `land_to_run_002.png`
+  - [ ] `land_to_run_003.png`
+  - [ ] `land_to_run_004.png`
+  - [ ] `land_to_run_005.png`
+  - [ ] `land_to_run_006.png`
+- [ ] `land_to_crouch` — 6 quadros (`land_to_crouch_001.png` a `land_to_crouch_006.png`)
+  - [ ] `land_to_crouch_001.png`
+  - [ ] `land_to_crouch_002.png`
+  - [ ] `land_to_crouch_003.png`
+  - [ ] `land_to_crouch_004.png`
+  - [ ] `land_to_crouch_005.png`
+  - [ ] `land_to_crouch_006.png`
+- [ ] `landing_stumble` — 8 quadros (`landing_stumble_001.png` a `landing_stumble_008.png`)
+  - [ ] `landing_stumble_001.png`
+  - [ ] `landing_stumble_002.png`
+  - [ ] `landing_stumble_003.png`
+  - [ ] `landing_stumble_004.png`
+  - [ ] `landing_stumble_005.png`
+  - [ ] `landing_stumble_006.png`
+  - [ ] `landing_stumble_007.png`
+  - [ ] `landing_stumble_008.png`
+- [ ] `landing_stumble_recovery` — 6 quadros (`landing_stumble_recovery_001.png` a `landing_stumble_recovery_006.png`)
+  - [ ] `landing_stumble_recovery_001.png`
+  - [ ] `landing_stumble_recovery_002.png`
+  - [ ] `landing_stumble_recovery_003.png`
+  - [ ] `landing_stumble_recovery_004.png`
+  - [ ] `landing_stumble_recovery_005.png`
+  - [ ] `landing_stumble_recovery_006.png`
+
+### P4 — Transposição com apoio das mãos — 3 animações / 32 quadros
+
+- [ ] `mantle_low` — 10 quadros (`mantle_low_001.png` a `mantle_low_010.png`)
+  - [ ] `mantle_low_001.png`
+  - [ ] `mantle_low_002.png`
+  - [ ] `mantle_low_003.png`
+  - [ ] `mantle_low_004.png`
+  - [ ] `mantle_low_005.png`
+  - [ ] `mantle_low_006.png`
+  - [ ] `mantle_low_007.png`
+  - [ ] `mantle_low_008.png`
+  - [ ] `mantle_low_009.png`
+  - [ ] `mantle_low_010.png`
+- [ ] `mantle_high` — 12 quadros (`mantle_high_001.png` a `mantle_high_012.png`)
+  - [ ] `mantle_high_001.png`
+  - [ ] `mantle_high_002.png`
+  - [ ] `mantle_high_003.png`
+  - [ ] `mantle_high_004.png`
+  - [ ] `mantle_high_005.png`
+  - [ ] `mantle_high_006.png`
+  - [ ] `mantle_high_007.png`
+  - [ ] `mantle_high_008.png`
+  - [ ] `mantle_high_009.png`
+  - [ ] `mantle_high_010.png`
+  - [ ] `mantle_high_011.png`
+  - [ ] `mantle_high_012.png`
+- [ ] `mantle_down` — 10 quadros (`mantle_down_001.png` a `mantle_down_010.png`)
+  - [ ] `mantle_down_001.png`
+  - [ ] `mantle_down_002.png`
+  - [ ] `mantle_down_003.png`
+  - [ ] `mantle_down_004.png`
+  - [ ] `mantle_down_005.png`
+  - [ ] `mantle_down_006.png`
+  - [ ] `mantle_down_007.png`
+  - [ ] `mantle_down_008.png`
+  - [ ] `mantle_down_009.png`
+  - [ ] `mantle_down_010.png`
+
+### P5 — Integração com Ledge Grab — 9 animações / 72 quadros
+
+- [ ] `ledge_descend` — 12 quadros (`ledge_descend_001.png` a `ledge_descend_012.png`)
+  - [ ] `ledge_descend_001.png`
+  - [ ] `ledge_descend_002.png`
+  - [ ] `ledge_descend_003.png`
+  - [ ] `ledge_descend_004.png`
+  - [ ] `ledge_descend_005.png`
+  - [ ] `ledge_descend_006.png`
+  - [ ] `ledge_descend_007.png`
+  - [ ] `ledge_descend_008.png`
+  - [ ] `ledge_descend_009.png`
+  - [ ] `ledge_descend_010.png`
+  - [ ] `ledge_descend_011.png`
+  - [ ] `ledge_descend_012.png`
+- [ ] `mantle_to_ledge` — 8 quadros (`mantle_to_ledge_001.png` a `mantle_to_ledge_008.png`)
+  - [ ] `mantle_to_ledge_001.png`
+  - [ ] `mantle_to_ledge_002.png`
+  - [ ] `mantle_to_ledge_003.png`
+  - [ ] `mantle_to_ledge_004.png`
+  - [ ] `mantle_to_ledge_005.png`
+  - [ ] `mantle_to_ledge_006.png`
+  - [ ] `mantle_to_ledge_007.png`
+  - [ ] `mantle_to_ledge_008.png`
+- [ ] `ledge_climb_to_walk` — 6 quadros (`ledge_climb_to_walk_001.png` a `ledge_climb_to_walk_006.png`)
+  - [ ] `ledge_climb_to_walk_001.png`
+  - [ ] `ledge_climb_to_walk_002.png`
+  - [ ] `ledge_climb_to_walk_003.png`
+  - [ ] `ledge_climb_to_walk_004.png`
+  - [ ] `ledge_climb_to_walk_005.png`
+  - [ ] `ledge_climb_to_walk_006.png`
+- [ ] `ledge_climb_to_run` — 8 quadros (`ledge_climb_to_run_001.png` a `ledge_climb_to_run_008.png`)
+  - [ ] `ledge_climb_to_run_001.png`
+  - [ ] `ledge_climb_to_run_002.png`
+  - [ ] `ledge_climb_to_run_003.png`
+  - [ ] `ledge_climb_to_run_004.png`
+  - [ ] `ledge_climb_to_run_005.png`
+  - [ ] `ledge_climb_to_run_006.png`
+  - [ ] `ledge_climb_to_run_007.png`
+  - [ ] `ledge_climb_to_run_008.png`
+- [ ] `ledge_climb_to_crouch` — 6 quadros (`ledge_climb_to_crouch_001.png` a `ledge_climb_to_crouch_006.png`)
+  - [ ] `ledge_climb_to_crouch_001.png`
+  - [ ] `ledge_climb_to_crouch_002.png`
+  - [ ] `ledge_climb_to_crouch_003.png`
+  - [ ] `ledge_climb_to_crouch_004.png`
+  - [ ] `ledge_climb_to_crouch_005.png`
+  - [ ] `ledge_climb_to_crouch_006.png`
+- [ ] `ledge_climb_abort` — 8 quadros (`ledge_climb_abort_001.png` a `ledge_climb_abort_008.png`)
+  - [ ] `ledge_climb_abort_001.png`
+  - [ ] `ledge_climb_abort_002.png`
+  - [ ] `ledge_climb_abort_003.png`
+  - [ ] `ledge_climb_abort_004.png`
+  - [ ] `ledge_climb_abort_005.png`
+  - [ ] `ledge_climb_abort_006.png`
+  - [ ] `ledge_climb_abort_007.png`
+  - [ ] `ledge_climb_abort_008.png`
+- [ ] `ledge_grab_recovery` — 8 quadros (`ledge_grab_recovery_001.png` a `ledge_grab_recovery_008.png`)
+  - [ ] `ledge_grab_recovery_001.png`
+  - [ ] `ledge_grab_recovery_002.png`
+  - [ ] `ledge_grab_recovery_003.png`
+  - [ ] `ledge_grab_recovery_004.png`
+  - [ ] `ledge_grab_recovery_005.png`
+  - [ ] `ledge_grab_recovery_006.png`
+  - [ ] `ledge_grab_recovery_007.png`
+  - [ ] `ledge_grab_recovery_008.png`
+- [ ] `ledge_to_mantle` — 8 quadros (`ledge_to_mantle_001.png` a `ledge_to_mantle_008.png`)
+  - [ ] `ledge_to_mantle_001.png`
+  - [ ] `ledge_to_mantle_002.png`
+  - [ ] `ledge_to_mantle_003.png`
+  - [ ] `ledge_to_mantle_004.png`
+  - [ ] `ledge_to_mantle_005.png`
+  - [ ] `ledge_to_mantle_006.png`
+  - [ ] `ledge_to_mantle_007.png`
+  - [ ] `ledge_to_mantle_008.png`
+- [ ] `ledge_support_transfer` — 8 quadros (`ledge_support_transfer_001.png` a `ledge_support_transfer_008.png`)
+  - [ ] `ledge_support_transfer_001.png`
+  - [ ] `ledge_support_transfer_002.png`
+  - [ ] `ledge_support_transfer_003.png`
+  - [ ] `ledge_support_transfer_004.png`
+  - [ ] `ledge_support_transfer_005.png`
+  - [ ] `ledge_support_transfer_006.png`
+  - [ ] `ledge_support_transfer_007.png`
+  - [ ] `ledge_support_transfer_008.png`
+
+### P6 — Corrida, parkour e rolamento — 10 animações / 76 quadros
+
+- [ ] `run_step_up` — 6 quadros (`run_step_up_001.png` a `run_step_up_006.png`)
+  - [ ] `run_step_up_001.png`
+  - [ ] `run_step_up_002.png`
+  - [ ] `run_step_up_003.png`
+  - [ ] `run_step_up_004.png`
+  - [ ] `run_step_up_005.png`
+  - [ ] `run_step_up_006.png`
+- [ ] `run_high_step_up` — 8 quadros (`run_high_step_up_001.png` a `run_high_step_up_008.png`)
+  - [ ] `run_high_step_up_001.png`
+  - [ ] `run_high_step_up_002.png`
+  - [ ] `run_high_step_up_003.png`
+  - [ ] `run_high_step_up_004.png`
+  - [ ] `run_high_step_up_005.png`
+  - [ ] `run_high_step_up_006.png`
+  - [ ] `run_high_step_up_007.png`
+  - [ ] `run_high_step_up_008.png`
+- [ ] `run_mantle_low` — 10 quadros (`run_mantle_low_001.png` a `run_mantle_low_010.png`)
+  - [ ] `run_mantle_low_001.png`
+  - [ ] `run_mantle_low_002.png`
+  - [ ] `run_mantle_low_003.png`
+  - [ ] `run_mantle_low_004.png`
+  - [ ] `run_mantle_low_005.png`
+  - [ ] `run_mantle_low_006.png`
+  - [ ] `run_mantle_low_007.png`
+  - [ ] `run_mantle_low_008.png`
+  - [ ] `run_mantle_low_009.png`
+  - [ ] `run_mantle_low_010.png`
+- [ ] `run_step_down` — 6 quadros (`run_step_down_001.png` a `run_step_down_006.png`)
+  - [ ] `run_step_down_001.png`
+  - [ ] `run_step_down_002.png`
+  - [ ] `run_step_down_003.png`
+  - [ ] `run_step_down_004.png`
+  - [ ] `run_step_down_005.png`
+  - [ ] `run_step_down_006.png`
+- [ ] `run_high_step_down` — 8 quadros (`run_high_step_down_001.png` a `run_high_step_down_008.png`)
+  - [ ] `run_high_step_down_001.png`
+  - [ ] `run_high_step_down_002.png`
+  - [ ] `run_high_step_down_003.png`
+  - [ ] `run_high_step_down_004.png`
+  - [ ] `run_high_step_down_005.png`
+  - [ ] `run_high_step_down_006.png`
+  - [ ] `run_high_step_down_007.png`
+  - [ ] `run_high_step_down_008.png`
+- [ ] `speed_vault` — 10 quadros (`speed_vault_001.png` a `speed_vault_010.png`)
+  - [ ] `speed_vault_001.png`
+  - [ ] `speed_vault_002.png`
+  - [ ] `speed_vault_003.png`
+  - [ ] `speed_vault_004.png`
+  - [ ] `speed_vault_005.png`
+  - [ ] `speed_vault_006.png`
+  - [ ] `speed_vault_007.png`
+  - [ ] `speed_vault_008.png`
+  - [ ] `speed_vault_009.png`
+  - [ ] `speed_vault_010.png`
+- [ ] `running_drop` — 6 quadros (`running_drop_001.png` a `running_drop_006.png`)
+  - [ ] `running_drop_001.png`
+  - [ ] `running_drop_002.png`
+  - [ ] `running_drop_003.png`
+  - [ ] `running_drop_004.png`
+  - [ ] `running_drop_005.png`
+  - [ ] `running_drop_006.png`
+- [ ] `landing_roll` — 12 quadros (`landing_roll_001.png` a `landing_roll_012.png`)
+  - [ ] `landing_roll_001.png`
+  - [ ] `landing_roll_002.png`
+  - [ ] `landing_roll_003.png`
+  - [ ] `landing_roll_004.png`
+  - [ ] `landing_roll_005.png`
+  - [ ] `landing_roll_006.png`
+  - [ ] `landing_roll_007.png`
+  - [ ] `landing_roll_008.png`
+  - [ ] `landing_roll_009.png`
+  - [ ] `landing_roll_010.png`
+  - [ ] `landing_roll_011.png`
+  - [ ] `landing_roll_012.png`
+- [ ] `landing_roll_to_run` — 6 quadros (`landing_roll_to_run_001.png` a `landing_roll_to_run_006.png`)
+  - [ ] `landing_roll_to_run_001.png`
+  - [ ] `landing_roll_to_run_002.png`
+  - [ ] `landing_roll_to_run_003.png`
+  - [ ] `landing_roll_to_run_004.png`
+  - [ ] `landing_roll_to_run_005.png`
+  - [ ] `landing_roll_to_run_006.png`
+- [ ] `landing_roll_to_idle` — 4 quadros (`landing_roll_to_idle_001.png` a `landing_roll_to_idle_004.png`)
+  - [ ] `landing_roll_to_idle_001.png`
+  - [ ] `landing_roll_to_idle_002.png`
+  - [ ] `landing_roll_to_idle_003.png`
+  - [ ] `landing_roll_to_idle_004.png`
+
+### P7 — Rampas, escadas, materiais, bordas e equilíbrio — 36 animações / 246 quadros
+
+- [ ] `walk_slope_up` — 8 quadros (`walk_slope_up_001.png` a `walk_slope_up_008.png`)
+  - [ ] `walk_slope_up_001.png`
+  - [ ] `walk_slope_up_002.png`
+  - [ ] `walk_slope_up_003.png`
+  - [ ] `walk_slope_up_004.png`
+  - [ ] `walk_slope_up_005.png`
+  - [ ] `walk_slope_up_006.png`
+  - [ ] `walk_slope_up_007.png`
+  - [ ] `walk_slope_up_008.png`
+- [ ] `walk_slope_down` — 8 quadros (`walk_slope_down_001.png` a `walk_slope_down_008.png`)
+  - [ ] `walk_slope_down_001.png`
+  - [ ] `walk_slope_down_002.png`
+  - [ ] `walk_slope_down_003.png`
+  - [ ] `walk_slope_down_004.png`
+  - [ ] `walk_slope_down_005.png`
+  - [ ] `walk_slope_down_006.png`
+  - [ ] `walk_slope_down_007.png`
+  - [ ] `walk_slope_down_008.png`
+- [ ] `run_slope_up` — 8 quadros (`run_slope_up_001.png` a `run_slope_up_008.png`)
+  - [ ] `run_slope_up_001.png`
+  - [ ] `run_slope_up_002.png`
+  - [ ] `run_slope_up_003.png`
+  - [ ] `run_slope_up_004.png`
+  - [ ] `run_slope_up_005.png`
+  - [ ] `run_slope_up_006.png`
+  - [ ] `run_slope_up_007.png`
+  - [ ] `run_slope_up_008.png`
+- [ ] `run_slope_down` — 8 quadros (`run_slope_down_001.png` a `run_slope_down_008.png`)
+  - [ ] `run_slope_down_001.png`
+  - [ ] `run_slope_down_002.png`
+  - [ ] `run_slope_down_003.png`
+  - [ ] `run_slope_down_004.png`
+  - [ ] `run_slope_down_005.png`
+  - [ ] `run_slope_down_006.png`
+  - [ ] `run_slope_down_007.png`
+  - [ ] `run_slope_down_008.png`
+- [ ] `walk_stairs_up` — 8 quadros (`walk_stairs_up_001.png` a `walk_stairs_up_008.png`)
+  - [ ] `walk_stairs_up_001.png`
+  - [ ] `walk_stairs_up_002.png`
+  - [ ] `walk_stairs_up_003.png`
+  - [ ] `walk_stairs_up_004.png`
+  - [ ] `walk_stairs_up_005.png`
+  - [ ] `walk_stairs_up_006.png`
+  - [ ] `walk_stairs_up_007.png`
+  - [ ] `walk_stairs_up_008.png`
+- [ ] `walk_stairs_down` — 8 quadros (`walk_stairs_down_001.png` a `walk_stairs_down_008.png`)
+  - [ ] `walk_stairs_down_001.png`
+  - [ ] `walk_stairs_down_002.png`
+  - [ ] `walk_stairs_down_003.png`
+  - [ ] `walk_stairs_down_004.png`
+  - [ ] `walk_stairs_down_005.png`
+  - [ ] `walk_stairs_down_006.png`
+  - [ ] `walk_stairs_down_007.png`
+  - [ ] `walk_stairs_down_008.png`
+- [ ] `run_stairs_up` — 8 quadros (`run_stairs_up_001.png` a `run_stairs_up_008.png`)
+  - [ ] `run_stairs_up_001.png`
+  - [ ] `run_stairs_up_002.png`
+  - [ ] `run_stairs_up_003.png`
+  - [ ] `run_stairs_up_004.png`
+  - [ ] `run_stairs_up_005.png`
+  - [ ] `run_stairs_up_006.png`
+  - [ ] `run_stairs_up_007.png`
+  - [ ] `run_stairs_up_008.png`
+- [ ] `run_stairs_down` — 8 quadros (`run_stairs_down_001.png` a `run_stairs_down_008.png`)
+  - [ ] `run_stairs_down_001.png`
+  - [ ] `run_stairs_down_002.png`
+  - [ ] `run_stairs_down_003.png`
+  - [ ] `run_stairs_down_004.png`
+  - [ ] `run_stairs_down_005.png`
+  - [ ] `run_stairs_down_006.png`
+  - [ ] `run_stairs_down_007.png`
+  - [ ] `run_stairs_down_008.png`
+- [ ] `walk_uneven` — 8 quadros (`walk_uneven_001.png` a `walk_uneven_008.png`)
+  - [ ] `walk_uneven_001.png`
+  - [ ] `walk_uneven_002.png`
+  - [ ] `walk_uneven_003.png`
+  - [ ] `walk_uneven_004.png`
+  - [ ] `walk_uneven_005.png`
+  - [ ] `walk_uneven_006.png`
+  - [ ] `walk_uneven_007.png`
+  - [ ] `walk_uneven_008.png`
+- [ ] `balance_walk` — 8 quadros (`balance_walk_001.png` a `balance_walk_008.png`)
+  - [ ] `balance_walk_001.png`
+  - [ ] `balance_walk_002.png`
+  - [ ] `balance_walk_003.png`
+  - [ ] `balance_walk_004.png`
+  - [ ] `balance_walk_005.png`
+  - [ ] `balance_walk_006.png`
+  - [ ] `balance_walk_007.png`
+  - [ ] `balance_walk_008.png`
+- [ ] `balance_recovery` — 6 quadros (`balance_recovery_001.png` a `balance_recovery_006.png`)
+  - [ ] `balance_recovery_001.png`
+  - [ ] `balance_recovery_002.png`
+  - [ ] `balance_recovery_003.png`
+  - [ ] `balance_recovery_004.png`
+  - [ ] `balance_recovery_005.png`
+  - [ ] `balance_recovery_006.png`
+- [ ] `slope_slide_enter` — 4 quadros (`slope_slide_enter_001.png` a `slope_slide_enter_004.png`)
+  - [ ] `slope_slide_enter_001.png`
+  - [ ] `slope_slide_enter_002.png`
+  - [ ] `slope_slide_enter_003.png`
+  - [ ] `slope_slide_enter_004.png`
+- [ ] `slope_slide` — 6 quadros (`slope_slide_001.png` a `slope_slide_006.png`)
+  - [ ] `slope_slide_001.png`
+  - [ ] `slope_slide_002.png`
+  - [ ] `slope_slide_003.png`
+  - [ ] `slope_slide_004.png`
+  - [ ] `slope_slide_005.png`
+  - [ ] `slope_slide_006.png`
+- [ ] `slope_slide_brake` — 6 quadros (`slope_slide_brake_001.png` a `slope_slide_brake_006.png`)
+  - [ ] `slope_slide_brake_001.png`
+  - [ ] `slope_slide_brake_002.png`
+  - [ ] `slope_slide_brake_003.png`
+  - [ ] `slope_slide_brake_004.png`
+  - [ ] `slope_slide_brake_005.png`
+  - [ ] `slope_slide_brake_006.png`
+- [ ] `slope_slide_exit` — 4 quadros (`slope_slide_exit_001.png` a `slope_slide_exit_004.png`)
+  - [ ] `slope_slide_exit_001.png`
+  - [ ] `slope_slide_exit_002.png`
+  - [ ] `slope_slide_exit_003.png`
+  - [ ] `slope_slide_exit_004.png`
+- [ ] `walk_mud` — 8 quadros (`walk_mud_001.png` a `walk_mud_008.png`)
+  - [ ] `walk_mud_001.png`
+  - [ ] `walk_mud_002.png`
+  - [ ] `walk_mud_003.png`
+  - [ ] `walk_mud_004.png`
+  - [ ] `walk_mud_005.png`
+  - [ ] `walk_mud_006.png`
+  - [ ] `walk_mud_007.png`
+  - [ ] `walk_mud_008.png`
+- [ ] `run_mud` — 8 quadros (`run_mud_001.png` a `run_mud_008.png`)
+  - [ ] `run_mud_001.png`
+  - [ ] `run_mud_002.png`
+  - [ ] `run_mud_003.png`
+  - [ ] `run_mud_004.png`
+  - [ ] `run_mud_005.png`
+  - [ ] `run_mud_006.png`
+  - [ ] `run_mud_007.png`
+  - [ ] `run_mud_008.png`
+- [ ] `walk_sand` — 8 quadros (`walk_sand_001.png` a `walk_sand_008.png`)
+  - [ ] `walk_sand_001.png`
+  - [ ] `walk_sand_002.png`
+  - [ ] `walk_sand_003.png`
+  - [ ] `walk_sand_004.png`
+  - [ ] `walk_sand_005.png`
+  - [ ] `walk_sand_006.png`
+  - [ ] `walk_sand_007.png`
+  - [ ] `walk_sand_008.png`
+- [ ] `run_sand` — 8 quadros (`run_sand_001.png` a `run_sand_008.png`)
+  - [ ] `run_sand_001.png`
+  - [ ] `run_sand_002.png`
+  - [ ] `run_sand_003.png`
+  - [ ] `run_sand_004.png`
+  - [ ] `run_sand_005.png`
+  - [ ] `run_sand_006.png`
+  - [ ] `run_sand_007.png`
+  - [ ] `run_sand_008.png`
+- [ ] `walk_slippery` — 8 quadros (`walk_slippery_001.png` a `walk_slippery_008.png`)
+  - [ ] `walk_slippery_001.png`
+  - [ ] `walk_slippery_002.png`
+  - [ ] `walk_slippery_003.png`
+  - [ ] `walk_slippery_004.png`
+  - [ ] `walk_slippery_005.png`
+  - [ ] `walk_slippery_006.png`
+  - [ ] `walk_slippery_007.png`
+  - [ ] `walk_slippery_008.png`
+- [ ] `slip_forward` — 6 quadros (`slip_forward_001.png` a `slip_forward_006.png`)
+  - [ ] `slip_forward_001.png`
+  - [ ] `slip_forward_002.png`
+  - [ ] `slip_forward_003.png`
+  - [ ] `slip_forward_004.png`
+  - [ ] `slip_forward_005.png`
+  - [ ] `slip_forward_006.png`
+- [ ] `slip_backward` — 6 quadros (`slip_backward_001.png` a `slip_backward_006.png`)
+  - [ ] `slip_backward_001.png`
+  - [ ] `slip_backward_002.png`
+  - [ ] `slip_backward_003.png`
+  - [ ] `slip_backward_004.png`
+  - [ ] `slip_backward_005.png`
+  - [ ] `slip_backward_006.png`
+- [ ] `slip_recovery` — 6 quadros (`slip_recovery_001.png` a `slip_recovery_006.png`)
+  - [ ] `slip_recovery_001.png`
+  - [ ] `slip_recovery_002.png`
+  - [ ] `slip_recovery_003.png`
+  - [ ] `slip_recovery_004.png`
+  - [ ] `slip_recovery_005.png`
+  - [ ] `slip_recovery_006.png`
+- [ ] `foot_stuck_release` — 6 quadros (`foot_stuck_release_001.png` a `foot_stuck_release_006.png`)
+  - [ ] `foot_stuck_release_001.png`
+  - [ ] `foot_stuck_release_002.png`
+  - [ ] `foot_stuck_release_003.png`
+  - [ ] `foot_stuck_release_004.png`
+  - [ ] `foot_stuck_release_005.png`
+  - [ ] `foot_stuck_release_006.png`
+- [ ] `unstable_surface_balance` — 8 quadros (`unstable_surface_balance_001.png` a `unstable_surface_balance_008.png`)
+  - [ ] `unstable_surface_balance_001.png`
+  - [ ] `unstable_surface_balance_002.png`
+  - [ ] `unstable_surface_balance_003.png`
+  - [ ] `unstable_surface_balance_004.png`
+  - [ ] `unstable_surface_balance_005.png`
+  - [ ] `unstable_surface_balance_006.png`
+  - [ ] `unstable_surface_balance_007.png`
+  - [ ] `unstable_surface_balance_008.png`
+- [ ] `edge_approach` — 4 quadros (`edge_approach_001.png` a `edge_approach_004.png`)
+  - [ ] `edge_approach_001.png`
+  - [ ] `edge_approach_002.png`
+  - [ ] `edge_approach_003.png`
+  - [ ] `edge_approach_004.png`
+- [ ] `edge_look_down` — 6 quadros (`edge_look_down_001.png` a `edge_look_down_006.png`)
+  - [ ] `edge_look_down_001.png`
+  - [ ] `edge_look_down_002.png`
+  - [ ] `edge_look_down_003.png`
+  - [ ] `edge_look_down_004.png`
+  - [ ] `edge_look_down_005.png`
+  - [ ] `edge_look_down_006.png`
+- [ ] `edge_idle` — 6 quadros (`edge_idle_001.png` a `edge_idle_006.png`)
+  - [ ] `edge_idle_001.png`
+  - [ ] `edge_idle_002.png`
+  - [ ] `edge_idle_003.png`
+  - [ ] `edge_idle_004.png`
+  - [ ] `edge_idle_005.png`
+  - [ ] `edge_idle_006.png`
+- [ ] `edge_brake` — 8 quadros (`edge_brake_001.png` a `edge_brake_008.png`)
+  - [ ] `edge_brake_001.png`
+  - [ ] `edge_brake_002.png`
+  - [ ] `edge_brake_003.png`
+  - [ ] `edge_brake_004.png`
+  - [ ] `edge_brake_005.png`
+  - [ ] `edge_brake_006.png`
+  - [ ] `edge_brake_007.png`
+  - [ ] `edge_brake_008.png`
+- [ ] `edge_balance` — 8 quadros (`edge_balance_001.png` a `edge_balance_008.png`)
+  - [ ] `edge_balance_001.png`
+  - [ ] `edge_balance_002.png`
+  - [ ] `edge_balance_003.png`
+  - [ ] `edge_balance_004.png`
+  - [ ] `edge_balance_005.png`
+  - [ ] `edge_balance_006.png`
+  - [ ] `edge_balance_007.png`
+  - [ ] `edge_balance_008.png`
+- [ ] `edge_balance_recovery` — 6 quadros (`edge_balance_recovery_001.png` a `edge_balance_recovery_006.png`)
+  - [ ] `edge_balance_recovery_001.png`
+  - [ ] `edge_balance_recovery_002.png`
+  - [ ] `edge_balance_recovery_003.png`
+  - [ ] `edge_balance_recovery_004.png`
+  - [ ] `edge_balance_recovery_005.png`
+  - [ ] `edge_balance_recovery_006.png`
+- [ ] `edge_fall_forward` — 6 quadros (`edge_fall_forward_001.png` a `edge_fall_forward_006.png`)
+  - [ ] `edge_fall_forward_001.png`
+  - [ ] `edge_fall_forward_002.png`
+  - [ ] `edge_fall_forward_003.png`
+  - [ ] `edge_fall_forward_004.png`
+  - [ ] `edge_fall_forward_005.png`
+  - [ ] `edge_fall_forward_006.png`
+- [ ] `edge_fall_backward` — 6 quadros (`edge_fall_backward_001.png` a `edge_fall_backward_006.png`)
+  - [ ] `edge_fall_backward_001.png`
+  - [ ] `edge_fall_backward_002.png`
+  - [ ] `edge_fall_backward_003.png`
+  - [ ] `edge_fall_backward_004.png`
+  - [ ] `edge_fall_backward_005.png`
+  - [ ] `edge_fall_backward_006.png`
+- [ ] `edge_grab_recovery` — 8 quadros (`edge_grab_recovery_001.png` a `edge_grab_recovery_008.png`)
+  - [ ] `edge_grab_recovery_001.png`
+  - [ ] `edge_grab_recovery_002.png`
+  - [ ] `edge_grab_recovery_003.png`
+  - [ ] `edge_grab_recovery_004.png`
+  - [ ] `edge_grab_recovery_005.png`
+  - [ ] `edge_grab_recovery_006.png`
+  - [ ] `edge_grab_recovery_007.png`
+  - [ ] `edge_grab_recovery_008.png`
+- [ ] `crouch_edge_look_down` — 6 quadros (`crouch_edge_look_down_001.png` a `crouch_edge_look_down_006.png`)
+  - [ ] `crouch_edge_look_down_001.png`
+  - [ ] `crouch_edge_look_down_002.png`
+  - [ ] `crouch_edge_look_down_003.png`
+  - [ ] `crouch_edge_look_down_004.png`
+  - [ ] `crouch_edge_look_down_005.png`
+  - [ ] `crouch_edge_look_down_006.png`
+- [ ] `crouch_edge_idle` — 4 quadros (`crouch_edge_idle_001.png` a `crouch_edge_idle_004.png`)
+  - [ ] `crouch_edge_idle_001.png`
+  - [ ] `crouch_edge_idle_002.png`
+  - [ ] `crouch_edge_idle_003.png`
+  - [ ] `crouch_edge_idle_004.png`
+
+### P8 — Agachamento e fadiga — 14 animações / 122 quadros
+
+- [ ] `crouch_step_up` — 6 quadros (`crouch_step_up_001.png` a `crouch_step_up_006.png`)
+  - [ ] `crouch_step_up_001.png`
+  - [ ] `crouch_step_up_002.png`
+  - [ ] `crouch_step_up_003.png`
+  - [ ] `crouch_step_up_004.png`
+  - [ ] `crouch_step_up_005.png`
+  - [ ] `crouch_step_up_006.png`
+- [ ] `crouch_high_step_up` — 8 quadros (`crouch_high_step_up_001.png` a `crouch_high_step_up_008.png`)
+  - [ ] `crouch_high_step_up_001.png`
+  - [ ] `crouch_high_step_up_002.png`
+  - [ ] `crouch_high_step_up_003.png`
+  - [ ] `crouch_high_step_up_004.png`
+  - [ ] `crouch_high_step_up_005.png`
+  - [ ] `crouch_high_step_up_006.png`
+  - [ ] `crouch_high_step_up_007.png`
+  - [ ] `crouch_high_step_up_008.png`
+- [ ] `crouch_mantle` — 10 quadros (`crouch_mantle_001.png` a `crouch_mantle_010.png`)
+  - [ ] `crouch_mantle_001.png`
+  - [ ] `crouch_mantle_002.png`
+  - [ ] `crouch_mantle_003.png`
+  - [ ] `crouch_mantle_004.png`
+  - [ ] `crouch_mantle_005.png`
+  - [ ] `crouch_mantle_006.png`
+  - [ ] `crouch_mantle_007.png`
+  - [ ] `crouch_mantle_008.png`
+  - [ ] `crouch_mantle_009.png`
+  - [ ] `crouch_mantle_010.png`
+- [ ] `crouch_step_down` — 6 quadros (`crouch_step_down_001.png` a `crouch_step_down_006.png`)
+  - [ ] `crouch_step_down_001.png`
+  - [ ] `crouch_step_down_002.png`
+  - [ ] `crouch_step_down_003.png`
+  - [ ] `crouch_step_down_004.png`
+  - [ ] `crouch_step_down_005.png`
+  - [ ] `crouch_step_down_006.png`
+- [ ] `crouch_high_step_down` — 8 quadros (`crouch_high_step_down_001.png` a `crouch_high_step_down_008.png`)
+  - [ ] `crouch_high_step_down_001.png`
+  - [ ] `crouch_high_step_down_002.png`
+  - [ ] `crouch_high_step_down_003.png`
+  - [ ] `crouch_high_step_down_004.png`
+  - [ ] `crouch_high_step_down_005.png`
+  - [ ] `crouch_high_step_down_006.png`
+  - [ ] `crouch_high_step_down_007.png`
+  - [ ] `crouch_high_step_down_008.png`
+- [ ] `high_step_up_fatigued` — 8 quadros (`high_step_up_fatigued_001.png` a `high_step_up_fatigued_008.png`)
+  - [ ] `high_step_up_fatigued_001.png`
+  - [ ] `high_step_up_fatigued_002.png`
+  - [ ] `high_step_up_fatigued_003.png`
+  - [ ] `high_step_up_fatigued_004.png`
+  - [ ] `high_step_up_fatigued_005.png`
+  - [ ] `high_step_up_fatigued_006.png`
+  - [ ] `high_step_up_fatigued_007.png`
+  - [ ] `high_step_up_fatigued_008.png`
+- [ ] `mantle_low_fatigued` — 12 quadros (`mantle_low_fatigued_001.png` a `mantle_low_fatigued_012.png`)
+  - [ ] `mantle_low_fatigued_001.png`
+  - [ ] `mantle_low_fatigued_002.png`
+  - [ ] `mantle_low_fatigued_003.png`
+  - [ ] `mantle_low_fatigued_004.png`
+  - [ ] `mantle_low_fatigued_005.png`
+  - [ ] `mantle_low_fatigued_006.png`
+  - [ ] `mantle_low_fatigued_007.png`
+  - [ ] `mantle_low_fatigued_008.png`
+  - [ ] `mantle_low_fatigued_009.png`
+  - [ ] `mantle_low_fatigued_010.png`
+  - [ ] `mantle_low_fatigued_011.png`
+  - [ ] `mantle_low_fatigued_012.png`
+- [ ] `mantle_high_fatigued` — 16 quadros (`mantle_high_fatigued_001.png` a `mantle_high_fatigued_016.png`)
+  - [ ] `mantle_high_fatigued_001.png`
+  - [ ] `mantle_high_fatigued_002.png`
+  - [ ] `mantle_high_fatigued_003.png`
+  - [ ] `mantle_high_fatigued_004.png`
+  - [ ] `mantle_high_fatigued_005.png`
+  - [ ] `mantle_high_fatigued_006.png`
+  - [ ] `mantle_high_fatigued_007.png`
+  - [ ] `mantle_high_fatigued_008.png`
+  - [ ] `mantle_high_fatigued_009.png`
+  - [ ] `mantle_high_fatigued_010.png`
+  - [ ] `mantle_high_fatigued_011.png`
+  - [ ] `mantle_high_fatigued_012.png`
+  - [ ] `mantle_high_fatigued_013.png`
+  - [ ] `mantle_high_fatigued_014.png`
+  - [ ] `mantle_high_fatigued_015.png`
+  - [ ] `mantle_high_fatigued_016.png`
+- [ ] `mantle_down_fatigued` — 12 quadros (`mantle_down_fatigued_001.png` a `mantle_down_fatigued_012.png`)
+  - [ ] `mantle_down_fatigued_001.png`
+  - [ ] `mantle_down_fatigued_002.png`
+  - [ ] `mantle_down_fatigued_003.png`
+  - [ ] `mantle_down_fatigued_004.png`
+  - [ ] `mantle_down_fatigued_005.png`
+  - [ ] `mantle_down_fatigued_006.png`
+  - [ ] `mantle_down_fatigued_007.png`
+  - [ ] `mantle_down_fatigued_008.png`
+  - [ ] `mantle_down_fatigued_009.png`
+  - [ ] `mantle_down_fatigued_010.png`
+  - [ ] `mantle_down_fatigued_011.png`
+  - [ ] `mantle_down_fatigued_012.png`
+- [ ] `idle_fatigued` — 8 quadros (`idle_fatigued_001.png` a `idle_fatigued_008.png`)
+  - [ ] `idle_fatigued_001.png`
+  - [ ] `idle_fatigued_002.png`
+  - [ ] `idle_fatigued_003.png`
+  - [ ] `idle_fatigued_004.png`
+  - [ ] `idle_fatigued_005.png`
+  - [ ] `idle_fatigued_006.png`
+  - [ ] `idle_fatigued_007.png`
+  - [ ] `idle_fatigued_008.png`
+- [ ] `walk_fatigued` — 8 quadros (`walk_fatigued_001.png` a `walk_fatigued_008.png`)
+  - [ ] `walk_fatigued_001.png`
+  - [ ] `walk_fatigued_002.png`
+  - [ ] `walk_fatigued_003.png`
+  - [ ] `walk_fatigued_004.png`
+  - [ ] `walk_fatigued_005.png`
+  - [ ] `walk_fatigued_006.png`
+  - [ ] `walk_fatigued_007.png`
+  - [ ] `walk_fatigued_008.png`
+- [ ] `exhausted_enter` — 6 quadros (`exhausted_enter_001.png` a `exhausted_enter_006.png`)
+  - [ ] `exhausted_enter_001.png`
+  - [ ] `exhausted_enter_002.png`
+  - [ ] `exhausted_enter_003.png`
+  - [ ] `exhausted_enter_004.png`
+  - [ ] `exhausted_enter_005.png`
+  - [ ] `exhausted_enter_006.png`
+- [ ] `exhausted_idle` — 8 quadros (`exhausted_idle_001.png` a `exhausted_idle_008.png`)
+  - [ ] `exhausted_idle_001.png`
+  - [ ] `exhausted_idle_002.png`
+  - [ ] `exhausted_idle_003.png`
+  - [ ] `exhausted_idle_004.png`
+  - [ ] `exhausted_idle_005.png`
+  - [ ] `exhausted_idle_006.png`
+  - [ ] `exhausted_idle_007.png`
+  - [ ] `exhausted_idle_008.png`
+- [ ] `exhausted_exit` — 6 quadros (`exhausted_exit_001.png` a `exhausted_exit_006.png`)
+  - [ ] `exhausted_exit_001.png`
+  - [ ] `exhausted_exit_002.png`
+  - [ ] `exhausted_exit_003.png`
+  - [ ] `exhausted_exit_004.png`
+  - [ ] `exhausted_exit_005.png`
+  - [ ] `exhausted_exit_006.png`
+
+### P9 — Dano por queda, interrupções e combate — 30 animações / 224 quadros
+
+- [ ] `fall_hurt_light` — 6 quadros (`fall_hurt_light_001.png` a `fall_hurt_light_006.png`)
+  - [ ] `fall_hurt_light_001.png`
+  - [ ] `fall_hurt_light_002.png`
+  - [ ] `fall_hurt_light_003.png`
+  - [ ] `fall_hurt_light_004.png`
+  - [ ] `fall_hurt_light_005.png`
+  - [ ] `fall_hurt_light_006.png`
+- [ ] `fall_hurt_heavy` — 8 quadros (`fall_hurt_heavy_001.png` a `fall_hurt_heavy_008.png`)
+  - [ ] `fall_hurt_heavy_001.png`
+  - [ ] `fall_hurt_heavy_002.png`
+  - [ ] `fall_hurt_heavy_003.png`
+  - [ ] `fall_hurt_heavy_004.png`
+  - [ ] `fall_hurt_heavy_005.png`
+  - [ ] `fall_hurt_heavy_006.png`
+  - [ ] `fall_hurt_heavy_007.png`
+  - [ ] `fall_hurt_heavy_008.png`
+- [ ] `fall_collapse` — 10 quadros (`fall_collapse_001.png` a `fall_collapse_010.png`)
+  - [ ] `fall_collapse_001.png`
+  - [ ] `fall_collapse_002.png`
+  - [ ] `fall_collapse_003.png`
+  - [ ] `fall_collapse_004.png`
+  - [ ] `fall_collapse_005.png`
+  - [ ] `fall_collapse_006.png`
+  - [ ] `fall_collapse_007.png`
+  - [ ] `fall_collapse_008.png`
+  - [ ] `fall_collapse_009.png`
+  - [ ] `fall_collapse_010.png`
+- [ ] `fall_recovery_kneeling` — 8 quadros (`fall_recovery_kneeling_001.png` a `fall_recovery_kneeling_008.png`)
+  - [ ] `fall_recovery_kneeling_001.png`
+  - [ ] `fall_recovery_kneeling_002.png`
+  - [ ] `fall_recovery_kneeling_003.png`
+  - [ ] `fall_recovery_kneeling_004.png`
+  - [ ] `fall_recovery_kneeling_005.png`
+  - [ ] `fall_recovery_kneeling_006.png`
+  - [ ] `fall_recovery_kneeling_007.png`
+  - [ ] `fall_recovery_kneeling_008.png`
+- [ ] `fall_recovery_ground` — 10 quadros (`fall_recovery_ground_001.png` a `fall_recovery_ground_010.png`)
+  - [ ] `fall_recovery_ground_001.png`
+  - [ ] `fall_recovery_ground_002.png`
+  - [ ] `fall_recovery_ground_003.png`
+  - [ ] `fall_recovery_ground_004.png`
+  - [ ] `fall_recovery_ground_005.png`
+  - [ ] `fall_recovery_ground_006.png`
+  - [ ] `fall_recovery_ground_007.png`
+  - [ ] `fall_recovery_ground_008.png`
+  - [ ] `fall_recovery_ground_009.png`
+  - [ ] `fall_recovery_ground_010.png`
+- [ ] `fall_death` — 12 quadros (`fall_death_001.png` a `fall_death_012.png`)
+  - [ ] `fall_death_001.png`
+  - [ ] `fall_death_002.png`
+  - [ ] `fall_death_003.png`
+  - [ ] `fall_death_004.png`
+  - [ ] `fall_death_005.png`
+  - [ ] `fall_death_006.png`
+  - [ ] `fall_death_007.png`
+  - [ ] `fall_death_008.png`
+  - [ ] `fall_death_009.png`
+  - [ ] `fall_death_010.png`
+  - [ ] `fall_death_011.png`
+  - [ ] `fall_death_012.png`
+- [ ] `step_up_abort` — 4 quadros (`step_up_abort_001.png` a `step_up_abort_004.png`)
+  - [ ] `step_up_abort_001.png`
+  - [ ] `step_up_abort_002.png`
+  - [ ] `step_up_abort_003.png`
+  - [ ] `step_up_abort_004.png`
+- [ ] `high_step_up_abort` — 6 quadros (`high_step_up_abort_001.png` a `high_step_up_abort_006.png`)
+  - [ ] `high_step_up_abort_001.png`
+  - [ ] `high_step_up_abort_002.png`
+  - [ ] `high_step_up_abort_003.png`
+  - [ ] `high_step_up_abort_004.png`
+  - [ ] `high_step_up_abort_005.png`
+  - [ ] `high_step_up_abort_006.png`
+- [ ] `mantle_low_abort` — 6 quadros (`mantle_low_abort_001.png` a `mantle_low_abort_006.png`)
+  - [ ] `mantle_low_abort_001.png`
+  - [ ] `mantle_low_abort_002.png`
+  - [ ] `mantle_low_abort_003.png`
+  - [ ] `mantle_low_abort_004.png`
+  - [ ] `mantle_low_abort_005.png`
+  - [ ] `mantle_low_abort_006.png`
+- [ ] `mantle_high_abort` — 8 quadros (`mantle_high_abort_001.png` a `mantle_high_abort_008.png`)
+  - [ ] `mantle_high_abort_001.png`
+  - [ ] `mantle_high_abort_002.png`
+  - [ ] `mantle_high_abort_003.png`
+  - [ ] `mantle_high_abort_004.png`
+  - [ ] `mantle_high_abort_005.png`
+  - [ ] `mantle_high_abort_006.png`
+  - [ ] `mantle_high_abort_007.png`
+  - [ ] `mantle_high_abort_008.png`
+- [ ] `mantle_down_abort` — 8 quadros (`mantle_down_abort_001.png` a `mantle_down_abort_008.png`)
+  - [ ] `mantle_down_abort_001.png`
+  - [ ] `mantle_down_abort_002.png`
+  - [ ] `mantle_down_abort_003.png`
+  - [ ] `mantle_down_abort_004.png`
+  - [ ] `mantle_down_abort_005.png`
+  - [ ] `mantle_down_abort_006.png`
+  - [ ] `mantle_down_abort_007.png`
+  - [ ] `mantle_down_abort_008.png`
+- [ ] `traversal_turn` — 6 quadros (`traversal_turn_001.png` a `traversal_turn_006.png`)
+  - [ ] `traversal_turn_001.png`
+  - [ ] `traversal_turn_002.png`
+  - [ ] `traversal_turn_003.png`
+  - [ ] `traversal_turn_004.png`
+  - [ ] `traversal_turn_005.png`
+  - [ ] `traversal_turn_006.png`
+- [ ] `traversal_brake` — 6 quadros (`traversal_brake_001.png` a `traversal_brake_006.png`)
+  - [ ] `traversal_brake_001.png`
+  - [ ] `traversal_brake_002.png`
+  - [ ] `traversal_brake_003.png`
+  - [ ] `traversal_brake_004.png`
+  - [ ] `traversal_brake_005.png`
+  - [ ] `traversal_brake_006.png`
+- [ ] `traversal_support_loss` — 6 quadros (`traversal_support_loss_001.png` a `traversal_support_loss_006.png`)
+  - [ ] `traversal_support_loss_001.png`
+  - [ ] `traversal_support_loss_002.png`
+  - [ ] `traversal_support_loss_003.png`
+  - [ ] `traversal_support_loss_004.png`
+  - [ ] `traversal_support_loss_005.png`
+  - [ ] `traversal_support_loss_006.png`
+- [ ] `traversal_fall_recovery` — 8 quadros (`traversal_fall_recovery_001.png` a `traversal_fall_recovery_008.png`)
+  - [ ] `traversal_fall_recovery_001.png`
+  - [ ] `traversal_fall_recovery_002.png`
+  - [ ] `traversal_fall_recovery_003.png`
+  - [ ] `traversal_fall_recovery_004.png`
+  - [ ] `traversal_fall_recovery_005.png`
+  - [ ] `traversal_fall_recovery_006.png`
+  - [ ] `traversal_fall_recovery_007.png`
+  - [ ] `traversal_fall_recovery_008.png`
+- [ ] `traversal_stumble` — 8 quadros (`traversal_stumble_001.png` a `traversal_stumble_008.png`)
+  - [ ] `traversal_stumble_001.png`
+  - [ ] `traversal_stumble_002.png`
+  - [ ] `traversal_stumble_003.png`
+  - [ ] `traversal_stumble_004.png`
+  - [ ] `traversal_stumble_005.png`
+  - [ ] `traversal_stumble_006.png`
+  - [ ] `traversal_stumble_007.png`
+  - [ ] `traversal_stumble_008.png`
+- [ ] `traversal_stumble_recovery` — 6 quadros (`traversal_stumble_recovery_001.png` a `traversal_stumble_recovery_006.png`)
+  - [ ] `traversal_stumble_recovery_001.png`
+  - [ ] `traversal_stumble_recovery_002.png`
+  - [ ] `traversal_stumble_recovery_003.png`
+  - [ ] `traversal_stumble_recovery_004.png`
+  - [ ] `traversal_stumble_recovery_005.png`
+  - [ ] `traversal_stumble_recovery_006.png`
+- [ ] `slope_attack_1_up` — 8 quadros (`slope_attack_1_up_001.png` a `slope_attack_1_up_008.png`)
+  - [ ] `slope_attack_1_up_001.png`
+  - [ ] `slope_attack_1_up_002.png`
+  - [ ] `slope_attack_1_up_003.png`
+  - [ ] `slope_attack_1_up_004.png`
+  - [ ] `slope_attack_1_up_005.png`
+  - [ ] `slope_attack_1_up_006.png`
+  - [ ] `slope_attack_1_up_007.png`
+  - [ ] `slope_attack_1_up_008.png`
+- [ ] `slope_attack_1_down` — 8 quadros (`slope_attack_1_down_001.png` a `slope_attack_1_down_008.png`)
+  - [ ] `slope_attack_1_down_001.png`
+  - [ ] `slope_attack_1_down_002.png`
+  - [ ] `slope_attack_1_down_003.png`
+  - [ ] `slope_attack_1_down_004.png`
+  - [ ] `slope_attack_1_down_005.png`
+  - [ ] `slope_attack_1_down_006.png`
+  - [ ] `slope_attack_1_down_007.png`
+  - [ ] `slope_attack_1_down_008.png`
+- [ ] `slope_attack_2_up` — 8 quadros (`slope_attack_2_up_001.png` a `slope_attack_2_up_008.png`)
+  - [ ] `slope_attack_2_up_001.png`
+  - [ ] `slope_attack_2_up_002.png`
+  - [ ] `slope_attack_2_up_003.png`
+  - [ ] `slope_attack_2_up_004.png`
+  - [ ] `slope_attack_2_up_005.png`
+  - [ ] `slope_attack_2_up_006.png`
+  - [ ] `slope_attack_2_up_007.png`
+  - [ ] `slope_attack_2_up_008.png`
+- [ ] `slope_attack_2_down` — 8 quadros (`slope_attack_2_down_001.png` a `slope_attack_2_down_008.png`)
+  - [ ] `slope_attack_2_down_001.png`
+  - [ ] `slope_attack_2_down_002.png`
+  - [ ] `slope_attack_2_down_003.png`
+  - [ ] `slope_attack_2_down_004.png`
+  - [ ] `slope_attack_2_down_005.png`
+  - [ ] `slope_attack_2_down_006.png`
+  - [ ] `slope_attack_2_down_007.png`
+  - [ ] `slope_attack_2_down_008.png`
+- [ ] `slope_kick_1_up` — 8 quadros (`slope_kick_1_up_001.png` a `slope_kick_1_up_008.png`)
+  - [ ] `slope_kick_1_up_001.png`
+  - [ ] `slope_kick_1_up_002.png`
+  - [ ] `slope_kick_1_up_003.png`
+  - [ ] `slope_kick_1_up_004.png`
+  - [ ] `slope_kick_1_up_005.png`
+  - [ ] `slope_kick_1_up_006.png`
+  - [ ] `slope_kick_1_up_007.png`
+  - [ ] `slope_kick_1_up_008.png`
+- [ ] `slope_kick_1_down` — 8 quadros (`slope_kick_1_down_001.png` a `slope_kick_1_down_008.png`)
+  - [ ] `slope_kick_1_down_001.png`
+  - [ ] `slope_kick_1_down_002.png`
+  - [ ] `slope_kick_1_down_003.png`
+  - [ ] `slope_kick_1_down_004.png`
+  - [ ] `slope_kick_1_down_005.png`
+  - [ ] `slope_kick_1_down_006.png`
+  - [ ] `slope_kick_1_down_007.png`
+  - [ ] `slope_kick_1_down_008.png`
+- [ ] `step_up_attack` — 8 quadros (`step_up_attack_001.png` a `step_up_attack_008.png`)
+  - [ ] `step_up_attack_001.png`
+  - [ ] `step_up_attack_002.png`
+  - [ ] `step_up_attack_003.png`
+  - [ ] `step_up_attack_004.png`
+  - [ ] `step_up_attack_005.png`
+  - [ ] `step_up_attack_006.png`
+  - [ ] `step_up_attack_007.png`
+  - [ ] `step_up_attack_008.png`
+- [ ] `step_down_attack` — 8 quadros (`step_down_attack_001.png` a `step_down_attack_008.png`)
+  - [ ] `step_down_attack_001.png`
+  - [ ] `step_down_attack_002.png`
+  - [ ] `step_down_attack_003.png`
+  - [ ] `step_down_attack_004.png`
+  - [ ] `step_down_attack_005.png`
+  - [ ] `step_down_attack_006.png`
+  - [ ] `step_down_attack_007.png`
+  - [ ] `step_down_attack_008.png`
+- [ ] `drop_attack` — 8 quadros (`drop_attack_001.png` a `drop_attack_008.png`)
+  - [ ] `drop_attack_001.png`
+  - [ ] `drop_attack_002.png`
+  - [ ] `drop_attack_003.png`
+  - [ ] `drop_attack_004.png`
+  - [ ] `drop_attack_005.png`
+  - [ ] `drop_attack_006.png`
+  - [ ] `drop_attack_007.png`
+  - [ ] `drop_attack_008.png`
+- [ ] `landing_to_attack` — 6 quadros (`landing_to_attack_001.png` a `landing_to_attack_006.png`)
+  - [ ] `landing_to_attack_001.png`
+  - [ ] `landing_to_attack_002.png`
+  - [ ] `landing_to_attack_003.png`
+  - [ ] `landing_to_attack_004.png`
+  - [ ] `landing_to_attack_005.png`
+  - [ ] `landing_to_attack_006.png`
+- [ ] `roll_to_combat` — 6 quadros (`roll_to_combat_001.png` a `roll_to_combat_006.png`)
+  - [ ] `roll_to_combat_001.png`
+  - [ ] `roll_to_combat_002.png`
+  - [ ] `roll_to_combat_003.png`
+  - [ ] `roll_to_combat_004.png`
+  - [ ] `roll_to_combat_005.png`
+  - [ ] `roll_to_combat_006.png`
+- [ ] `traversal_hurt` — 6 quadros (`traversal_hurt_001.png` a `traversal_hurt_006.png`)
+  - [ ] `traversal_hurt_001.png`
+  - [ ] `traversal_hurt_002.png`
+  - [ ] `traversal_hurt_003.png`
+  - [ ] `traversal_hurt_004.png`
+  - [ ] `traversal_hurt_005.png`
+  - [ ] `traversal_hurt_006.png`
+- [ ] `traversal_lose_balance` — 8 quadros (`traversal_lose_balance_001.png` a `traversal_lose_balance_008.png`)
+  - [ ] `traversal_lose_balance_001.png`
+  - [ ] `traversal_lose_balance_002.png`
+  - [ ] `traversal_lose_balance_003.png`
+  - [ ] `traversal_lose_balance_004.png`
+  - [ ] `traversal_lose_balance_005.png`
+  - [ ] `traversal_lose_balance_006.png`
+  - [ ] `traversal_lose_balance_007.png`
+  - [ ] `traversal_lose_balance_008.png`
+
+## Expansões fora do inventário principal
+
+Não iniciar automaticamente. Rastejamento requer especificação própria; lesões prolongadas ainda não foram aprovadas.
+
+### M — Rastejamento — 40 quadros
+
+- [ ] `crawl_enter` — 6 quadros (`crawl_enter_001.png` a `crawl_enter_006.png`)
+  - [ ] `crawl_enter_001.png`
+  - [ ] `crawl_enter_002.png`
+  - [ ] `crawl_enter_003.png`
+  - [ ] `crawl_enter_004.png`
+  - [ ] `crawl_enter_005.png`
+  - [ ] `crawl_enter_006.png`
+- [ ] `crawl_idle` — 4 quadros (`crawl_idle_001.png` a `crawl_idle_004.png`)
+  - [ ] `crawl_idle_001.png`
+  - [ ] `crawl_idle_002.png`
+  - [ ] `crawl_idle_003.png`
+  - [ ] `crawl_idle_004.png`
+- [ ] `crawl_move` — 8 quadros (`crawl_move_001.png` a `crawl_move_008.png`)
+  - [ ] `crawl_move_001.png`
+  - [ ] `crawl_move_002.png`
+  - [ ] `crawl_move_003.png`
+  - [ ] `crawl_move_004.png`
+  - [ ] `crawl_move_005.png`
+  - [ ] `crawl_move_006.png`
+  - [ ] `crawl_move_007.png`
+  - [ ] `crawl_move_008.png`
+- [ ] `crawl_step_up` — 8 quadros (`crawl_step_up_001.png` a `crawl_step_up_008.png`)
+  - [ ] `crawl_step_up_001.png`
+  - [ ] `crawl_step_up_002.png`
+  - [ ] `crawl_step_up_003.png`
+  - [ ] `crawl_step_up_004.png`
+  - [ ] `crawl_step_up_005.png`
+  - [ ] `crawl_step_up_006.png`
+  - [ ] `crawl_step_up_007.png`
+  - [ ] `crawl_step_up_008.png`
+- [ ] `crawl_step_down` — 8 quadros (`crawl_step_down_001.png` a `crawl_step_down_008.png`)
+  - [ ] `crawl_step_down_001.png`
+  - [ ] `crawl_step_down_002.png`
+  - [ ] `crawl_step_down_003.png`
+  - [ ] `crawl_step_down_004.png`
+  - [ ] `crawl_step_down_005.png`
+  - [ ] `crawl_step_down_006.png`
+  - [ ] `crawl_step_down_007.png`
+  - [ ] `crawl_step_down_008.png`
+- [ ] `crawl_exit` — 6 quadros (`crawl_exit_001.png` a `crawl_exit_006.png`)
+  - [ ] `crawl_exit_001.png`
+  - [ ] `crawl_exit_002.png`
+  - [ ] `crawl_exit_003.png`
+  - [ ] `crawl_exit_004.png`
+  - [ ] `crawl_exit_005.png`
+  - [ ] `crawl_exit_006.png`
+
+### N — Lesões prolongadas — 14 quadros
+
+- [ ] `injured_idle` — 6 quadros (`injured_idle_001.png` a `injured_idle_006.png`)
+  - [ ] `injured_idle_001.png`
+  - [ ] `injured_idle_002.png`
+  - [ ] `injured_idle_003.png`
+  - [ ] `injured_idle_004.png`
+  - [ ] `injured_idle_005.png`
+  - [ ] `injured_idle_006.png`
+- [ ] `injured_walk` — 8 quadros (`injured_walk_001.png` a `injured_walk_008.png`)
+  - [ ] `injured_walk_001.png`
+  - [ ] `injured_walk_002.png`
+  - [ ] `injured_walk_003.png`
+  - [ ] `injured_walk_004.png`
+  - [ ] `injured_walk_005.png`
+  - [ ] `injured_walk_006.png`
+  - [ ] `injured_walk_007.png`
+  - [ ] `injured_walk_008.png`
+
+## Encerramento
+
+- [ ] P10 — Refinar câmera, acessibilidade, variantes e level design.
+- [ ] P11 — Avaliar futuras expansões ambientais e progressão mediante especificação.
+
+Revisar sobreposições semânticas da seção 18.1 antes de produzir. Não contar a sequência-base novamente se substituída por variantes esquerda/direita.

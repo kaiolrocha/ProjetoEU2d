@@ -1,0 +1,2325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProjetoEU2d — Checklist de animações</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101419;
+      --panel: #1a222b;
+      --line: #364151;
+      --text: #f1f4f8;
+      --muted: #b1bfd0;
+      --accent: #a3ccff;
+      --green: #b5e1cb;
+      --amber: #f4d59a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(1100px, 100% - 40px); margin: 0 auto; padding: 36px 0; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); margin: 0 0 10px; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    p { margin: 8px 0; }
+    small, .muted { color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 20px; }
+    .filters { display: grid; grid-template-columns: 1.45fr 1fr .85fr; gap: 12px; }
+    .filters label { display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: .88rem; }
+    select, input, button { font: inherit; }
+    select, input[type="search"], button {
+      color: var(--text); background: var(--panel); border: 1px solid var(--line);
+      border-radius: 7px; padding: 8px 11px; min-width: 0;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .toolbar span { margin-right: auto; color: var(--muted); }
+    details { min-width: 0; }
+    details.group { margin: 12px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+    summary { cursor: pointer; }
+    .group > summary { padding: 14px; font-weight: 700; }
+    .group-count { margin-left: 9px; font-weight: 500; }
+    .item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
+    .item { padding: 10px 14px; border-top: 1px solid var(--line); }
+    .item input { margin: 5px 0 0; width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
+    .name { font: 650 .94rem ui-monospace, monospace; overflow-wrap: anywhere; }
+    .item.done .name { text-decoration: line-through; color: var(--muted); }
+    .state { margin-left: 8px; color: var(--muted); font-size: .83rem; }
+    .state[data-kind="A produzir"], .state[data-kind="Refazer arte"] { color: var(--green); }
+    .state[data-kind="Folha local"], .state[data-kind="Pose local"] { color: var(--amber); }
+    .geometry { display: block; margin: 4px 0 0 15px; font-size: .9rem; color: var(--muted); }
+    dl { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 12px 20px; margin: 12px 0 5px; }
+    dt { font-size: .84rem; font-weight: 650; color: var(--accent); }
+    dd { margin: 1px 0 0; font-size: .93rem; overflow-wrap: anywhere; }
+    #message { min-height: 1.5rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 650px) {
+      main { width: calc(100% - 24px); padding-top: 22px; }
+      .filters { grid-template-columns: 1fr; gap: 8px; }
+      dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Checklist de animações</h1>
+  <p class="muted">ProjetoEU2d · Comece pela Etapa 1 e abra cada movimento para conferir os apoios.</p>
+  <div class="links">
+    <a href="TERRAIN_TRAVERSAL_CHECKLIST.md">Lista técnica em Markdown</a>
+    <a href="TERRAIN_TRAVERSAL_FRAME_CHECKLIST.md">Checklist por quadro</a>
+  </div>
+  <div class="filters">
+    <label>Família <select id="family"></select></label>
+    <label>Pesquisar <input id="search" type="search" placeholder="65 u, apoio, pulo…"></label>
+    <label>Situação
+      <select id="filter">
+        <option value="all">Todas</option><option value="pending">Pendentes</option><option value="done">Marcadas</option>
+        <option>A produzir</option><option>Refazer arte</option><option>Folha local</option><option>Pose local</option>
+        <option>Medir protótipo</option><option>Reuso a decidir</option><option>Planejamento</option>
+        <option>Opcional</option><option>Ideia</option>
+      </select>
+    </label>
+  </div>
+  <p id="note" class="muted"></p>
+  <div class="toolbar">
+    <span id="stats" role="status"></span>
+    <button id="expand" type="button">Abrir grupos</button>
+    <button id="collapse" type="button">Recolher grupos</button>
+  </div>
+  <div id="groups"></div>
+  <p id="empty" hidden>Nenhum movimento encontrado.</p>
+  <div class="toolbar">
+    <button id="export" type="button">Exportar progresso</button>
+    <button id="import" type="button">Importar progresso</button>
+    <button id="reset" type="button">Zerar marcações</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="message" class="muted" role="status"></p>
+  <small>As marcações são salvas neste navegador. Exporte um backup para levar o progresso para outro navegador.</small>
+</main>
+<script id="catalog" type="application/json">{
+  "families": [
+    {
+      "id": "terrain",
+      "title": "Terrain Traversal — subidas e terrenos",
+      "groups": [
+        [
+          "Etapa 1 · arte final sobre física validada",
+          [
+            [
+              "step_up",
+              6
+            ],
+            [
+              "micro_step_down",
+              4
+            ],
+            [
+              "step_down",
+              6
+            ],
+            [
+              "high_step_up",
+              8
+            ],
+            [
+              "high_step_down",
+              8
+            ],
+            [
+              "tall_step_up",
+              0
+            ],
+            [
+              "tall_step_down",
+              0
+            ],
+            [
+              "narrow_step_over",
+              0
+            ],
+            [
+              "assisted_climb",
+              0
+            ],
+            [
+              "crouch_step_up",
+              6
+            ],
+            [
+              "crouch_step_down",
+              6
+            ],
+            [
+              "crouch_hop_start",
+              0
+            ],
+            [
+              "crouch_hop_air",
+              0
+            ],
+            [
+              "crouch_hop_land",
+              0
+            ],
+            [
+              "walk_stairs_up",
+              8
+            ],
+            [
+              "walk_stairs_down",
+              8
+            ],
+            [
+              "run_stairs_up",
+              8
+            ],
+            [
+              "run_stairs_down",
+              8
+            ],
+            [
+              "edge_approach",
+              4
+            ],
+            [
+              "edge_idle",
+              6
+            ],
+            [
+              "edge_fall_forward",
+              6
+            ]
+          ]
+        ],
+        [
+          "Aterrissagens e quedas controladas",
+          [
+            [
+              "landing_prepare",
+              4
+            ],
+            [
+              "land_light",
+              4
+            ],
+            [
+              "land_medium",
+              6
+            ],
+            [
+              "land_heavy",
+              8
+            ],
+            [
+              "land_critical",
+              12
+            ],
+            [
+              "controlled_drop",
+              6
+            ],
+            [
+              "land_forward_recovery",
+              6
+            ],
+            [
+              "land_backward_recovery",
+              6
+            ],
+            [
+              "land_to_run",
+              6
+            ],
+            [
+              "land_to_crouch",
+              6
+            ],
+            [
+              "landing_stumble",
+              8
+            ],
+            [
+              "landing_stumble_recovery",
+              6
+            ]
+          ]
+        ],
+        [
+          "Subidas e descidas apoiadas",
+          [
+            [
+              "mantle_low",
+              10
+            ],
+            [
+              "mantle_high",
+              12
+            ],
+            [
+              "mantle_down",
+              10
+            ]
+          ]
+        ],
+        [
+          "Integração com Ledge Grab",
+          [
+            [
+              "ledge_descend",
+              12
+            ],
+            [
+              "mantle_to_ledge",
+              8
+            ],
+            [
+              "ledge_climb_to_walk",
+              6
+            ],
+            [
+              "ledge_climb_to_run",
+              8
+            ],
+            [
+              "ledge_climb_to_crouch",
+              6
+            ],
+            [
+              "ledge_climb_abort",
+              8
+            ],
+            [
+              "ledge_grab_recovery",
+              8
+            ],
+            [
+              "ledge_to_mantle",
+              8
+            ],
+            [
+              "ledge_support_transfer",
+              8
+            ]
+          ]
+        ],
+        [
+          "Corrida e parkour",
+          [
+            [
+              "run_step_up",
+              6
+            ],
+            [
+              "run_high_step_up",
+              8
+            ],
+            [
+              "run_mantle_low",
+              10
+            ],
+            [
+              "run_step_down",
+              6
+            ],
+            [
+              "run_high_step_down",
+              8
+            ],
+            [
+              "speed_vault",
+              10
+            ],
+            [
+              "running_drop",
+              6
+            ],
+            [
+              "landing_roll",
+              12
+            ],
+            [
+              "landing_roll_to_run",
+              6
+            ],
+            [
+              "landing_roll_to_idle",
+              4
+            ]
+          ]
+        ],
+        [
+          "Rampas, escadas, materiais e equilíbrio",
+          [
+            [
+              "walk_slope_up",
+              8
+            ],
+            [
+              "walk_slope_down",
+              8
+            ],
+            [
+              "run_slope_up",
+              8
+            ],
+            [
+              "run_slope_down",
+              8
+            ],
+            [
+              "walk_uneven",
+              8
+            ],
+            [
+              "balance_walk",
+              8
+            ],
+            [
+              "balance_recovery",
+              6
+            ],
+            [
+              "slope_slide_enter",
+              4
+            ],
+            [
+              "slope_slide",
+              6
+            ],
+            [
+              "slope_slide_brake",
+              6
+            ],
+            [
+              "slope_slide_exit",
+              4
+            ],
+            [
+              "walk_mud",
+              8
+            ],
+            [
+              "run_mud",
+              8
+            ],
+            [
+              "walk_sand",
+              8
+            ],
+            [
+              "run_sand",
+              8
+            ],
+            [
+              "walk_slippery",
+              8
+            ],
+            [
+              "slip_forward",
+              6
+            ],
+            [
+              "slip_backward",
+              6
+            ],
+            [
+              "slip_recovery",
+              6
+            ],
+            [
+              "foot_stuck_release",
+              6
+            ],
+            [
+              "unstable_surface_balance",
+              8
+            ],
+            [
+              "edge_look_down",
+              6
+            ],
+            [
+              "edge_brake",
+              8
+            ],
+            [
+              "edge_balance",
+              8
+            ],
+            [
+              "edge_balance_recovery",
+              6
+            ],
+            [
+              "edge_fall_backward",
+              6
+            ],
+            [
+              "edge_grab_recovery",
+              8
+            ],
+            [
+              "crouch_edge_look_down",
+              6
+            ],
+            [
+              "crouch_edge_idle",
+              4
+            ]
+          ]
+        ],
+        [
+          "Agachamento e fadiga",
+          [
+            [
+              "crouch_high_step_up",
+              8
+            ],
+            [
+              "crouch_mantle",
+              10
+            ],
+            [
+              "crouch_high_step_down",
+              8
+            ],
+            [
+              "high_step_up_fatigued",
+              8
+            ],
+            [
+              "mantle_low_fatigued",
+              12
+            ],
+            [
+              "mantle_high_fatigued",
+              16
+            ],
+            [
+              "mantle_down_fatigued",
+              12
+            ],
+            [
+              "idle_fatigued",
+              8
+            ],
+            [
+              "walk_fatigued",
+              8
+            ],
+            [
+              "exhausted_enter",
+              6
+            ],
+            [
+              "exhausted_idle",
+              8
+            ],
+            [
+              "exhausted_exit",
+              6
+            ]
+          ]
+        ],
+        [
+          "Dano, interrupções e combate",
+          [
+            [
+              "fall_hurt_light",
+              6
+            ],
+            [
+              "fall_hurt_heavy",
+              8
+            ],
+            [
+              "fall_collapse",
+              10
+            ],
+            [
+              "fall_recovery_kneeling",
+              8
+            ],
+            [
+              "fall_recovery_ground",
+              10
+            ],
+            [
+              "fall_death",
+              12
+            ],
+            [
+              "step_up_abort",
+              4
+            ],
+            [
+              "high_step_up_abort",
+              6
+            ],
+            [
+              "mantle_low_abort",
+              6
+            ],
+            [
+              "mantle_high_abort",
+              8
+            ],
+            [
+              "mantle_down_abort",
+              8
+            ],
+            [
+              "traversal_turn",
+              6
+            ],
+            [
+              "traversal_brake",
+              6
+            ],
+            [
+              "traversal_support_loss",
+              6
+            ],
+            [
+              "traversal_fall_recovery",
+              8
+            ],
+            [
+              "traversal_stumble",
+              8
+            ],
+            [
+              "traversal_stumble_recovery",
+              6
+            ],
+            [
+              "slope_attack_1_up",
+              8
+            ],
+            [
+              "slope_attack_1_down",
+              8
+            ],
+            [
+              "slope_attack_2_up",
+              8
+            ],
+            [
+              "slope_attack_2_down",
+              8
+            ],
+            [
+              "slope_kick_1_up",
+              8
+            ],
+            [
+              "slope_kick_1_down",
+              8
+            ],
+            [
+              "step_up_attack",
+              8
+            ],
+            [
+              "step_down_attack",
+              8
+            ],
+            [
+              "drop_attack",
+              8
+            ],
+            [
+              "landing_to_attack",
+              6
+            ],
+            [
+              "roll_to_combat",
+              6
+            ],
+            [
+              "traversal_hurt",
+              6
+            ],
+            [
+              "traversal_lose_balance",
+              8
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ledge",
+      "title": "Ledge Grab — suspensão e escalada",
+      "groups": [
+        [
+          "Suspensão e captura",
+          [
+            [
+              "ledge_idle",
+              4
+            ],
+            [
+              "ledge_grab",
+              4
+            ]
+          ]
+        ],
+        [
+          "Subida, soltura e deslocamento",
+          [
+            [
+              "ledge_climb",
+              8
+            ],
+            [
+              "ledge_drop",
+              4
+            ],
+            [
+              "ledge_move",
+              8
+            ]
+          ]
+        ],
+        [
+          "Preparação e saltos",
+          [
+            [
+              "ledge_jump_prepare",
+              4
+            ],
+            [
+              "ledge_jump_backward",
+              6
+            ],
+            [
+              "ledge_jump_upward",
+              6
+            ],
+            [
+              "ledge_jump_free",
+              6
+            ]
+          ]
+        ],
+        [
+          "Reação a dano",
+          [
+            [
+              "ledge_hurt",
+              4
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combate — novos chutes",
+      "groups": [
+        [
+          "Chutes com a perna direita",
+          [
+            [
+              "crouch_kick_2",
+              8
+            ],
+            [
+              "kick_2",
+              8
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Revisão — animações já implementadas",
+      "groups": [
+        [
+          "Parado e locomoção",
+          [
+            [
+              "idle",
+              4
+            ],
+            [
+              "walk",
+              8
+            ],
+            [
+              "run",
+              8
+            ],
+            [
+              "run_start",
+              4
+            ],
+            [
+              "run_stop",
+              4
+            ]
+          ]
+        ],
+        [
+          "Salto",
+          [
+            [
+              "jump_start",
+              4
+            ],
+            [
+              "jump_rise",
+              2
+            ],
+            [
+              "jump_apex",
+              2
+            ],
+            [
+              "jump_fall",
+              4
+            ],
+            [
+              "land",
+              4
+            ]
+          ]
+        ],
+        [
+          "Ataque",
+          [
+            [
+              "attack_1",
+              8
+            ],
+            [
+              "attack_2",
+              8
+            ],
+            [
+              "crouch_attack_1",
+              6
+            ],
+            [
+              "crouch_kick_1",
+              8
+            ],
+            [
+              "kick_1",
+              8
+            ]
+          ]
+        ],
+        [
+          "Dano e morte",
+          [
+            [
+              "hurt",
+              4
+            ],
+            [
+              "death",
+              8
+            ],
+            [
+              "death_2",
+              8
+            ]
+          ]
+        ],
+        [
+          "Alvo de treinamento",
+          [
+            [
+              "dummy_idle",
+              1
+            ],
+            [
+              "dummy_hurt",
+              4
+            ]
+          ]
+        ],
+        [
+          "Guardião Ancestral / árvore humanoide",
+          [
+            [
+              "enemy_idle",
+              4
+            ],
+            [
+              "enemy_walk",
+              8
+            ],
+            [
+              "enemy_attack_1",
+              8
+            ],
+            [
+              "enemy_attack_2",
+              8
+            ],
+            [
+              "enemy_hurt",
+              4
+            ],
+            [
+              "enemy_death",
+              8
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "optional",
+      "title": "Expansões futuras — não aprovadas para produção",
+      "groups": [
+        [
+          "Rastejamento",
+          [
+            [
+              "crawl_enter",
+              6
+            ],
+            [
+              "crawl_idle",
+              4
+            ],
+            [
+              "crawl_move",
+              8
+            ],
+            [
+              "crawl_step_up",
+              8
+            ],
+            [
+              "crawl_step_down",
+              8
+            ],
+            [
+              "crawl_exit",
+              6
+            ]
+          ]
+        ],
+        [
+          "Lesões prolongadas",
+          [
+            [
+              "injured_idle",
+              6
+            ],
+            [
+              "injured_walk",
+              8
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "Ideias do projeto · aguardam especificação",
+      "groups": [
+        [
+          "Movimentos em estudo",
+          [
+            [
+              "block",
+              0
+            ],
+            [
+              "dodge",
+              0
+            ],
+            [
+              "attack_air",
+              0
+            ],
+            [
+              "dash",
+              0
+            ],
+            [
+              "slide",
+              0
+            ],
+            [
+              "climb",
+              0
+            ],
+            [
+              "wall_slide",
+              0
+            ],
+            [
+              "wall_jump",
+              0
+            ],
+            [
+              "sit",
+              0
+            ],
+            [
+              "interact",
+              0
+            ],
+            [
+              "victory",
+              0
+            ],
+            [
+              "run_jump",
+              0
+            ],
+            [
+              "slow_walk",
+              0
+            ],
+            [
+              "turn_in_place",
+              0
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "entries": {
+    "step_up": {
+      "height": ">4–32 u · produzir em 32 u · checar 8/16/24",
+      "distance": "50 u a 32 u · X −38 → −19,45 → −9,50 → +12",
+      "feet": "Posterior sustenta embaixo · líder assenta no topo antes da troca de peso · segundo pé só sobe depois.",
+      "hands": "Livres, contrapasso.",
+      "status": "Refazer arte",
+      "source": "step_up.png"
+    },
+    "micro_step_down": {
+      "height": ">4–16 u · produzir em 16 u · checar 8 u",
+      "distance": "42,61 u a 8 u · 45,81 u a 16 u",
+      "feet": "Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto.",
+      "hands": "Livres.",
+      "status": "Refazer arte",
+      "source": "micro_step_down.png"
+    },
+    "step_down": {
+      "height": ">16–32 u · produzir em 32 u · checar 17/24",
+      "distance": "46,21–52,21 u para 17–32 u · X −19 → +33,21 a 32 u",
+      "feet": "Posterior sustenta junto ao lábio · líder recebe carga embaixo · posterior recolhe.",
+      "hands": "Livres, sem tocar a face.",
+      "status": "Refazer arte",
+      "source": "step_down_gemini.png"
+    },
+    "high_step_up": {
+      "height": ">32–42 u · referência 42 u · checar 33 u no motor",
+      "distance": "50 u a 42 u · X −38 → +12, com elevação maior que em 32 u",
+      "feet": "Posterior plantado na preparação · líder toca topo antes do avanço do corpo.",
+      "hands": "Livres, equilibram o tronco.",
+      "status": "Refazer arte",
+      "source": "high_step_up_gemini.png"
+    },
+    "high_step_down": {
+      "height": ">32–42 u · referência 42 u · checar 33 u no motor",
+      "distance": "53,41 u a 42 u · X −19 → +34,41",
+      "feet": "Posterior flexiona no topo · líder alcança o piso inferior e carrega antes da próxima passada.",
+      "hands": "Livres.",
+      "status": "Refazer arte",
+      "source": "high_step_down_gemini.png"
+    },
+    "tall_step_up": {
+      "height": ">42–65 u · preparar 56 u e conferir 63–65 u",
+      "distance": "50 u a 56/65 u · a 65 u a cápsula sobe em X −19,45 antes de cruzar",
+      "feet": "Posterior carregado embaixo · líder alcança topo · transferência libera posterior. Conferir ANIM-022 em 65 u.",
+      "hands": "Livres · separar da escalada.",
+      "status": "A produzir"
+    },
+    "tall_step_down": {
+      "height": ">42–65 u · preparar 56 u e conferir 63–65 u",
+      "distance": "53,41 u a 56/65 u · ΔX = 0 na pausa de 0,10 s em 65 u",
+      "feet": "Posterior carrega até iniciar descida · líder recebe peso embaixo · posterior solta depois.",
+      "hands": "Livres, contrapõem a descida.",
+      "status": "A produzir"
+    },
+    "narrow_step_over": {
+      "height": "Tampo de 10 u de largura × 32 u de altura",
+      "distance": "81,58 u na soma dos planos, X −38,33 → +1,35 → +43,25 · apoio curto em X 0–10",
+      "feet": "Líder no tampo entre X 0 e +10 · encurtar passada · primeiro pé de saída procura chão além do tampo.",
+      "hands": "Livres · oscilação pequena.",
+      "status": "A produzir"
+    },
+    "assisted_climb": {
+      "height": ">65–96 u · preparar 96 u · checar 80 u",
+      "distance": "62 u a 96 u, X −38 → −19,45 → −9,50 → +24 · 0,12 s de preparo parado",
+      "feet": "Pés no piso no preparo · pé ou joelho líder chega ao topo · segundo pé só sobe na transferência.",
+      "hands": "Proposta de pose: mão próxima pega a quina, segunda mão confirma · fixas durante carga · soltar após apoio superior. Hoje a cápsula guia a subida.",
+      "status": "A produzir"
+    },
+    "crouch_step_up": {
+      "height": ">4–24 u · preparar 24 u · checar 8/16 u",
+      "distance": "50 u a 24 u, X −38 → +12 · 0,628 s agachado",
+      "feet": "Posterior sustenta baixo · líder assenta no topo sem estender tronco · segundo pé recolhe.",
+      "hands": "Livres, contidas sob o teto.",
+      "status": "A produzir"
+    },
+    "crouch_step_down": {
+      "height": ">4–24 u · preparar 24 u · checar 8/16 u",
+      "distance": "49,01 u a 24 u, X −19 → +30,01 · 0,559 s agachado",
+      "feet": "Posterior sustenta em cima · líder absorve o contato inferior com joelho flexionado.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "crouch_hop_start": {
+      "height": "Piso plano · ponto inicial em 0 u",
+      "distance": "0 ao preparar parado · em marcha usar avanço real de 90 u/s até soltar",
+      "feet": "Solas no piso na flexão · último apoio solta no impulso.",
+      "hands": "Livres, cotovelos recolhidos.",
+      "status": "A produzir"
+    },
+    "crouch_hop_air": {
+      "height": "Ápice medido 32,72 u · validar vão de 28 u e teto da cena",
+      "distance": "49,52 u do comando ao novo apoio no plano a 90 u/s · parado, ΔX = 0",
+      "feet": "Livres entre impulso e contato · manter pernas recolhidas.",
+      "hands": "Livres, junto ao tronco.",
+      "status": "A produzir"
+    },
+    "crouch_hop_land": {
+      "height": "Piso de saída na mesma cota no gabarito",
+      "distance": "Retomar até 90 u/s após contato · parada se direção solta",
+      "feet": "Líder ou as duas solas tocam · absorver baixo · sair para ciclo ou repouso agachado.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "walk_stairs_up": {
+      "height": "Regular +16 u · irregular com subidas de 8, 31, 32, 33 e 56 u nos dois sentidos",
+      "distance": "50 u entre faces consecutivas no gabarito · usar largura do piso real",
+      "feet": "Alternar líder · pé carregado permanece na sua cota até transferir.",
+      "hands": "Livres, caminhada.",
+      "status": "A produzir"
+    },
+    "walk_stairs_down": {
+      "height": "Regular −16 u · irregular com descidas de 8, 31, 32, 33 e 56 u nos dois sentidos",
+      "distance": "50 u entre faces no gabarito · preservar passada curta quando necessário",
+      "feet": "Posterior sustenta acima · líder alterna apoio inferior por passada.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "run_stairs_up": {
+      "height": "16 u na regular · até 56 u na irregular",
+      "distance": "50 u entre faces no gabarito · usar velocidade e fase real",
+      "feet": "Alternar pausas de apoio · antecipar a passada, mantendo contato real na transferência.",
+      "hands": "Livres, contrapasso de corrida.",
+      "status": "A produzir"
+    },
+    "run_stairs_down": {
+      "height": "16 u na regular · até 56 u na irregular",
+      "distance": "50 u entre faces no gabarito · ritmo depende da velocidade real",
+      "feet": "Sola anterior carrega até a posterior alcançar o próximo plano · não saltar patamares por padrão.",
+      "hands": "Livres, compensação da frenagem.",
+      "status": "A produzir"
+    },
+    "edge_approach": {
+      "height": "65 u com destino válido · >65 u ou sem apoio alcançável",
+      "distance": "18,46 u no perfil de 65 u (X −19 → −0,54) · depois 0,10 s sem avanço",
+      "feet": "Encurtar última passada · pés no lado seguro até a decisão.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "edge_idle": {
+      "height": "Parado na borda · teste em 42 u ao soltar direção",
+      "distance": "0 u em espera",
+      "feet": "Solas no lado seguro, pequena variação interna de carga.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "edge_fall_forward": {
+      "height": ">65 u ou sem destino alcançável · teste de 96 u",
+      "distance": "Em 96 u, X −18,33 → −0,50 na pausa → +2,60 na soltura · novo piso em X +92,60 no ensaio andando",
+      "feet": "Último pé libera o topo · pés livres até novo contato.",
+      "hands": "Livres · eventual agarramento usa técnica própria.",
+      "status": "A produzir"
+    },
+    "run_step_up": {
+      "height": ">4–32 u · referência 32 u",
+      "distance": "50 u e 0,180 s a 32 u com entrada 400 u/s",
+      "feet": "Posterior encurta · líder assenta antes da recuperação para corrida.",
+      "hands": "Livres, ritmo de corrida.",
+      "status": "A produzir"
+    },
+    "run_high_step_up": {
+      "height": ">32–65 u · checar 42/65 u",
+      "distance": "50 u · 0,201 s a 42 u e 0,274 s a 65 u com entrada 400 u/s",
+      "feet": "Posterior sustenta primeiro · líder carrega no topo · marcar separado o caso de 65 u.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "run_step_down": {
+      "height": ">16–32 u · referência 32 u",
+      "distance": "52,21 u e 0,159 s a 32 u com entrada 400 u/s",
+      "feet": "Posterior libera depois de a líder alcançar abaixo.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "run_high_step_down": {
+      "height": ">32–65 u · checar 42/65 u",
+      "distance": "53,41 u · 0,183 s a 42 u e 0,336 s a 65 u com corrida e pausa alta",
+      "feet": "Posterior absorve frenagem, líder recebe apoio inferior antes de retomar corrida.",
+      "hands": "Livres.",
+      "status": "A produzir"
+    },
+    "landing_prepare": {
+      "height": "∆Y restante até piso confirmado",
+      "distance": "Medir previsão do trecho aéreo pela velocidade.",
+      "feet": "Pés livres, orientam solas para o piso.",
+      "hands": "Livres, preparam equilíbrio.",
+      "status": "Folha local",
+      "source": "landing_prepare.png"
+    },
+    "land_light": {
+      "height": "∆Y = 0 no contato · classe de impacto leve",
+      "distance": "Medir saída com velocidade residual.",
+      "feet": "Contato e flexão leve, transferência à passada.",
+      "hands": "Livres.",
+      "status": "Folha local",
+      "source": "landing_light.png"
+    },
+    "land_medium": {
+      "height": "∆Y = 0 no contato · impacto médio a calibrar",
+      "distance": "Medir frenagem após o pouso.",
+      "feet": "Uma sola e depois a segunda ou contato duplo, com flexão.",
+      "hands": "Livres, equilibram.",
+      "status": "Folha local",
+      "source": "lading_medium.png"
+    },
+    "land_heavy": {
+      "height": "∆Y = 0 no contato · impacto alto a calibrar",
+      "distance": "Medir frenagem segundo velocidade de impacto.",
+      "feet": "Solas recebem carga e joelhos flexionam profundamente.",
+      "hands": "Livres · palma só se a recuperação a exigir.",
+      "status": "Folha local",
+      "source": "landing_heavy.png"
+    },
+    "land_critical": {
+      "height": "∆Y = 0 no contato · intensidade pela velocidade",
+      "distance": "Medir recuo ou compressão após o pouso.",
+      "feet": "Solas absorvem primeiro · joelho pode tocar depois.",
+      "hands": "Palma pode amparar após impacto · indicar a carga.",
+      "status": "Folha local",
+      "source": "landing-critical.png"
+    },
+    "controlled_drop": {
+      "height": "Estudo histórico >64–160 u · hoje >65 u usa queda",
+      "distance": "Medir saída da borda, voo e apoio inferior.",
+      "feet": "Último apoio superior, soltura e novo apoio embaixo.",
+      "hands": "Livres, sem agarrar a quina.",
+      "status": "Folha local",
+      "source": "controlled_drop.png"
+    },
+    "land_forward_recovery": {
+      "height": "Mesmo piso após pouso",
+      "distance": "Medir passos corretivos à frente.",
+      "feet": "Dianteiro recebe desequilíbrio · segundo recupera base.",
+      "hands": "Livres.",
+      "status": "Folha local",
+      "source": "land_forward_recovery_gemini.png"
+    },
+    "land_backward_recovery": {
+      "height": "Mesmo piso após pouso",
+      "distance": "Medir passo corretivo para trás.",
+      "feet": "Posterior busca apoio · dianteiro amortece a rotação.",
+      "hands": "Livres.",
+      "status": "Folha local",
+      "source": "land_backward_recovery_gemini.png"
+    },
+    "land_to_run": {
+      "height": "Mesmo piso ou continuação válida do apoio",
+      "distance": "Medir até o primeiro ciclo de corrida.",
+      "feet": "Líder absorve e abre primeira passada.",
+      "hands": "Livres, passam à corrida.",
+      "status": "Folha local",
+      "source": "land_to_run_gemini.png"
+    },
+    "land_to_crouch": {
+      "height": "Piso e folga para cápsula de 106 u",
+      "distance": "Medir saída parada e a primeira passada baixa.",
+      "feet": "Solas amortecem e ficam carregadas em postura baixa.",
+      "hands": "Livres, recolhidas.",
+      "status": "Folha local",
+      "source": "land_to_crouch_gemini.png"
+    },
+    "landing_stumble": {
+      "height": "Mesmo piso após pouso instável",
+      "distance": "Medir passos até perder ou retomar controle.",
+      "feet": "Líder procura apoio · pé móvel pode deslizar.",
+      "hands": "Livres · chão só se houver queda.",
+      "status": "Folha local",
+      "source": "landing_stumble_gemini.png"
+    },
+    "landing_stumble_recovery": {
+      "height": "Piso corretivo após tropeço",
+      "distance": "Medir último passo até base estável.",
+      "feet": "Plantar pé corretivo e equilibrar no segundo.",
+      "hands": "Livres, retomam guarda.",
+      "status": "Folha local",
+      "source": "landing_stumble_recovery_gemini.png"
+    },
+    "mantle_low": {
+      "height": ">65–96 u como referência da escalada vigente",
+      "distance": "Comparar ao gabarito de 96 u e 62 u · medir variante se distinta.",
+      "feet": "Inferior impulsiona · joelho/pé chega ao topo · transferir carga.",
+      "hands": "Palmas ancoram e liberam após a base firmar.",
+      "status": "Reuso a decidir"
+    },
+    "mantle_high": {
+      "height": ">96–160 u conceituais",
+      "distance": "Medir tração na face e avanço após liberar cápsula.",
+      "feet": "Pé de face se válido · joelho/pé no topo antes de levantar.",
+      "hands": "Duas mãos carregam primeiro na quina.",
+      "status": "Medir protótipo"
+    },
+    "mantle_down": {
+      "height": "Topo até destino terrestre ao alcance",
+      "distance": "Medir giro, rebaixamento e eventual soltura aérea.",
+      "feet": "Apoios no topo até o giro · pés procuram piso inferior.",
+      "hands": "Mãos fixas no topo · soltar com apoio inferior.",
+      "status": "Medir protótipo"
+    },
+    "ledge_descend": {
+      "height": "Do topo à âncora de suspensão · ∆Y conforme alcance",
+      "distance": "Medir giro em torno do lábio.",
+      "feet": "Pés sustentam em cima e liberam antes da suspensão.",
+      "hands": "Mãos pegam quina antes de perder os pés.",
+      "status": "Medir protótipo"
+    },
+    "mantle_to_ledge": {
+      "height": "Topo perdido · âncora de suspensão ainda válida",
+      "distance": "Medir retorno à suspensão.",
+      "feet": "Retirar pé ou joelho do topo perdido.",
+      "hands": "Mão firme mantém carga · segunda recupera.",
+      "status": "Medir protótipo"
+    },
+    "ledge_climb_to_walk": {
+      "height": "Da âncora até o topo",
+      "distance": "Medir tração e primeira passada de caminhada.",
+      "feet": "Joelho/pé planta e outro abre caminhada.",
+      "hands": "Soltam após transferir carga ao pé.",
+      "status": "Medir protótipo"
+    },
+    "ledge_climb_to_run": {
+      "height": "Da âncora ao topo com pista de corrida",
+      "distance": "Medir tração e primeira passada de corrida.",
+      "feet": "Base superior antes da aceleração.",
+      "hands": "Fixas na subida, livres na saída.",
+      "status": "Medir protótipo"
+    },
+    "ledge_climb_to_crouch": {
+      "height": "Da âncora ao topo com folga de 106 u",
+      "distance": "Medir subida e saída agachada.",
+      "feet": "Joelho/pé planta, segunda sola fixa a base baixa.",
+      "hands": "Palmas mantêm quina até transferência.",
+      "status": "Medir protótipo"
+    },
+    "ledge_climb_abort": {
+      "height": "Altura de interrupção relativa à âncora",
+      "distance": "Medir recuo ao apoio seguro.",
+      "feet": "Retirar pé livre · manter pé em carga se houver.",
+      "hands": "Manter ou recuperar mão firme · evitar soltar ambas.",
+      "status": "Medir protótipo"
+    },
+    "ledge_grab_recovery": {
+      "height": "Cota da mesma âncora",
+      "distance": "Medir balanço do tronco em torno da âncora.",
+      "feet": "Livres ou amortecem na parede válida.",
+      "hands": "Mão carregada fixa · estabilizar a outra.",
+      "status": "Medir protótipo"
+    },
+    "ledge_to_mantle": {
+      "height": "Da suspensão ao topo elegível",
+      "distance": "Medir alinhamento e avanço superior.",
+      "feet": "Livres/na face · joelho ou pé recebe topo.",
+      "hands": "Palmas passam de tração a pressão.",
+      "status": "Medir protótipo"
+    },
+    "ledge_support_transfer": {
+      "height": "Diferença entre duas âncoras alcançáveis",
+      "distance": "Medir distância entre os pontos de apoio.",
+      "feet": "Livres ou na face válida.",
+      "hands": "Destino pega antes de origem soltar.",
+      "status": "Medir protótipo"
+    },
+    "run_mantle_low": {
+      "height": ">65–96 u em estudo, com pista de aproximação",
+      "distance": "Medir corrida, redução junto à face e saída.",
+      "feet": "Última passada prepara pé/joelho no topo.",
+      "hands": "Palmas confirmam a quina antes da carga.",
+      "status": "Medir protótipo"
+    },
+    "speed_vault": {
+      "height": "Obstáculo estreito · medir altura e profundidade",
+      "distance": "Medir aproximação, largura e pouso além da peça.",
+      "feet": "Pés cruzam obstáculo e pousam no destino.",
+      "hands": "Mão de apoio toca topo e solta após cruzar.",
+      "status": "Medir protótipo"
+    },
+    "running_drop": {
+      "height": "Borda com corrida e piso inferior validado",
+      "distance": "Medir deriva na saída e arco aéreo.",
+      "feet": "Último contato correndo · pés livres até pousar.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "landing_roll": {
+      "height": "Piso de contato após impacto com impulso compatível",
+      "distance": "Medir avanço da rolagem.",
+      "feet": "Pé recebe contato, ombro/costas giram, pés recuperam base.",
+      "hands": "Mão pode orientar entrada · registrar se houver carga.",
+      "status": "Medir protótipo"
+    },
+    "landing_roll_to_run": {
+      "height": "Piso contínuo na saída da rolagem",
+      "distance": "Medir até a primeira passada corrida.",
+      "feet": "Pé anterior assenta e acelera quando termina o giro.",
+      "hands": "Deixam o piso antes do contrapasso.",
+      "status": "Medir protótipo"
+    },
+    "landing_roll_to_idle": {
+      "height": "Mesmo piso da saída da rolagem",
+      "distance": "Medir frenagem · 0 em repouso.",
+      "feet": "Solas recuperam apoio e estabilizam.",
+      "hands": "Livres após sair da rolagem.",
+      "status": "Medir protótipo"
+    },
+    "walk_slope_up": {
+      "height": "Rampa medida · ∆Y = −ΔX·tan θ",
+      "distance": "Medir avanço por ciclo no plano inclinado.",
+      "feet": "Solas seguem a inclinação · posterior empurra sem patinar.",
+      "hands": "Livres, caminhada.",
+      "status": "Medir protótipo"
+    },
+    "walk_slope_down": {
+      "height": "Rampa medida · ∆Y = +ΔX·tan θ",
+      "distance": "Medir passada sob frenagem.",
+      "feet": "Líder assenta abaixo e absorve · posterior faz rolagem da sola.",
+      "hands": "Livres, equilibram.",
+      "status": "Medir protótipo"
+    },
+    "run_slope_up": {
+      "height": "Rampa medida · ∆Y = −ΔX·tan θ",
+      "distance": "Medir ciclo com velocidade ajustada.",
+      "feet": "Sola de propulsão fixa · respeitar alcance do próximo apoio.",
+      "hands": "Livres, corrida.",
+      "status": "Medir protótipo"
+    },
+    "run_slope_down": {
+      "height": "Rampa medida · ∆Y = +ΔX·tan θ",
+      "distance": "Medir avanço sob gravidade e frenagem.",
+      "feet": "Líder amortece embaixo · voo breve só com trajetória válida.",
+      "hands": "Livres, corrida.",
+      "status": "Medir protótipo"
+    },
+    "walk_uneven": {
+      "height": "Perfil do piso alterna cotas medidas",
+      "distance": "Medir um ciclo no trecho irregular.",
+      "feet": "Alternar cotas das solas · manter a carregada no ponto atual.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "balance_walk": {
+      "height": "Apoio estreito contínuo · medir largura e inclinação",
+      "distance": "Medir ciclo curto sobre o eixo do apoio.",
+      "feet": "Passos curtos, sola no eixo do apoio.",
+      "hands": "Livres, abertas.",
+      "status": "Medir protótipo"
+    },
+    "balance_recovery": {
+      "height": "Cota do apoio corretivo a medir",
+      "distance": "Medir correção até base estável.",
+      "feet": "Um pé plantado · outro amplia a base.",
+      "hands": "Livres, estabilizam.",
+      "status": "Medir protótipo"
+    },
+    "slope_slide_enter": {
+      "height": "Rampa · ∆Y acompanha plano",
+      "distance": "Medir início da perda de tração.",
+      "feet": "Posterior perde aderência · anterior recebe carga.",
+      "hands": "Livres, compensam aceleração.",
+      "status": "Medir protótipo"
+    },
+    "slope_slide": {
+      "height": "Rampa descendo · ∆Y = +ΔX·tan θ",
+      "distance": "Avanço pela velocidade de deslize e duração.",
+      "feet": "Solas deslizam sobre plano, sem passada plantada artificial.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "slope_slide_brake": {
+      "height": "Rampa ou transição de piso",
+      "distance": "Medir distância até recuperar tração.",
+      "feet": "Dianteiro pressiona o plano e volta a travar a sola.",
+      "hands": "Livres, compensam recuo.",
+      "status": "Medir protótipo"
+    },
+    "slope_slide_exit": {
+      "height": "Fim da rampa ou piso de saída",
+      "distance": "Medir até o primeiro passo ou parada.",
+      "feet": "Sola da frenagem fixa · outra assume o novo apoio.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "walk_mud": {
+      "height": "Piso de lama · afundamento a medir",
+      "distance": "Medir passada e tempo de soltura.",
+      "feet": "Sola carregada afunda · outro pé livre antes de retornar.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "run_mud": {
+      "height": "Piso de lama · afundamento a medir",
+      "distance": "Medir avanço sob arrasto.",
+      "feet": "Sola impulsiona · outra libera e avança.",
+      "hands": "Livres, contrapasso forte.",
+      "status": "Medir protótipo"
+    },
+    "walk_sand": {
+      "height": "Areia · afundamento a medir",
+      "distance": "Medir passada e perda de tração.",
+      "feet": "Calcanhar afunda e sola recupera em seguida.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "run_sand": {
+      "height": "Areia · afundamento a medir",
+      "distance": "Medir passada efetiva com arrasto.",
+      "feet": "Sola impulsiona contra areia · perna livre avança.",
+      "hands": "Livres, maior esforço.",
+      "status": "Medir protótipo"
+    },
+    "walk_slippery": {
+      "height": "Piso escorregadio, referência plana",
+      "distance": "Medir passada e deriva da sola.",
+      "feet": "Apoio alternado · deriva só quando a tração cai.",
+      "hands": "Livres, abertas.",
+      "status": "Medir protótipo"
+    },
+    "slip_forward": {
+      "height": "Cota do plano escorregadio",
+      "distance": "Medir deriva anterior até recuperar ou cair.",
+      "feet": "Sola carregada escapa à frente · outro pé corrige.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "slip_backward": {
+      "height": "Cota do plano escorregadio",
+      "distance": "Medir deriva posterior até recuperar ou cair.",
+      "feet": "Sola carregada escapa para trás · outro pé abre base.",
+      "hands": "Livres, protegem sem apoiar antes da hora.",
+      "status": "Medir protótipo"
+    },
+    "slip_recovery": {
+      "height": "Cota do apoio corretivo",
+      "distance": "Medir passo final até cessar deriva.",
+      "feet": "Primeira sola estável trava · segunda recupera base.",
+      "hands": "Livres, voltam à guarda.",
+      "status": "Medir protótipo"
+    },
+    "foot_stuck_release": {
+      "height": "Piso aderente · afundamento a medir",
+      "distance": "Medir avanço após liberação da sola.",
+      "feet": "Pé preso fixo até soltar · outro suporta a tração.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "unstable_surface_balance": {
+      "height": "Cota variável do suporte",
+      "distance": "Medir correção relativa ao suporte em movimento.",
+      "feet": "Solas acompanham suporte e alternam carga.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "edge_look_down": {
+      "height": "Topo seguro, cota inferior variável",
+      "distance": "ΔX = 0 enquanto observa.",
+      "feet": "Solas no topo · inclinar tronco sem cruzar margem.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "edge_brake": {
+      "height": "Topo antes de queda · profundidade variável",
+      "distance": "Medir frenagem com velocidade de entrada.",
+      "feet": "Plantar sola no lado seguro.",
+      "hands": "Livres, contrapeso.",
+      "status": "Medir protótipo"
+    },
+    "edge_balance": {
+      "height": "Cota do lábio enquanto apoiado",
+      "distance": "Medir oscilação do corpo com margem disponível.",
+      "feet": "Um pé carrega · outro recompõe base atrás.",
+      "hands": "Livres, abertas.",
+      "status": "Medir protótipo"
+    },
+    "edge_balance_recovery": {
+      "height": "Cota do topo seguro",
+      "distance": "Medir passo de recuo para dentro do topo.",
+      "feet": "Pé corretivo recua e carrega.",
+      "hands": "Livres, retomam base.",
+      "status": "Medir protótipo"
+    },
+    "edge_fall_backward": {
+      "height": "Do topo até queda posterior",
+      "distance": "Medir deriva para trás e soltura.",
+      "feet": "Última sola perde borda · pernas livres.",
+      "hands": "Livres, reage ao desequilíbrio.",
+      "status": "Medir protótipo"
+    },
+    "edge_grab_recovery": {
+      "height": "Da perda de equilíbrio até âncora de suspensão",
+      "distance": "Medir alcance e amortecimento no agarre.",
+      "feet": "Deixam topo · só tocam face válida.",
+      "hands": "Mão pega na captura, outra confirma.",
+      "status": "Medir protótipo"
+    },
+    "crouch_edge_look_down": {
+      "height": "Topo seguro em postura de 106 u",
+      "distance": "ΔX = 0 enquanto observa.",
+      "feet": "Solas carregadas e joelhos fletidos.",
+      "hands": "Livres e próximas.",
+      "status": "Medir protótipo"
+    },
+    "crouch_edge_idle": {
+      "height": "Topo seguro · cota inferior variável",
+      "distance": "ΔX = 0 na espera.",
+      "feet": "Dois apoios no lado seguro, centro baixo.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "crouch_high_step_up": {
+      "height": "Acima de 24 u · estudo histórico 32–64 u",
+      "distance": "Medir com teto e cápsula do novo protótipo.",
+      "feet": "Posterior carrega baixo até líder alcançar topo.",
+      "hands": "Livres · se exigir mãos, avaliar mantle.",
+      "status": "Medir protótipo"
+    },
+    "crouch_mantle": {
+      "height": "Altura e teto da trajetória baixa",
+      "distance": "Medir avanço do apoio inferior ao topo.",
+      "feet": "Pé ou joelho recebe topo com peito baixo.",
+      "hands": "Palmas confirmam topo e transferem carga.",
+      "status": "Medir protótipo"
+    },
+    "crouch_high_step_down": {
+      "height": "Acima do limite de 24 u · validar altura",
+      "distance": "Medir aproximação e novo apoio sob teto.",
+      "feet": "Posterior carrega topo · líder assenta mantendo postura.",
+      "hands": "Livres, recolhidas.",
+      "status": "Medir protótipo"
+    },
+    "high_step_up_fatigued": {
+      "height": "Degrau alto >32–65 u de referência",
+      "distance": "Medir tempo adicional com a mesma altura.",
+      "feet": "Mesmos apoios com transferência mais lenta.",
+      "hands": "Livres · esforço sem novo apoio.",
+      "status": "Medir protótipo"
+    },
+    "mantle_low_fatigued": {
+      "height": "Topo da técnica baixa",
+      "distance": "Medir pausas e avanço com fadiga.",
+      "feet": "Pé/joelho recebe topo após tração.",
+      "hands": "Mãos fixas na pausa · saem com base firme.",
+      "status": "Medir protótipo"
+    },
+    "mantle_high_fatigued": {
+      "height": "Topo de estudo >96–160 u",
+      "distance": "Medir tração, descanso e avanço.",
+      "feet": "Pé/joelho só apoia se tocar face/topo real.",
+      "hands": "Mãos sustentam pausas sem arrastar âncoras.",
+      "status": "Medir protótipo"
+    },
+    "mantle_down_fatigued": {
+      "height": "Do topo ao piso inferior alcançável",
+      "distance": "Medir descida e soltura com fadiga.",
+      "feet": "Pés procuram apoio inferior antes de receber carga.",
+      "hands": "Mãos liberam após transferir.",
+      "status": "Medir protótipo"
+    },
+    "idle_fatigued": {
+      "height": "Piso neutro, ∆Y = 0",
+      "distance": "ΔX = 0.",
+      "feet": "Solas fixas, mudança discreta de peso.",
+      "hands": "Livres ou nas próprias coxas.",
+      "status": "Medir protótipo"
+    },
+    "walk_fatigued": {
+      "height": "Piso de referência",
+      "distance": "Medir ciclo e redução da passada.",
+      "feet": "Passos curtos sem arrastar sola plantada.",
+      "hands": "Livres, balanço menor.",
+      "status": "Medir protótipo"
+    },
+    "exhausted_enter": {
+      "height": "Piso seguro, ∆Y = 0",
+      "distance": "Medir frenagem até repouso.",
+      "feet": "Última sola planta antes de encurvar.",
+      "hands": "Livres ou nas coxas.",
+      "status": "Medir protótipo"
+    },
+    "exhausted_idle": {
+      "height": "Piso seguro, ∆Y = 0",
+      "distance": "ΔX = 0.",
+      "feet": "Solas carregadas, joelhos fletidos.",
+      "hands": "Livres ou nas coxas.",
+      "status": "Medir protótipo"
+    },
+    "exhausted_exit": {
+      "height": "Piso ou primeiro passo de retomada",
+      "distance": "0 em saída parada · medir primeira passada móvel.",
+      "feet": "Elevar tronco sobre base firme antes de transferir.",
+      "hands": "Soltar coxas, se usadas.",
+      "status": "Medir protótipo"
+    },
+    "fall_hurt_light": {
+      "height": "Piso de impacto · altura vem da queda",
+      "distance": "Medir deriva leve.",
+      "feet": "Solas amortecem, passo corrige.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "fall_hurt_heavy": {
+      "height": "Piso de impacto · classe pela velocidade",
+      "distance": "Medir recuo até base baixa.",
+      "feet": "Flexão acentuada · joelho só toca se previsto.",
+      "hands": "Palma pode amparar após impacto.",
+      "status": "Medir protótipo"
+    },
+    "fall_collapse": {
+      "height": "Piso de impacto ou apoio perdido",
+      "distance": "Medir primeira colisão até repouso.",
+      "feet": "Solas perdem carga · joelho ou tronco assume apoio.",
+      "hands": "Palmas podem amortecer antes do tronco.",
+      "status": "Medir protótipo"
+    },
+    "fall_recovery_kneeling": {
+      "height": "Piso de joelho, ∆Y da superfície = 0",
+      "distance": "Medir transferência local.",
+      "feet": "Joelho e sola · transferir à sola antes de levantar.",
+      "hands": "Piso ou perna para apoio auxiliar · liberar ao estabilizar.",
+      "status": "Medir protótipo"
+    },
+    "fall_recovery_ground": {
+      "height": "Piso onde corpo repousa",
+      "distance": "Medir do repouso ao joelho e base em pé.",
+      "feet": "Pé aproxima, joelho apoia, solas carregam na saída.",
+      "hands": "Palma pressiona piso · solta com base firme.",
+      "status": "Medir protótipo"
+    },
+    "fall_death": {
+      "height": "Piso do impacto fatal",
+      "distance": "Medir arrasto · 0 em repouso.",
+      "feet": "Solas deixam de sustentar · corpo repousa.",
+      "hands": "Sem agarre · mãos acompanham repouso.",
+      "status": "Medir protótipo"
+    },
+    "step_up_abort": {
+      "height": "Degrau >4–32 u com retorno válido",
+      "distance": "Medir recuo desde a interrupção.",
+      "feet": "Pé carregado fica fixo · livre recolhe.",
+      "hands": "Livres.",
+      "status": "Medir protótipo"
+    },
+    "high_step_up_abort": {
+      "height": "Degrau >32–65 u · verificar retorno por fase",
+      "distance": "Medir retorno ou entrada aérea.",
+      "feet": "Pé que sustenta mantém apoio até retornar.",
+      "hands": "Livres, compensação.",
+      "status": "Medir protótipo"
+    },
+    "mantle_low_abort": {
+      "height": "Topo baixo na fase cancelável",
+      "distance": "Medir retorno à base ou suspensão.",
+      "feet": "Retirar pé/joelho livre · procurar piso ou face.",
+      "hands": "Mão segura fica até novo apoio.",
+      "status": "Medir protótipo"
+    },
+    "mantle_high_abort": {
+      "height": "Topo alto na fase cancelável",
+      "distance": "Medir retorno à âncora ou queda.",
+      "feet": "Retirar pé/joelho livre · face só se alcançar.",
+      "hands": "Mão segura sustenta até recuperar ou perder âncora.",
+      "status": "Medir protótipo"
+    },
+    "mantle_down_abort": {
+      "height": "Entre topo e piso inferior por fase",
+      "distance": "Medir retorno acima ou progressão abaixo.",
+      "feet": "Preservar sola carregada antes de inverter.",
+      "hands": "Manter mãos no topo enquanto sem base firme.",
+      "status": "Medir protótipo"
+    },
+    "traversal_turn": {
+      "height": "Patamar apto a inverter",
+      "distance": "Medir inversão e mudança de passada.",
+      "feet": "Pé plantado pivota · outro chega antes da transferência.",
+      "hands": "Livres ou mantêm âncora na técnica com mãos.",
+      "status": "Medir protótipo"
+    },
+    "traversal_brake": {
+      "height": "Cota do patamar de frenagem",
+      "distance": "Medir distância conforme velocidade.",
+      "feet": "Pé da frenagem planta · segundo recupera a base.",
+      "hands": "Livres, contrapeso.",
+      "status": "Medir protótipo"
+    },
+    "traversal_support_loss": {
+      "height": "Sem apoio confirmado após soltura",
+      "distance": "Medir perda até a entrada aérea.",
+      "feet": "Sola perde contato, perna fica sem carga.",
+      "hands": "Livres, salvo captura válida.",
+      "status": "Medir protótipo"
+    },
+    "traversal_fall_recovery": {
+      "height": "Piso alcançável após perder apoio",
+      "distance": "Medir arco e primeiro passo seguro.",
+      "feet": "Livres até contato · depois flexão e transferência.",
+      "hands": "Livres, estabilizam.",
+      "status": "Medir protótipo"
+    },
+    "traversal_stumble": {
+      "height": "Patamar irregular ou transferência ruim",
+      "distance": "Medir deriva até estabilizar ou cair.",
+      "feet": "Líder procura chão · outro recolhe.",
+      "hands": "Livres, abrem.",
+      "status": "Medir protótipo"
+    },
+    "traversal_stumble_recovery": {
+      "height": "Piso firme após tropeço",
+      "distance": "Medir passo corretivo e saída.",
+      "feet": "Corretivo planta antes de mudar carga.",
+      "hands": "Livres, retomam balanço.",
+      "status": "Medir protótipo"
+    },
+    "slope_attack_1_up": {
+      "height": "Rampa ascendente · cotas das solas medidas",
+      "distance": "Medir avanço da base e alcance do jab separados.",
+      "feet": "Base em dois níveis · dianteiro recebe carga.",
+      "hands": "Jab · outra mão protege.",
+      "status": "Medir protótipo"
+    },
+    "slope_attack_1_down": {
+      "height": "Rampa descendente com base segura",
+      "distance": "Medir avanço da base e alcance do jab.",
+      "feet": "Dianteiro abaixo · posterior freia.",
+      "hands": "Jab · outra em guarda.",
+      "status": "Medir protótipo"
+    },
+    "slope_attack_2_up": {
+      "height": "Rampa ascendente com base firme",
+      "distance": "Medir avanço e rotação do cross.",
+      "feet": "Posterior pivota · dianteiro recebe carga acima.",
+      "hands": "Cross · outra protege.",
+      "status": "Medir protótipo"
+    },
+    "slope_attack_2_down": {
+      "height": "Rampa descendente · cotas medidas",
+      "distance": "Medir avanço do cross sem mudar a sola plantada.",
+      "feet": "Posterior pivota acima · dianteiro carrega abaixo.",
+      "hands": "Cross · outra em guarda.",
+      "status": "Medir protótipo"
+    },
+    "slope_kick_1_up": {
+      "height": "Rampa ascendente · cotas de base e alvo medidas",
+      "distance": "Medir ΔX da base separado do arco do chute.",
+      "feet": "Sola de carga fixa · perna livre chuta/recolhe.",
+      "hands": "Livres ou em guarda.",
+      "status": "Medir protótipo"
+    },
+    "slope_kick_1_down": {
+      "height": "Rampa descendente com apoio firme",
+      "distance": "Medir posição do corpo separada do arco do chute.",
+      "feet": "Sola de carga fixa · perna livre chuta/recolhe.",
+      "hands": "Livres, estabilizam.",
+      "status": "Medir protótipo"
+    },
+    "step_up_attack": {
+      "height": "Topo confirmado · altura depende da técnica",
+      "distance": "Medir ataque a partir do apoio alto.",
+      "feet": "Líder carregado · só liberar perna que não sustenta.",
+      "hands": "Guarda ou golpe.",
+      "status": "Medir protótipo"
+    },
+    "step_down_attack": {
+      "height": "Apoio inferior confirmado",
+      "distance": "Medir ataque a partir do contato inferior.",
+      "feet": "Sola inferior carrega até estabilizar.",
+      "hands": "Guarda ou golpe.",
+      "status": "Medir protótipo"
+    },
+    "drop_attack": {
+      "height": "Queda · ∆Y segue trajetória",
+      "distance": "Medir arco e alcance da hitbox separados.",
+      "feet": "Livres até piso.",
+      "hands": "Mãos de golpe ou guarda, sem apoio.",
+      "status": "Medir protótipo"
+    },
+    "landing_to_attack": {
+      "height": "Após contato estável no mesmo piso",
+      "distance": "Medir avanço do amortecimento ao ataque.",
+      "feet": "Sola carrega antes de liberar golpe.",
+      "hands": "Guarda ou golpe na janela válida.",
+      "status": "Medir protótipo"
+    },
+    "roll_to_combat": {
+      "height": "Piso de saída da rolagem",
+      "distance": "Medir da última volta à base de combate.",
+      "feet": "Solas recuperam base antes do ataque.",
+      "hands": "Apoio manual, se usado, libera antes da guarda.",
+      "status": "Medir protótipo"
+    },
+    "traversal_hurt": {
+      "height": "Cota e fase do dano",
+      "distance": "Medir knockback real.",
+      "feet": "Sola em carga reage · livres se perder apoio.",
+      "hands": "Livres ou manter mão firme se for possível.",
+      "status": "Medir protótipo"
+    },
+    "traversal_lose_balance": {
+      "height": "Patamar, rampa ou borda de origem",
+      "distance": "Medir deriva até correção ou queda.",
+      "feet": "Carregado perde base · outro busca apoio.",
+      "hands": "Livres, equilibram.",
+      "status": "Medir protótipo"
+    },
+    "ledge_idle": {
+      "height": "Âncora fixa · medir distância mãos–pivô",
+      "distance": "ΔX = 0 suspenso.",
+      "feet": "Livres ou na parede válida.",
+      "hands": "Duas mãos fixas na âncora durante respiração.",
+      "status": "Pose local",
+      "source": "ledge_idle_001.png"
+    },
+    "ledge_grab": {
+      "height": "Do ar à âncora alcançável",
+      "distance": "Medir aproximação e amortecimento.",
+      "feet": "Sem piso · amortecem na parede válida.",
+      "hands": "Mãos fixam quina no instante da captura.",
+      "status": "Medir protótipo"
+    },
+    "ledge_climb": {
+      "height": "Da suspensão até o topo",
+      "distance": "Medir tração e avanço quando quadril liberar.",
+      "feet": "Joelho ou pé recebe topo · segundo estabiliza.",
+      "hands": "Palmas tracionam e soltam após transferência.",
+      "status": "Medir protótipo"
+    },
+    "ledge_drop": {
+      "height": "Da suspensão até a primeira pose aérea",
+      "distance": "Medir deriva após soltura.",
+      "feet": "Deixam face ou permanecem livres.",
+      "hands": "Ambas soltam no evento de queda.",
+      "status": "Medir protótipo"
+    },
+    "ledge_move": {
+      "height": "Mesma cota do apoio horizontal",
+      "distance": "Medir ciclo e extensão do suporte.",
+      "feet": "Livres ou na face válida.",
+      "hands": "Mão nova confirma antes da posterior soltar.",
+      "status": "Medir protótipo"
+    },
+    "ledge_jump_prepare": {
+      "height": "Âncora fixa · pé chega a ponto válido da face",
+      "distance": "ΔX = 0 durante compressão.",
+      "feet": "Pé planta na parede antes do impulso.",
+      "hands": "Fixas até o impulso.",
+      "status": "Medir protótipo"
+    },
+    "ledge_jump_backward": {
+      "height": "Da âncora ao ápice para longe da face",
+      "distance": "Medir afastamento após soltura.",
+      "feet": "Pé empurra a parede e fica livre.",
+      "hands": "Soltam no impulso.",
+      "status": "Medir protótipo"
+    },
+    "ledge_jump_upward": {
+      "height": "Saída ascendente · medir teto e topo",
+      "distance": "Medir avanço junto à subida.",
+      "feet": "Pé empurra face e recolhe.",
+      "hands": "Soltam no impulso · respeitar topo sólido.",
+      "status": "Medir protótipo"
+    },
+    "ledge_jump_free": {
+      "height": "Saída sem parede, ápice a medir",
+      "distance": "Medir deriva do balanço.",
+      "feet": "Livres desde a preparação.",
+      "hands": "Mãos tracionam ou balançam · liberam no impulso.",
+      "status": "Medir protótipo"
+    },
+    "ledge_hurt": {
+      "height": "Mesma cota da âncora se mantiver apoio",
+      "distance": "ΔX = 0 da mão carregada · medir deriva se cair.",
+      "feet": "Livres ou amortecem na face.",
+      "hands": "Uma mão firme · perda das duas entra em queda.",
+      "status": "Medir protótipo"
+    },
+    "crouch_kick_2": {
+      "height": "Piso plano · postura de 106 u · altura do chute a medir",
+      "distance": "Medir alcance separado da posição da base.",
+      "feet": "Direita chuta · outra sola fixa. Conferir ANIM-020.",
+      "hands": "Livres, guarda.",
+      "status": "Planejamento"
+    },
+    "kick_2": {
+      "height": "Piso plano em pé · altura do chute a medir",
+      "distance": "Medir alcance separado do avanço da base.",
+      "feet": "Direita estende e recolhe · outra sola fixa. Conferir ANIM-020.",
+      "hands": "Livres, guarda.",
+      "status": "Planejamento"
+    },
+    "crawl_enter": {
+      "height": "Do piso à postura de rastejo · colisor a definir",
+      "distance": "Medir entrada até o primeiro apoio.",
+      "feet": "Solas/joelhos/pontas entram na ordem da pose.",
+      "hands": "Palmas/antebraços antes da carga do tronco.",
+      "status": "Opcional"
+    },
+    "crawl_idle": {
+      "height": "Piso de rastejo",
+      "distance": "ΔX = 0.",
+      "feet": "Joelhos/pontas/solas mantêm pose-mestre.",
+      "hands": "Palmas/antebraços firmes onde sustentam.",
+      "status": "Opcional"
+    },
+    "crawl_move": {
+      "height": "Piso contínuo · folga do colisor a definir",
+      "distance": "Medir avanço por ciclo.",
+      "feet": "Alternar propulsão de joelhos e pontas.",
+      "hands": "Alternar mãos/antebraços com apoio carregado fixo.",
+      "status": "Opcional"
+    },
+    "crawl_step_up": {
+      "height": "Desnível a medir com colisor de rastejo",
+      "distance": "Medir avanço e elevação ao topo.",
+      "feet": "Joelho ou pé impulsiona e segue ao topo.",
+      "hands": "Mão/antebraço confirma topo antes de puxar.",
+      "status": "Opcional"
+    },
+    "crawl_step_down": {
+      "height": "Desnível a medir com colisor de rastejo",
+      "distance": "Medir aproximação e chegada abaixo.",
+      "feet": "Joelho/pé fica acima até carga inferior.",
+      "hands": "Mão/antebraço confirma piso baixo antes de puxar.",
+      "status": "Opcional"
+    },
+    "crawl_exit": {
+      "height": "Piso e teto para postura de saída",
+      "distance": "Medir reposição de apoio até levantar.",
+      "feet": "Joelhos transferem peso às solas uma por vez.",
+      "hands": "Palmas soltam quando solas sustentam.",
+      "status": "Opcional"
+    },
+    "injured_idle": {
+      "height": "Piso plano · ∆Y = 0",
+      "distance": "ΔX = 0.",
+      "feet": "Peso na perna íntegra, posição da outra conforme lesão.",
+      "hands": "Livres ou protegem lesão.",
+      "status": "Opcional"
+    },
+    "injured_walk": {
+      "height": "Piso plano inicial · terreno a confirmar",
+      "distance": "Medir passada assimétrica por lado e lesão.",
+      "feet": "Carga menor no membro lesionado, sem trocar lado.",
+      "hands": "Livres, contrapõem o mancar.",
+      "status": "Opcional"
+    },
+    "block": {
+      "height": "Piso de combate · altura da guarda depende do golpe",
+      "distance": "ΔX = 0 em guarda · recuo em separado.",
+      "feet": "Solas estáveis, posterior absorve.",
+      "hands": "Antebraços protegem sem apoio externo.",
+      "status": "Ideia"
+    },
+    "dodge": {
+      "height": "Piso e postura final da esquiva",
+      "distance": "Medir alcance efetivo.",
+      "feet": "Pé primeiro impulsiona · outro recupera base.",
+      "hands": "Livres ou apoio só se previsto.",
+      "status": "Ideia"
+    },
+    "attack_air": {
+      "height": "Altura da fase aérea de ataque",
+      "distance": "Medir arco e alcance ofensivo separados.",
+      "feet": "Sem apoio antes do pouso.",
+      "hands": "Golpe ou contrapeso.",
+      "status": "Ideia"
+    },
+    "dash": {
+      "height": "Piso de referência · variação a definir",
+      "distance": "Medir arrancada, alcance e frenagem.",
+      "feet": "Pé impulsiona · outros apoios acompanham velocidade.",
+      "hands": "Livres, estabilizam.",
+      "status": "Ideia"
+    },
+    "slide": {
+      "height": "Piso de deslize · colisor a definir",
+      "distance": "Medir entrada, deslize e frenagem.",
+      "feet": "Pé inicia, depois contato deslizante conforme postura.",
+      "hands": "Livres ou apoio auxiliar previsto.",
+      "status": "Ideia"
+    },
+    "climb": {
+      "height": "Face e altura da técnica escolhida",
+      "distance": "Avaliar reuso de assisted_climb ou Ledge Grab.",
+      "feet": "Pé/joelho confirma topo ou parede real.",
+      "hands": "Palmas ancoram em geometria visível.",
+      "status": "Reuso a decidir"
+    },
+    "wall_slide": {
+      "height": "Face vertical · medir ∆Y até saída",
+      "distance": "ΔX quase zero na face · medir deriva e descida.",
+      "feet": "Pés tocam face só se realmente apoiados.",
+      "hands": "Mão toca somente se previsto.",
+      "status": "Ideia"
+    },
+    "wall_jump": {
+      "height": "Parede e alcance aéreo a medir",
+      "distance": "Medir afastamento e ápice do impulso.",
+      "feet": "Pé impulsiona na face e libera.",
+      "hands": "Livres após eventual toque preparatório.",
+      "status": "Ideia"
+    },
+    "sit": {
+      "height": "Piso ou assento de altura a definir",
+      "distance": "0 em repouso · medir transição.",
+      "feet": "Solas no chão ou apoio previsto na pose.",
+      "hands": "Livres, coxas ou assento conforme geometria.",
+      "status": "Ideia"
+    },
+    "interact": {
+      "height": "Altura de item ou objeto a medir",
+      "distance": "Medir aproximação e alcance da mão separados.",
+      "feet": "Plantados parado · alternam em coleta móvel.",
+      "hands": "Uma ou duas mãos confirmam contato conforme objeto.",
+      "status": "Ideia"
+    },
+    "victory": {
+      "height": "Piso de celebração",
+      "distance": "0 se parada · medir se houver salto.",
+      "feet": "Base firme fora da fase aérea.",
+      "hands": "Livres, gesto.",
+      "status": "Ideia"
+    },
+    "run_jump": {
+      "height": "Da corrida ao ápice do salto em pé",
+      "distance": "Medir impulso e arco independentes do pulo agachado.",
+      "feet": "Última sola impulsiona · livres até pouso.",
+      "hands": "Livres, equilibram abertura das pernas.",
+      "status": "Ideia"
+    },
+    "slow_walk": {
+      "height": "Piso e velocidade lenta a definir",
+      "distance": "Medir ciclo na velocidade escolhida.",
+      "feet": "Alternar carga e fixar sola até soltar.",
+      "hands": "Livres, contrapasso menor.",
+      "status": "Ideia"
+    },
+    "turn_in_place": {
+      "height": "Piso da rotação, referência plana",
+      "distance": "0 em giro parado · avaliar reuso de traversal_turn.",
+      "feet": "Um pé pivota, outro muda de posição antes de carregar.",
+      "hands": "Livres, equilibram.",
+      "status": "Ideia"
+    }
+  }
+}</script>
+<script>
+'use strict';
+
+const byId = id => document.getElementById(id);
+const { families, entries } = JSON.parse(byId('catalog').textContent);
+const valid = new Set(families.flatMap(family => family.groups.flatMap(([, items]) => items.map(([name]) => name))));
+const storageKey = 'projetoeu2d.animationTracker.v1';
+const notes = {
+  terrain: 'Produção da Etapa 1 e expansão de terreno. As medidas da Etapa 1 vêm da cápsula no jogo.',
+  ledge: 'Suspensão e transições de borda. Confirme as âncoras no protótipo antes de produzir.',
+  combat: 'Chutes pendentes. Avalie a lateralidade com os chutes existentes como referência.',
+  review: 'Referências já implementadas. A marcação aqui registra revisão concluída.',
+  optional: 'Propostas fora do inventário principal, com produção condicionada à aprovação.',
+  ideas: 'Ideias do arquivo de movimentos possíveis, ainda sem protótipo ou contagem de quadros.'
+};
+let completed = new Set();
+let views = [];
+
+function readBackup(data) {
+  if (!data || !Array.isArray(data.completed) || !data.completed.every(name => valid.has(name))) {
+    throw new Error('Backup inválido ou incompatível.');
+  }
+  return new Set(data.completed);
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ version: 1, completed: [...completed] }));
+    byId('message').textContent = 'Progresso salvo neste navegador.';
+  } catch {
+    byId('message').textContent = 'Armazenamento indisponível. Use Exportar progresso.';
+  }
+}
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function buildRow(name, frames) {
+  const row = element('div', '', 'item');
+  const info = entries[name];
+  const check = element('input');
+  check.type = 'checkbox';
+  check.setAttribute('aria-label', 'Marcar ' + name);
+  check.addEventListener('change', () => {
+    if (check.checked) completed.add(name);
+    else completed.delete(name);
+    save();
+    refresh();
+  });
+
+  const details = element('details');
+  const header = element('summary');
+  const state = info ? info.status : 'Referência implementada';
+  const marker = element('span', state, 'state');
+  marker.dataset.kind = state;
+  header.append(element('span', name, 'name'), marker);
+  if (info) {
+    header.append(element('span', info.height + ' · ' + info.distance, 'geometry'));
+  }
+  details.append(header);
+
+  const fields = element('dl');
+  const items = info ? [
+    ['Pés', info.feet], ['Mãos', info.hands],
+    ['Quadros previstos', frames || 'Após poses-chave'], ['Origem local', info.source || '—']
+  ] : [['Quadros', frames]];
+  items.forEach(([label, value]) => {
+    const field = element('div');
+    field.append(element('dt', label), element('dd', String(value)));
+    fields.append(field);
+  });
+  details.append(fields);
+  row.append(check, details);
+  return { name, check, row, state, text: [name, ...Object.values(info || {})].join(' ') };
+}
+
+function normalized(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+}
+
+function refresh() {
+  const term = normalized(byId('search').value.trim());
+  const filter = byId('filter').value;
+  let visible = 0;
+  let marked = 0;
+  let total = 0;
+  views.forEach(({ group, count, rows }) => {
+    let shown = 0;
+    let markedGroup = 0;
+    rows.forEach(({ row, check, name, state, text }) => {
+      const done = completed.has(name);
+      const matches = filter === 'all' || (filter === 'pending' && !done) || (filter === 'done' && done) || filter === state;
+      row.hidden = !matches || !normalized(text).includes(term);
+      check.checked = done;
+      row.classList.toggle('done', done);
+      if (done) markedGroup++;
+      if (!row.hidden) shown++;
+    });
+    count.textContent = markedGroup + '/' + rows.length + ' marcadas';
+    group.hidden = shown === 0;
+    if (shown && (term || filter !== 'all')) group.open = true;
+    total += rows.length;
+    marked += markedGroup;
+    visible += shown;
+  });
+  byId('stats').textContent = visible + ' no filtro · ' + marked + ' de ' + total + ' marcadas nesta família';
+  byId('empty').hidden = visible > 0;
+}
+
+function mount() {
+  const family = families.find(item => item.id === byId('family').value) || families[0];
+  byId('note').textContent = notes[family.id];
+  byId('groups').replaceChildren();
+  views = family.groups.map(([title, items], index) => {
+    const group = element('details', '', 'group');
+    group.open = index === 0;
+    const summary = element('summary', title);
+    const count = element('small', '', 'group-count');
+    summary.append(count);
+    group.append(summary);
+    const rows = items.map(([name, frames]) => buildRow(name, frames));
+    rows.forEach(item => group.append(item.row));
+    byId('groups').append(group);
+    return { group, count, rows };
+  });
+  refresh();
+}
+
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) completed = readBackup(JSON.parse(saved));
+} catch {
+  byId('message').textContent = 'O progresso local não pôde ser lido.';
+}
+families.forEach(family => {
+  const option = element('option', family.title);
+  option.value = family.id;
+  byId('family').append(option);
+});
+byId('family').addEventListener('change', () => {
+  byId('search').value = '';
+  byId('filter').value = 'all';
+  mount();
+});
+byId('search').addEventListener('input', refresh);
+byId('filter').addEventListener('change', refresh);
+byId('expand').addEventListener('click', () => views.forEach(({ group }) => { group.open = true; }));
+byId('collapse').addEventListener('click', () => views.forEach(({ group }) => { group.open = false; }));
+byId('export').addEventListener('click', () => {
+  const data = JSON.stringify({ version: 1, completed: [...completed] }, null, 2);
+  const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  const link = element('a');
+  link.href = url;
+  link.download = 'animation_tracker_backup.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+byId('import').addEventListener('click', () => byId('file').click());
+byId('file').addEventListener('change', async () => {
+  const input = byId('file');
+  try {
+    if (!input.files.length) return;
+    const next = readBackup(JSON.parse(await input.files[0].text()));
+    if (confirm('Substituir as marcações pelo backup carregado?')) {
+      completed = next;
+      save();
+      refresh();
+    }
+  } catch (error) {
+    byId('message').textContent = error.message;
+  } finally {
+    input.value = '';
+  }
+});
+byId('reset').addEventListener('click', () => {
+  if (confirm('Apagar as marcações de todas as famílias?')) {
+    completed.clear();
+    save();
+    refresh();
+  }
+});
+mount();
+</script>
+</body>
+</html>
