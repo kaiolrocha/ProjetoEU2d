@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
 
 [ext_resource type="PackedScene" path="res://maps/elyndor/blockout_visual/elyndor_blockout_visual.tscn" id="blockout_visual"]
+[ext_resource type="PackedScene" path="res://root_centipede.tscn" id="root_centipede"]
 
 [sub_resource type="RectangleShape2D" id="ledge_160"]
 size = Vector2(160, 32)
@@ -536,6 +537,9 @@ z_index = 2
 
 [node name="TreeEnemy" parent="Enemies" instance=ExtResource("tree")]
 position = Vector2(2624, 64)
+
+[node name="RootCentipede" parent="Enemies" instance=ExtResource("root_centipede")]
+position = Vector2(2944, 64)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(320, 0)

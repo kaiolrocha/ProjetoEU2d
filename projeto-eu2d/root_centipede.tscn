@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://root_centipede.gd" id="centipede"]
+[ext_resource type="SpriteFrames" path="res://sprites/root_centipede/root_centipede_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(272, 58)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(286, 56)
+
+[sub_resource type="CircleShape2D" id="detection"]
+resource_local_to_scene = true
+radius = 480.0
+
+[node name="RootCentipede" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+floor_snap_length = 8.0
+script = ExtResource("centipede")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+offset = Vector2(0, -40)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -29)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitorable = false
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -36)
+shape = SubResource("hurt_shape")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("detection")
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+position = Vector2(0, -18)
+target_position = Vector2(0, 34)
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+position = Vector2(164, -18)
+target_position = Vector2(0, 34)
+
+[node name="Debug" type="Label" parent="."]
+visible = false
+z_index = 5
+offset_left = -145.0
+offset_top = -155.0
+mouse_filter = 2
+theme_override_constants/outline_size = 4
