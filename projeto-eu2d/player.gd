@@ -4,13 +4,16 @@ signal attack_hit(target: Node, damage: int, attack: StringName)
 signal stepped_up(height: float)
 
 const RUN_STATES := ["run_start", "run", "run_stop"]
-const STEP_UP_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
+const TRAVERSAL_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
+const TerrainTraversal := preload("res://terrain_traversal.gd")
+const TraversalConfig := preload("res://terrain_traversal_config.gd")
 const NORMALIZED_SPRITE_STATES := [
 	"idle", "walk", "run_start", "run", "run_stop",
 	"jump_start", "jump_rise", "jump_apex", "jump_fall", "land",
 	"crouch_enter", "crouch_idle", "crouch_walk", "crouch_exit",
 	"attack_1", "attack_2", "crouch_attack_1", "crouch_kick_1", "kick_1",
 	"hurt", "death", "death_2",
+	"step_up", "high_step_up", "micro_step_down", "step_down", "high_step_down",
 ]
 const RUN_START_DURATION := 4.0 / 16.0
 const RUN_STOP_DURATION := 4.0 / 8.0
@@ -23,11 +26,7 @@ const RUN_FRAME_DURATION := 1.0 / 16.0
 @export var jump_velocity: float = -520.0
 @export_range(0.0, 200.0, 1.0, "suffix:px/s") var jump_apex_speed_margin: float = 80.0
 
-@export_group("Auto Step-Up")
-## Maximum rise as a fraction of the standing capsule height. Zero disables Auto Step-Up.
-@export_range(0.0, 1.0, 0.01) var step_up_height_ratio: float = 0.25
-## Time for the sprite to catch up after the largest permitted rise.
-@export_range(0.0, 0.25, 0.01, "suffix:s") var step_up_visual_duration: float = 0.10
+@export var traversal_config: TraversalConfig = TraversalConfig.new()
 
 @export_group("Attack")
 ## These ranges use zero-based, inclusive indexes into SpriteFrames.
@@ -57,6 +56,7 @@ const RUN_FRAME_DURATION := 1.0 / 16.0
 @onready var legacy_sprite_scale := sprite.scale
 @onready var legacy_sprite_offset := sprite.offset
 @onready var body_collision: CollisionShape2D = $CollisionShape2D
+@onready var traversal := TerrainTraversal.new(self, body_collision, traversal_config)
 @onready var standing_shape := body_collision.shape as CapsuleShape2D
 @onready var standing_center_y := body_collision.position.y
 @onready var attack_hitbox: Area2D = $AttackHitbox
@@ -100,10 +100,6 @@ var death_animation := ""
 var death_visual_finished := false
 var respawn_remaining := 0.0
 var respawn_requested := false
-var step_up_visual_offset := 0.0
-var step_up_wall := KinematicCollision2D.new()
-var step_up_floor := KinematicCollision2D.new()
-var step_up_ray := PhysicsRayQueryParameters2D.new()
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -134,7 +130,6 @@ func _ready() -> void:
 	fallen_shape.height = standing_shape.radius * 2.0
 	spawn_clearance.shape = standing_shape
 	spawn_clearance.exclude = [get_rid()]
-	step_up_ray.exclude = [get_rid()]
 	respawn_position = global_position
 	health.damage_received.connect(_on_damage_received)
 	if health.is_dead():
@@ -156,6 +151,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var kick_pressed := event.is_action_pressed(&"kick")
 	if (not punch_pressed and not kick_pressed) or not death_animation.is_empty() or current_state == "hurt":
 		return
+	if traversal.active != null and traversal.active.committed() and not traversal.active.landed():
+		return
 	if active_attack != null:
 		# Read the displayed frame at the press, including the final combo frame.
 		var inside_combo_window := sprite.frame >= combo_frames.x and sprite.frame <= combo_frames.y
@@ -169,10 +166,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			attack_requested = &"attack" if punch_pressed else &"kick"
 
 func _physics_process(delta: float) -> void:
-	_update_step_up_visual(delta)
-	var grounded_before := is_on_floor()
 	var requested_attack := attack_requested
 	attack_requested = &""
+	var direction := Input.get_axis("move_left", "move_right")
+	if traversal.active != null:
+		var step := traversal.active
+		var wants_jump := Input.is_action_just_pressed("jump") and stamina.can_consume(stamina.jump_stamina_cost)
+		var interrupt := (direction * step.direction <= 0.0 or wants_jump
+			or Input.is_action_pressed("crouch") or not requested_attack.is_empty())
+		if is_on_floor() and (not step.committed() or step.landed()) and interrupt:
+			traversal.active = null
+			_play_state(ground_locomotion_state)
+		else:
+			_step_traversal(delta, direction)
+			return
+	var grounded_before := is_on_floor()
 	if not grounded_before:
 		velocity += get_gravity() * delta
 
@@ -203,7 +211,6 @@ func _physics_process(delta: float) -> void:
 	var preparing_jump := grounded_before and current_state == "jump_start"
 	var jump_ready := preparing_jump and not sprite.is_playing()
 	var jumping := jump_ready and stamina.try_consume(stamina.jump_stamina_cost)
-	var direction := Input.get_axis("move_left", "move_right")
 	var recovering := current_state == "land" and sprite.is_playing()
 	var crouch_active := crouched
 	if grounded_before and not preparing_jump and not recovering:
@@ -241,13 +248,20 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = direction < 0.0
 	elif velocity.x != 0.0:
 		sprite.flip_h = velocity.x < 0.0
-	var step_height := -1.0
 	if (grounded_before and not preparing_jump and not jumping and not recovering and not crouch_active
-		and active_attack == null and current_state in STEP_UP_STATES and direction * velocity.x > 0.0
-		and is_zero_approx(velocity.y) and get_platform_velocity().is_zero_approx()):
-		step_height = _try_step_up(delta)
-	if step_height < 0.0:
-		move_and_slide()
+		and active_attack == null and current_state in TRAVERSAL_STATES and direction * velocity.x > 0.0
+		and is_zero_approx(velocity.y)):
+		var step := traversal.probe(signf(direction), sprite.sprite_frames)
+		if step != null:
+			traversal.begin(step)
+			if step.technique != TerrainTraversal.MICRO:
+				_play_state(String(step.technique))
+				sprite.pause()
+			else:
+				_play_state(ground_locomotion_state)
+			_step_traversal(delta, direction)
+			return
+	move_and_slide()
 
 	# The existing run animation can persist briefly while braking for the next foot contact.
 	var running := (grounded_before and is_on_floor() and not preparing_jump and not recovering
@@ -271,118 +285,62 @@ func _physics_process(delta: float) -> void:
 				ground_locomotion_state = "idle"
 				run_stop_contact_remaining = -1.0
 		_play_state(ground_locomotion_state)
-		if step_height > 0.0:
-			stepped_up.emit(step_height)
 
-## Returns the physical rise, or -1 when the normal movement is still needed.
-func _try_step_up(delta: float) -> float:
-	var max_height := _max_step_up_height()
-	if max_height <= 0.0:
-		return -1.0
-	var advance := Vector2(velocity.x * delta, 0.0)
-	var from := global_transform
-	if not test_move(from, advance, step_up_wall, safe_margin):
-		return -1.0
-	var normal := step_up_wall.get_normal()
-	if advance.dot(normal) >= 0.0 or normal.dot(up_direction) >= cos(floor_max_angle):
-		return -1.0 # Let move_and_slide handle walkable slopes.
-	var wall := step_up_wall.get_collider()
-	if not _is_step_up_terrain(wall, step_up_wall.get_collider_rid(), step_up_wall.get_collider_shape_index()):
-		return -1.0
-
-	# Sample inside the lip to measure the top itself, independently of the rounded foot.
-	var direction := signf(advance.x)
-	var radius := standing_shape.radius * body_collision.global_transform.x.length()
-	var feet_y := body_collision.global_position.y + _standing_height() * 0.5
-	var lip_x := step_up_wall.get_position().x
-	var probe_x := lip_x + direction * radius * 0.5
-	var clearance := safe_margin * 2.0
-	step_up_ray.from = Vector2(probe_x, feet_y - max_height - clearance)
-	step_up_ray.to = Vector2(probe_x, feet_y + clearance)
-	step_up_ray.collision_mask = collision_mask
-	var top := get_world_2d().direct_space_state.intersect_ray(step_up_ray)
-	if top.is_empty() or top.rid != step_up_wall.get_collider_rid():
-		return -1.0
-	var top_normal: Vector2 = top.normal
-	var rise: float = feet_y - top.position.y
-	if (top_normal.dot(up_direction) < cos(floor_max_angle) or rise <= clearance
-		or rise > max_height + safe_margin or not _is_step_up_terrain(top.collider, top.rid, top.shape)):
-		return -1.0
-
-	var lift := Vector2.UP * (rise + clearance)
-	if test_move(from, lift, null, safe_margin):
-		return -1.0
-	var raised := from.translated(lift)
-	var descent := Vector2.DOWN * (lift.length() + clearance)
-	if not _can_land_step(raised, advance, descent, top.rid):
-		# Cross only enough of the lip to give the rounded foot a walkable contact.
-		var landing_angle := maxf(0.0, floor_max_angle - deg_to_rad(5.0))
-		var landing_x := lip_x - direction * (radius * sin(landing_angle) - clearance)
-		var landing_advance := landing_x - from.origin.x
-		if (landing_advance * direction <= absf(advance.x) or absf(landing_advance - advance.x) > radius):
-			return -1.0
-		advance.x = landing_advance
-		if not _can_land_step(raised, advance, descent, top.rid):
-			return -1.0
-
-	# The path above was swept with the live capsule. Let the engine register
-	# the confirmed floor through its normal slide and snap.
-	move_and_collide(lift, false, safe_margin)
-	var original_speed := velocity.x
-	var original_snap := floor_snap_length
-	velocity.x = advance.x / delta
-	floor_snap_length = descent.y
+func _step_traversal(delta: float, direction: float) -> void:
+	var step := traversal.active
+	var running := (direction * step.direction > 0.0 and Input.is_action_pressed("run")
+		and stamina.can_run() and not run_requires_new_press and ground_locomotion_state in ["run_start", "run"])
+	var start := global_position
+	var valid := traversal.advance(delta, running)
+	var completed := valid and step.elapsed_frames >= step.frames
+	var ground_snap := floor_snap_length
+	var entry_speed := velocity.x
+	# move_and_collide does not refresh CharacterBody2D's floor state. Use the
+	# regular snap only at a supported phase or when handing back to locomotion.
+	velocity = Vector2.ZERO
+	floor_snap_length = 0.0
 	move_and_slide()
-	floor_snap_length = original_snap
-	velocity.x = original_speed
-	var height := maxf(0.0, from.origin.y - global_position.y)
-	if step_up_visual_duration > 0.0:
-		step_up_visual_offset = minf(max_height, step_up_visual_offset + height)
-		sprite.position.y = step_up_visual_offset
-	return height
-
-func _can_land_step(raised: Transform2D, advance: Vector2, descent: Vector2, support: RID) -> bool:
-	if test_move(raised, advance, null, safe_margin):
-		return false
-	if not test_move(raised.translated(advance), descent, step_up_floor, safe_margin, true):
-		return false
-	return (step_up_floor.get_collider_rid() == support
-		and absf(step_up_floor.get_angle(up_direction)) <= maxf(0.0, floor_max_angle - deg_to_rad(2.0))
-		and step_up_floor.get_travel().y < descent.y - safe_margin * 3.0
-		and _is_step_up_terrain(step_up_floor.get_collider(), support, step_up_floor.get_collider_shape_index()))
-
-func _is_step_up_terrain(collider: Object, rid: RID, shape_index: int) -> bool:
-	if collider is StaticBody2D and not collider is AnimatableBody2D:
-		return (not collider.is_in_group(&"no_auto_step_up") and collider.constant_linear_velocity.is_zero_approx()
-			and is_zero_approx(collider.constant_angular_velocity)
-			and not collider.is_shape_owner_one_way_collision_enabled(collider.shape_find_owner(shape_index)))
-	if (collider is TileMapLayer and not collider.use_kinematic_bodies and collider.physics_quadrant_size == 1
-		and not collider.is_in_group(&"no_auto_step_up")):
-		# At larger quadrant sizes the RID does not identify the hit tile.
-		var tile: TileData = collider.get_cell_tile_data(collider.get_coords_for_body_rid(rid))
-		if tile == null:
-			return false
-		for layer in collider.tile_set.get_physics_layers_count():
-			for polygon in tile.get_collision_polygons_count(layer):
-				if tile.is_collision_polygon_one_way(layer, polygon):
-					return false
-		return true
-	return false
-
-func _standing_height() -> float:
-	return standing_shape.height * body_collision.global_transform.y.length()
-
-func _max_step_up_height() -> float:
-	return _standing_height() * step_up_height_ratio
-
-func _update_step_up_visual(delta: float) -> void:
-	if step_up_visual_offset == 0.0:
+	floor_snap_length = ground_snap
+	if not step.committed() or step.landed() or not valid:
+		apply_floor_snap()
+	velocity.x = entry_speed
+	if running and absf(global_position.x - start.x) > delta:
+		stamina.spend_running(delta)
+		run_requires_new_press = stamina.is_exhausted()
+	else:
+		stamina.advance_recovery(delta)
+	if traversal.active != step:
 		return
-	var duration := maxf(delta, step_up_visual_duration)
-	step_up_visual_offset = move_toward(step_up_visual_offset, 0.0, _max_step_up_height() * delta / duration)
-	if step_up_height_ratio <= 0.0 or step_up_visual_duration == 0.0:
-		step_up_visual_offset = 0.0
-	sprite.position.y = step_up_visual_offset
+
+	if valid and not completed:
+		if step.technique != TerrainTraversal.MICRO:
+			var frame := floori(step.elapsed_frames)
+			sprite.set_frame_and_progress(frame, step.elapsed_frames - frame)
+			sprite.position = traversal.visual_offset(sprite.scale)
+		return
+
+	traversal.active = null
+	sprite.position = Vector2.ZERO
+	if not is_on_floor():
+		# Preserve the actual horizontal travel when handing off from a disrupted route.
+		velocity.x = (global_position.x - start.x) / delta
+		_play_state(_air_state(false))
+		return
+	if completed and step.height < 0.0:
+		stepped_up.emit(-step.height)
+		if not death_animation.is_empty() or current_state == "hurt":
+			return
+	var wants_run := Input.is_action_pressed("run") and stamina.can_run() and not run_requires_new_press
+	if direction != 0.0:
+		sprite.flip_h = direction < 0.0
+	ground_locomotion_state = _update_ground_locomotion(direction, wants_run, delta)
+	var previous := current_state
+	_play_state(ground_locomotion_state)
+	if completed and previous != current_state and current_state in ["walk", "run"]:
+		# The final traversal pose leads with the forward boot, as do the
+		# first contacts in these cycles. Micro descent exits on frame 4.
+		var start_frame := 4 if step.technique == &"micro_step_down" else 0
+		sprite.set_frame_and_progress(start_frame, 0.0)
 
 func _try_start_attack(attack: String) -> bool:
 	var settings := melee_attacks.get(attack) as PlayerMeleeAttack
@@ -501,9 +459,7 @@ func _on_damage_received(hit: DamageHit, _applied_damage: int) -> void:
 		_play_state("hurt", true)
 
 func _cancel_actions() -> void:
-	if step_up_visual_offset != 0.0:
-		step_up_visual_offset = 0.0
-		sprite.position.y = 0.0
+	traversal.active = null
 	attack_requested = &""
 	combo_buffered = false
 	attack_finished = false
@@ -752,7 +708,7 @@ func _play_state(next_state: String, restart: bool = false) -> void:
 		_update_attack_geometry(0)
 	if next_state in NORMALIZED_SPRITE_STATES:
 		# Align the centered 512 px texture's pivot (256, 448) to the body's feet.
-		sprite.position = Vector2(0.0, step_up_visual_offset)
+		sprite.position = Vector2.ZERO
 		sprite.scale = Vector2(0.515, 0.515)
 		sprite.offset = Vector2(0, -192)
 	elif current_state in NORMALIZED_SPRITE_STATES:

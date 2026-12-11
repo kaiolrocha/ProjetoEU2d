@@ -19,7 +19,7 @@ region_enabled = true
 region_rect = Rect2(526, 240, 1130, 304)
 region_filter_clip_enabled = true
 
-[node name="DamageArea" type="Area2D" parent="."]
+[node name="DamageArea" type="Area2D" parent="." groups=["terrain_traversal_hazard"]]
 collision_layer = 0
 collision_mask = 2
 monitorable = false

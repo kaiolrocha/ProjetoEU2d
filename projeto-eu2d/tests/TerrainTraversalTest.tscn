@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/terrain_traversal_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="follow"]
+
+[node name="TerrainTraversalTest" type="Node2D"]
+script = ExtResource("stage")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_physics_priority = 10
+zoom = Vector2(0.5, 0.5)
+process_callback = 0
+script = ExtResource("follow")
+dead_zone_half_size = Vector2(240, 160)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Navigation" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -34.0
+offset_bottom = -8.0
+
+[node name="Station" type="OptionButton" parent="CanvasLayer/Navigation"]
+layout_mode = 2
+focus_mode = 0
+
+[node name="Left" type="Button" parent="CanvasLayer/Navigation"]
+layout_mode = 2
+focus_mode = 0
+text = "← Esquerda"
+
+[node name="Right" type="Button" parent="CanvasLayer/Navigation"]
+layout_mode = 2
+focus_mode = 0
+text = "Direita →"
+
+[node name="Controls" type="Label" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -233.0
+offset_top = -49.0
+offset_right = -10.0
+offset_bottom = -8.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 12
+text = "A/D ou ←/→  ·  Shift corre\nEspaço salta  ·  S agacha"
