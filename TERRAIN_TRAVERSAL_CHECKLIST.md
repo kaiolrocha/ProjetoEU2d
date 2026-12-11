@@ -1,10 +1,10 @@
-# ProjetoEU2d — Checklist técnico de animações pendentes
+# ProjetoEU2d — Checklist técnico de animações
 
 [Lista visual em HTML](animation_tracker.html) · [Checklist por quadro](TERRAIN_TRAVERSAL_FRAME_CHECKLIST.md) · [Implementação de Terrain Traversal](TERRAIN_TRAVERSAL_ETAPA_1.md)
 
-São **160 itens**. O inventário reúne as 119 sequências históricas de Terrain Traversal, 10 de Ledge Grab, 2 chutes, 8 expansões opcionais, 7 propostas novas da Etapa 1 e 14 ideias registradas em `novos-movimentos/outros movimentos possiveis.txt`. A seção prioritária reúne **21 itens** ligados à mecânica que o usuário aprovou, com o ajuste de altura do pulo agachado verificado na Godot. Os itens dependentes de protótipo, reuso ou decisão artística continuam pendentes.
+São **162 itens**, com **23 na Etapa 1**. A antiga ficha única de subida foi substituída no inventário por três variantes de altura. As duas descidas baixas foram aprovadas no teste em jogo. Os itens dependentes de protótipo, reuso ou decisão artística continuam pendentes.
 
-**Em teste** identifica as três novas folhas ativas no jogo. **Refazer arte** identifica as referências provisórias ainda em revisão, inclusive as de 42 u. **Folha local** indica uma origem encontrada sem aprovação ou importação final. **Pose local** indica apenas o primeiro quadro encontrado. Os números de quadros herdados são estimativas para planejamento. Um traço indica que a contagem será fechada após as poses-chave.
+**Aprovada** identifica a arte aceita no teste em jogo. **A produzir** inclui as novas variantes de subida, com contagens iniciais para aprovar após testar as poses-chave. **Refazer arte** identifica as referências provisórias ainda em revisão, inclusive as de 42 u. **Folha local** indica uma origem encontrada sem aprovação ou importação final. **Pose local** indica apenas o primeiro quadro encontrado.
 
 ## Medidas de referência
 
@@ -35,15 +35,17 @@ Coordenadas de referência do pivô, em u, relativas à superfície inicial. O �
 4. Mostre as poses-chave na cena de teste nas duas direções. Em degraus sem mãos, confirme que a sola carregada fica no seu piso até o outro apoio estar apto a receber peso. Na escalada, prenda a mão na quina durante a tração e solte depois da transferência. Aprove os contatos e a cor do conjunto antes de encomendar intermediários ou variantes.
 5. Para uma ficha com **Medir protótipo**, resolva altura, ΔX, tempo e contatos no jogo antes da arte definitiva. **Reuso a decidir** pede comparação com a técnica relacionada para evitar produzir duplicatas.
 
-## Inventário técnico pendente
+## Inventário técnico
 
 ### Etapa 1 · arte final sobre física validada
 
 | Animação | Quadros previstos | Altura e geometria | ΔX do pivô | Apoio dos pés | Apoio das mãos | Situação |
 |---|---:|---|---|---|---|---|
-| `step_up` | 4 | >4–32 u · produzir em 32 u · checar 8/16/24 | 50 u a 32 u · X −38 → −19,45 → −9,50 → +12 | Posterior sustenta embaixo · líder assenta no topo antes da troca de peso · segundo pé só sobe depois. | Livres, contrapasso. | Em teste · `step_up.png` |
-| `micro_step_down` | 4 | >4–16 u · produzir em 16 u · checar 8 u | 42,61 u a 8 u · 45,81 u a 16 u | Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto. | Livres. | Em teste · `micro_step_down.png` |
-| `step_down` | 6 | >16–32 u · produzir em 32 u · checar 17/24 | 46,21–52,21 u para 17–32 u · X −19 → +33,21 a 32 u | Posterior sustenta junto ao lábio · líder recebe carga embaixo · posterior recolhe. | Livres, sem tocar a face. | Em teste · `step_down.png` |
+| `step_up_low` | 6 | Acima de 4 até 12 u · gabarito 8 u | 50 u em 0,257 s a pé no gabarito | Posterior sustenta embaixo. Líder faz elevação curta e assenta no topo antes de receber o peso. | Livres, com balanço de caminhada. | A produzir |
+| `step_up_mid` | 8 | Acima de 12 até 24 u · gabarito 24 u | 50 u em 0,310 s a pé no gabarito | Posterior permanece apoiado até o líder passar pela quina e assentar no topo. Mostrar a transferência antes de recolher a perna posterior. | Livres, equilibrando a transferência. | A produzir |
+| `step_up_32` | 10 | Acima de 24 até 32 u · gabarito 32 u | 50 u em 0,337 s a pé · X −38 → −19,45 → −9,50 → +12 | Posterior sustenta embaixo. Líder eleva, passa pela quina e assenta. Separar o início da transferência, a soltura posterior e a recuperação. | Livres durante todo o movimento. | A produzir |
+| `micro_step_down` | 4 | >4–16 u · gabarito 16 u · checar 8 u | 42,61 u a 8 u · 45,81 u a 16 u | Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto. | Livres. | Aprovada · `micro_step_down.png` |
+| `step_down` | 6 | >16–32 u · gabarito 32 u · checar 17/24 | 46,21–52,21 u para 17–32 u · X −19 → +33,21 a 32 u | Posterior sustenta junto ao lábio · líder recebe carga embaixo · posterior recolhe. | Livres, sem tocar a face. | Aprovada · `step_down.png` |
 | `high_step_up` | 8 | >32–42 u · referência 42 u · checar 33 u no motor | 50 u a 42 u · X −38 → +12, com elevação maior que em 32 u | Posterior plantado na preparação · líder toca topo antes do avanço do corpo. | Livres, equilibram o tronco. | Refazer arte · `high_step_up_gemini.png` |
 | `high_step_down` | 8 | >32–42 u · referência 42 u · checar 33 u no motor | 53,41 u a 42 u · X −19 → +34,41 | Posterior flexiona no topo · líder alcança o piso inferior e carrega antes da próxima passada. | Livres. | Refazer arte · `high_step_down_gemini.png` |
 | `tall_step_up` | — | >42–65 u · preparar 56 u e conferir 63–65 u | 50 u a 56/65 u · a 65 u a cápsula sobe em X −19,45 antes de cruzar | Posterior carregado embaixo · líder alcança topo · transferência libera posterior. Conferir ANIM-022 em 65 u. | Livres · separar da escalada. | A produzir |
@@ -62,6 +64,16 @@ Coordenadas de referência do pivô, em u, relativas à superfície inicial. O �
 | `edge_approach` | 4 | 65 u com destino válido · >65 u ou sem apoio alcançável | 18,46 u no perfil de 65 u (X −19 → −0,54) · depois 0,10 s sem avanço | Encurtar última passada · pés no lado seguro até a decisão. | Livres. | A produzir |
 | `edge_idle` | 6 | Parado na borda · teste em 42 u ao soltar direção | 0 u em espera | Solas no lado seguro, pequena variação interna de carga. | Livres. | A produzir |
 | `edge_fall_forward` | 6 | >65 u ou sem destino alcançável · teste de 96 u | Em 96 u, X −18,33 → −0,50 na pausa → +2,60 na soltura · novo piso em X +92,60 no ensaio andando | Último pé libera o topo · pés livres até novo contato. | Livres · eventual agarramento usa técnica própria. | A produzir |
+
+#### Ordem das poses de subida
+
+| Variante | Sequência proposta |
+|---|---|
+| `step_up_low` | 001 aproximação, 002 flexão curta, 003 elevação do líder, 004 contato no topo, 005 transferência e liberação posterior, 006 saída. |
+| `step_up_mid` | 001 aproximação, 002 flexão, 003 elevação do líder, 004 passagem pela quina, 005 contato no topo, 006 transferência, 007 avanço do posterior, 008 saída. |
+| `step_up_32` | 001 aproximação, 002 flexão com o posterior apoiado, 003 elevação inicial do líder, 004 líder passa pela quina, 005 preparação da sola para o topo, 006 contato, 007 transferência, 008 liberação posterior, 009 avanço da segunda perna, 010 saída. |
+
+O ganho de quadros dá mais resolução às trocas de apoio dentro da duração física medida. Os números são pontos de partida para o teste de poses. Até 4 u vale a locomoção ajustada. Acima de 32 u, o planejamento segue em `high_step_up`. As três novas fichas sucedem a folha única de quatro quadros que roda hoje no jogo.
 
 ### Aterrissagens e quedas controladas
 
@@ -322,8 +334,8 @@ Proposta para degrau de 32 u, após validar a física. Aprovar primeiro as poses
 As caixas das sequências abaixo ficam reservadas à aprovação final. Parâmetros, comandos, resultados e limitações estão no [relatório da Etapa 1](TERRAIN_TRAVERSAL_ETAPA_1.md).
 
 - [ ] `step_up` — 6 quadros (`step_up_001.png` a `step_up_006.png`)
-- [ ] `micro_step_down` — 4 quadros (`micro_step_down_001.png` a `micro_step_down_004.png`)
-- [ ] `step_down` — 6 quadros (`step_down_001.png` a `step_down_006.png`)
+- [x] `micro_step_down` — 4 quadros (`micro_step_down_001.png` a `micro_step_down_004.png`)
+- [x] `step_down` — 6 quadros (`step_down_001.png` a `step_down_006.png`)
 - [ ] `high_step_up` — 8 quadros (`high_step_up_001.png` a `high_step_up_008.png`)
 - [ ] `high_step_down` — 8 quadros (`high_step_down_001.png` a `high_step_down_008.png`)
 
