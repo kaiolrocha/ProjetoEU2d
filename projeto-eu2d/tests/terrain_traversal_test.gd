@@ -36,7 +36,8 @@ func _run() -> void:
 	for direction in [-1.0, 1.0]:
 		await _climb(direction)
 		await _crouch(direction)
-		await _short_tread(direction)
+		await _short_tread(direction, 10.0)
+		await _short_tread(direction, 16.0)
 		await _stop_on_lip(direction)
 		await _step_under_one_way(direction)
 		for running in [false, true]:
@@ -288,27 +289,51 @@ func _stop_on_lip(direction: float) -> void:
 	_check(at_edge >= -8.0 and at_edge < 0.0 and _player.is_on_floor() and absf(_player.position.y + 42.0) < 0.22,
 		"soltar a direção em corrida para na borda de 42 u (%.2f, posição %s)" % [at_edge, _player.position])
 
-func _short_tread(direction: float) -> void:
+func _short_tread(direction: float, width: float) -> void:
 	await _new_stage()
 	_solid(Rect2(-400, 0, 800, 110))
-	_solid(Rect2(-5, -32, 10, 32))
+	_solid(Rect2(-width * 0.5, -32, width, 32))
 	await _spawn(Vector2(-90 * direction, 0))
 	_press_direction(direction, false)
 	var peak := 0.0
+	var plan: Terrain.Step
+	var plan_count := 0
+	var plan_ticks := 0
+	var finish_x := INF
 	var air := false
 	var overlap := false
 	var ticks := 0
 	for i in 90:
 		await physics_frame
 		ticks += 1
+		var active := _player.traversal.active
+		if active != null and active != plan:
+			plan_count += 1
+			plan = active
+		if active != null:
+			plan_ticks += 1
+		elif plan != null and is_inf(finish_x):
+			finish_x = _player.position.x
 		peak = minf(peak, _player.position.y)
 		air = air or _player.current_state in ["jump_start", "jump_rise", "jump_fall", "land"]
 		overlap = overlap or _overlaps_solid()
 		if _player.position.x * direction >= 90:
 			break
 	_check(peak <= -31.8 and not air and not overlap and ticks <= 75,
-		"apoio de 10 u é transposto a pé sem salto (%.2f de altura, %d ticks)" % [peak, ticks])
-	print("Apoio de 10 u, direção %s: %d ticks para 180 u" % [direction, ticks])
+		"apoio de %.0f u é transposto a pé sem salto (%.2f de altura, %d ticks)" % [width, peak, ticks])
+	_check(plan_count == 1 and plan != null and plan.technique == Terrain.NARROW_STEP_OVER
+		and plan.finished() and absf(plan.width - width) < 0.02
+		and absf(finish_x - plan.points[-1].x) <= _player.traversal_config.support_tolerance
+		and is_equal_approx(_player.stamina.current_stamina, _player.stamina.max_stamina),
+		"32 × %.0f u seleciona um plano completo de Narrow Step Over sem custo" % width)
+	if plan != null:
+		var origin := Vector2(-width * 0.5 * direction, 0.0)
+		var points := PackedVector2Array()
+		for point in plan.points:
+			points.append(Vector2((point.x - origin.x) * direction, point.y))
+		print("TR-021 32 × %.0f u, dir %.0f: %.4f s (%d passos) | ΔX %.2f u | topo %.4f s | até borda %.4f s | pontos %s" % [
+			width, direction, plan.duration, plan_ticks + 1, absf(finish_x - plan.points[0].x),
+			plan.top_time, plan.leave_top_time, points])
 
 func _step_under_one_way(direction: float) -> void:
 	await _setup(Vector2(-100 * direction, 0), 32, direction, false)

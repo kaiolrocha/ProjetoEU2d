@@ -14,6 +14,7 @@ const MID_STEP_UP_LIMIT := 24.0
 const HIGH_STEP_ART_LIMIT := 42.0
 const EDGE := &"edge_drop"
 const CLIMB := &"assisted_climb"
+const NARROW_STEP_OVER := &"narrow_step_over_mid"
 const HAZARDS := &"terrain_traversal_hazard"
 const FLAT_NORMAL := 0.98
 const HEIGHT_EPSILON := 0.02
@@ -32,6 +33,11 @@ class Step:
 	var elapsed := 0.0
 	var commit_time := 0.0
 	var duration := 0.0
+	var width := 0.0
+	var top := Vector2.ZERO
+	var top_rid := RID()
+	var top_time := 0.0
+	var leave_top_time := 0.0
 
 	func add_point(point: Vector2, horizontal: float, vertical: float) -> void:
 		if not points.is_empty():
@@ -94,7 +100,7 @@ func classify(height: float) -> StringName:
 		return &"step_down"
 	return HIGH_STEP_DOWN if size <= HIGH_STEP_ART_LIMIT else TALL_STEP_DOWN
 
-func probe(direction: float, speed: float, crouched: bool, climb_pressed := false) -> Step:
+func probe(direction: float, speed: float, crouched: bool, climb_pressed := false, walking := false) -> Step:
 	if not config.enabled or is_zero_approx(direction) or not _body.get_platform_velocity().is_zero_approx():
 		return null
 	var capsule := _collision.shape as CapsuleShape2D
@@ -129,12 +135,53 @@ func probe(direction: float, speed: float, crouched: bool, climb_pressed := fals
 			return null
 		if not _plan_rise(step, face, rise_reference, feet_offset, radius, gap, speed, climb_pressed):
 			return null
+		if walking and step.technique == TOP_STEP_UP and absf(step.height + 32.0) <= HEIGHT_EPSILON:
+			_try_narrow_step_over(step, face, feet_offset, radius, gap, speed)
 	elif climb_pressed or not _plan_descent(step, feet_offset, radius, gap, speed):
 		return null
 	for i in range(1, step.points.size()):
 		if not _clear(step.points[i - 1], step.points[i]):
 			return null
 	return step
+
+func _try_narrow_step_over(step: Step, face: Dictionary, feet_offset: float, radius: float,
+		gap: float, speed: float) -> void:
+	var direction := step.direction
+	var lip: Vector2 = face.position
+	var middle_y := step.source.y + step.height * 0.5
+	var back := _cast(Vector2(lip.x + direction * (16.0 + gap), middle_y),
+		Vector2(lip.x + direction * gap, middle_y))
+	if back.is_empty() or back.rid != face.rid or back.shape != face.shape or back.normal.x * direction < 0.9:
+		return
+	var width: float = (back.position.x - lip.x) * direction
+	if width < 10.0 - HEIGHT_EPSILON or width > 16.0 + HEIGHT_EPSILON:
+		return
+	var top := _at_level(step.support.x, step.support.y)
+	if top.is_empty() or top.rid != face.rid or top.shape != face.shape:
+		return
+	var descent := Step.new()
+	descent.direction = direction
+	descent.source = step.support
+	descent.add_point(step.points[-1], speed, speed)
+	if not _plan_descent(descent, feet_offset, radius, gap, speed) or descent.technique == EDGE:
+		return
+	if absf(descent.support.y - step.source.y) > HEIGHT_EPSILON:
+		return
+	for i in range(1, descent.points.size()):
+		if not _clear(descent.points[i - 1], descent.points[i]):
+			return
+	step.technique = NARROW_STEP_OVER
+	step.width = width
+	step.top = step.support
+	step.top_rid = step.support_rid
+	step.top_time = step.duration
+	step.leave_top_time = step.duration + descent.commit_time
+	for i in range(1, descent.points.size()):
+		step.points.append(descent.points[i])
+		step.times.append(step.duration + descent.times[i])
+	step.duration += descent.duration
+	step.support = descent.support
+	step.support_rid = descent.support_rid
 
 func _plan_rise(step: Step, face: Dictionary, ground_y: float, feet_offset: float, radius: float,
 		gap: float, speed: float, climb_pressed: bool) -> bool:
@@ -248,12 +295,19 @@ func begin(step: Step) -> void:
 	active = step
 	_debug("início")
 
+func report_narrow_end(completed: bool) -> void:
+	_debug("concluído" if completed else "interrompido")
+
 func advance(delta: float) -> bool:
 	if not active.committed() and _at_level(active.source.x, active.source.y).is_empty():
 		return false
 	if active.technique != EDGE:
 		var support := _at_level(active.support.x, active.support.y)
 		if support.is_empty() or support.rid != active.support_rid:
+			return false
+	if active.technique == NARROW_STEP_OVER and active.elapsed <= active.leave_top_time:
+		var top := _at_level(active.top.x, active.top.y)
+		if top.is_empty() or top.rid != active.top_rid:
 			return false
 	var limit := minf(active.elapsed + delta, active.duration)
 	for i in range(1, active.times.size()):
@@ -377,3 +431,7 @@ func _crosses_hazard(from: Transform2D, motion: Vector2) -> bool:
 func _debug(event: String) -> void:
 	if config.debug_events:
 		print("Terrain Traversal ", event, " ", active.technique, " ", active.height, " u, ", active.duration, " s, ", active.points)
+		if active.technique == NARROW_STEP_OVER:
+			print("TR-021 H×L %.2f×%.2f u | topo %.3f s | quina traseira %.3f s | rota decorrida %.3f s | ΔX planejado %.2f u | ΔX executado %.2f u" % [
+				-active.height, active.width, active.top_time, active.leave_top_time, active.elapsed,
+				absf(active.points[-1].x - active.points[0].x), absf(_body.global_position.x - active.points[0].x)])

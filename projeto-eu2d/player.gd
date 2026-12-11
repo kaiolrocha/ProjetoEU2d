@@ -281,7 +281,8 @@ func _physics_process(delta: float) -> void:
 	if (grounded_before and not preparing_jump and not jumping and not recovering and not changing_posture
 		and active_attack == null and (current_state in TRAVERSAL_STATES or crouched) and direction * velocity.x > 0.0
 		and is_zero_approx(velocity.y)):
-		var step := traversal.probe(signf(direction), absf(velocity.x), crouched)
+		var walking := not crouched and ground_locomotion_state == "walk" and not slowing_to_walk
+		var step := traversal.probe(signf(direction), absf(velocity.x), crouched, false, walking)
 		if step != null:
 			traversal.begin(step)
 			_step_traversal(delta, direction)
@@ -341,7 +342,16 @@ func _step_traversal(delta: float, direction: float) -> void:
 		return
 
 	if valid and not completed:
-		if step.technique in ACTIVE_STEP_ART and not step.crouched and sprite.sprite_frames.has_animation(step.technique):
+		if step.technique == TerrainTraversal.NARROW_STEP_OVER:
+			var rising := step.elapsed < step.top_time
+			var animation := "step_up_32" if rising else "step_down"
+			var phase := inverse_lerp(0.0, step.top_time, step.elapsed) if rising else (
+				inverse_lerp(step.top_time, step.duration, step.elapsed))
+			_play_state(animation)
+			sprite.pause()
+			var count := sprite.sprite_frames.get_frame_count(animation)
+			sprite.set_frame_and_progress(mini(count - 1, floori(phase * count)), 0.0)
+		elif step.technique in ACTIVE_STEP_ART and not step.crouched and sprite.sprite_frames.has_animation(step.technique):
 			_play_state(String(step.technique))
 			sprite.pause()
 			var count := sprite.sprite_frames.get_frame_count(step.technique)
@@ -370,6 +380,8 @@ func _step_traversal(delta: float, direction: float) -> void:
 			_play_state(_traversal_locomotion(step.direction))
 		return
 
+	if step.technique == TerrainTraversal.NARROW_STEP_OVER:
+		traversal.report_narrow_end(completed)
 	traversal.active = null
 	sprite.position = Vector2.ZERO
 	if not is_on_floor():

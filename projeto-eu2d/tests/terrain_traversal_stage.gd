@@ -10,6 +10,7 @@ const Stalker := preload("res://bark_stalker.tscn")
 const HEIGHTS := [4, 8, 12, 16, 24, 32, 42, 56, 65, 80, 96, 112]
 const EXTRA := ["Escada regular", "Escada irregular", "Apoio estreito", "Teto baixo",
 	"Obstáculo lateral", "Emenda plana", "One-way", "Vão sem apoio", "Espinhos", "Dummy e Corteceiro", "Pulo agachado"]
+const NARROW_OBSTACLES := [Vector2i(16, 10), Vector2i(24, 10), Vector2i(32, 10), Vector2i(32, 16), Vector2i(42, 10)]
 const STATION_WIDTH := 1380.0
 const GROUND := Color("486575")
 const PLATFORM := Color("4d9b8a")
@@ -24,6 +25,8 @@ func _ready() -> void:
 		selection.add_item("Plataforma sólida · %d u" % height)
 	for title in EXTRA:
 		selection.add_item(title)
+	for dimensions in NARROW_OBSTACLES:
+		selection.add_item("TR-021 · %d × %d u" % [dimensions.x, dimensions.y])
 	selection.item_selected.connect(func(index: int) -> void: _place_player(index, false))
 	$CanvasLayer/Navigation/Left.pressed.connect(func() -> void: _place_player(selection.selected, false))
 	$CanvasLayer/Navigation/Right.pressed.connect(func() -> void: _place_player(selection.selected, true))
@@ -40,6 +43,9 @@ func _place_player(index: int, from_right: bool) -> void:
 		remove_child(hud)
 		hud.queue_free()
 	player = PlayerScene.instantiate()
+	if index >= HEIGHTS.size() + EXTRA.size():
+		player.traversal_config = player.traversal_config.duplicate()
+		player.traversal_config.debug_events = true
 	player.position = Vector2(index * STATION_WIDTH + (205.0 if from_right else -205.0), 0.0)
 	if index == HEIGHTS.size() + 7 and not from_right:
 		player.position.y = -64.0
@@ -80,6 +86,11 @@ func _build(index: int) -> void:
 	_solid(Rect2(x - 440, 0, 880, 54), GROUND)
 	if index < HEIGHTS.size():
 		_platform(x - 70, 140, HEIGHTS[index])
+		return
+	var narrow_index := index - HEIGHTS.size() - EXTRA.size()
+	if narrow_index >= 0:
+		var dimensions: Vector2i = NARROW_OBSTACLES[narrow_index]
+		_platform(x - dimensions.y * 0.5, dimensions.y, dimensions.x)
 		return
 	match index - HEIGHTS.size():
 		0: _stairs(x, [16, 32, 48, 32, 16])
