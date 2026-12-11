@@ -84,6 +84,7 @@
     </label>
   </div>
   <p id="note" class="muted"></p>
+  <p id="traversal-study" class="muted" hidden>TR-021 em estudo: <code>step_over</code>, <code>narrow_step_over</code> e <code>running_hurdle</code>. <a href="TERRAIN_TRAVERSAL_SPEC.md#estudo-tr-021--famílias-de-transposição-de-obstáculos">Consulte a matriz e os contratos preliminares</a>.</p>
   <div class="toolbar">
     <span id="stats" role="status"></span>
     <button id="expand" type="button">Abrir grupos</button>
@@ -1078,11 +1079,11 @@
       "source": "tall_step_down.png"
     },
     "narrow_step_over": {
-      "height": "Tampo de 10 u de largura × 32 u de altura",
+      "height": "Referência física vigente: tampo de 10 u de largura × 32 u de altura",
       "distance": "81,58 u na soma dos planos, X −38,33 → +1,35 → +43,25 · apoio curto em X 0–10",
       "feet": "Líder no tampo entre X 0 e +10 · encurtar passada · primeiro pé de saída procura chão além do tampo.",
       "hands": "Livres · oscilação pequena.",
-      "status": "A produzir"
+      "status": "Planejamento"
     },
     "assisted_climb": {
       "height": ">65–96 u · preparar 96 u · checar 80 u",
@@ -2290,6 +2291,7 @@ function refresh() {
 function mount() {
   const family = families.find(item => item.id === byId('family').value) || families[0];
   byId('note').textContent = notes[family.id];
+  byId('traversal-study').hidden = family.id !== 'terrain';
   byId('groups').replaceChildren();
   views = family.groups.map(([title, items], index) => {
     const group = element('details', '', 'group');

@@ -126,10 +126,15 @@ O pé inferior só cabe até 28,84 u abaixo do pivô com a margem de 8 px. Local
 
 ### `narrow_step_over`
 
-- **A produzir** · contagem após poses-chave.
-- **Gabarito e faixa** · Tampo de 10 u de largura × 32 u de altura
+- **Planejamento** · ID histórico do catálogo para a referência de apoio estreito. A física de subida e descida está validada. A família TR-021 e suas variantes de arte aguardam contrato validado.
+- **Gabarito físico vigente** · Tampo de 10 u de largura × 32 u de altura.
 - **Percurso** · 81,58 u na soma dos planos, X −38,33 → +1,35 → +43,25 · apoio curto em X 0–10
 - **Apoios** · Pés. Líder no tampo entre X 0 e +10 · encurtar passada · primeiro pé de saída procura chão além do tampo. Mãos. Livres · oscilação pequena.
+
+### Estudo de transposição de obstáculos (TR-021)
+
+- **Conceito aprovado** · `step_over` passa direto, `narrow_step_over` usa um apoio intermediário e `running_hurdle` passa em voo curto. A [matriz e as fichas candidatas](TERRAIN_TRAVERSAL_SPEC.md#estudo-tr-021--famílias-de-transposição-de-obstáculos) incluem estimativas de quadros e controles da física vigente.
+- **Antes de produzir** · Validar trajetória, pivô, apoios e saída nas duas direções. Aprovar contrato físico, escolha das variantes, laterais e gabaritos. Para o hurdle, aprovar acionamento e custo. Usar a referência de 10 × 32 u primeiro e manter as variantes fora da contagem de aprovações até revisão dos ensaios.
 
 ### `assisted_climb`
 

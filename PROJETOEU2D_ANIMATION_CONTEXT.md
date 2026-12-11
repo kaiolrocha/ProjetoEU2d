@@ -109,6 +109,12 @@ O pé inferior só cabe até 28,84 u abaixo do pivô com a margem de 8 px. Local
 - Nas escadas, alterne o líder e as cotas sem reiniciar a passada. Pisos de 50 u na amostra. Elevações regulares 0/16/32/48/32/16/0 u e irregulares 0/8/40/96/63/31/0 u. Rampas contínuas acompanham o apoio e a inclinação.
 - Na borda, estabilize a última sola no lado seguro, represente a espera e solte em direção à fase aérea. A 65 u, o perfil a pé percorre 18,46 u até a pausa. No ensaio de saída de 96 u, X −18,33 → −0,50 na pausa → +2,60 na soltura → +92,60 ao encontrar o piso. Para uma pose de pouso, alinhe solas no primeiro contato e depois absorva e recupere conforme a intensidade e a saída pedida.
 
+### Famílias de transposição em estudo (TR-021)
+
+O conceito das três famílias está aprovado. `step_over` transfere o peso direto para o piso de saída com apoio posterior no piso até o contato dianteiro. `narrow_step_over` carrega uma sola sobre o tampo antes de transferir peso ao piso de saída. `running_hurdle` usa impulso de corrida e voo curto com primeiro contato após a face posterior. Mãos livres nas três. Os contratos, variantes, gabaritos e quadros aguardam aprovação. O tampo de 10 u de largura × 32 u de altura acima é uma referência da física vigente para a segunda família.
+
+Nas candidatas, conferir a elevação sobre as duas faces, o alcance da sola e a recuperação posterior separadamente. No duplo apoio, projetar cada sola a partir do pivô físico daquele marco. A 32 u de elevação, uma sola que ainda esteja no piso inicial ultrapassa a margem inferior útil de 28,84 u. As poses de produção só devem ser solicitadas após aprovação dos marcos, da lateralidade e do gabarito de cada variante. [Estudo e fichas](TERRAIN_TRAVERSAL_SPEC.md#estudo-tr-021--famílias-de-transposição-de-obstáculos)
+
 ## G. Fluxo artístico
 
 1. Leia o prompt individual e confira referências anexadas, gabarito, apoios, lado anatômico, entrada e saída.
