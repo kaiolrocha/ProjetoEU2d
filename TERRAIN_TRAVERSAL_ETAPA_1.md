@@ -6,7 +6,9 @@
 
 `step_up_low` está ativa nas subidas acima de 4 até 12 u. Os seis quadros vieram da folha de 1536 × 1024 px fornecida pelo usuário. O recorte manteve a ordem por linhas e usou escala proporcional única de 0,64 e canvas RGBA de 512 × 512. O quarto quadro acompanha o fim da elevação que libera a quina. A cena de testes abre em 8 u e também oferece 12 u para conferir o limite.
 
-`micro_step_down` (4 quadros) e `step_down` (6) permanecem ativos e foram aprovados no teste do usuário. Suas faixas são descidas acima de 4 até 16 u e acima de 16 até 32 u. A folha inicial `step_up` de quatro quadros está na opção **Prévia de arte provisória** e pode ser vista nessa opção nas subidas acima de 12 até 32 u. As outras variantes de subida estão em produção.
+`step_up_mid` está ativa acima de 12 até 24 u com oito quadros de `strep_up_mid.png` (1774 × 887 px, grade 4 × 2). `step_up_32` está ativa acima de 24 até 32 u com dez quadros de `step_up_32.png` (1536 × 1024 px, grade 5 × 2). A reprodução liga as poses de contato 005 e 006, respectivamente, ao fim da elevação da cápsula junto à quina. Ambas aguardam o teste do usuário.
+
+`micro_step_down` (4 quadros) e `step_down` (6) foram aprovados no teste do usuário. Suas faixas são descidas acima de 4 até 16 u e acima de 16 até 32 u.
 
 A revisão responde à avaliação do usuário em 32, 33, 42, 63, 64, 65 e 96 u, nas duas escadas, no apoio estreito e sob o teto. A validação inicial da física usou os ciclos de locomoção. O tempo e a posição da cápsula continuam independentes da duração ou dos quadros da arte em teste.
 

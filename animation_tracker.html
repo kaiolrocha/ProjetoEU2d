@@ -1017,16 +1017,18 @@
       "distance": "50 u em 0,310 s a pé no gabarito",
       "feet": "Posterior permanece apoiado até o líder passar pela quina e assentar no topo. Mostrar a transferência antes de recolher a perna posterior.",
       "hands": "Livres, equilibrando a transferência.",
-      "status": "A produzir",
-      "poses": "001 aproximação, 002 flexão, 003 elevação do líder, 004 passagem pela quina, 005 contato no topo, 006 transferência, 007 avanço do posterior, 008 saída."
+      "status": "Em teste",
+      "poses": "001 aproximação, 002 flexão, 003 elevação do líder, 004 passagem pela quina, 005 contato no topo, 006 transferência, 007 avanço do posterior, 008 saída.",
+      "source": "strep_up_mid.png"
     },
     "step_up_32": {
       "height": "Acima de 24 até 32 u · gabarito 32 u",
       "distance": "50 u em 0,337 s a pé · X −38 → −19,45 → −9,50 → +12",
       "feet": "Posterior sustenta embaixo. Líder eleva, passa pela quina e assenta. Separar o início da transferência, a soltura posterior e a recuperação.",
       "hands": "Livres durante todo o movimento.",
-      "status": "A produzir",
-      "poses": "001 aproximação, 002 flexão com o posterior apoiado, 003 elevação inicial do líder, 004 líder passa pela quina, 005 preparação da sola para o topo, 006 contato, 007 transferência, 008 liberação posterior, 009 avanço da segunda perna, 010 saída."
+      "status": "Em teste",
+      "poses": "001 aproximação, 002 flexão com o posterior apoiado, 003 elevação inicial do líder, 004 líder passa pela quina, 005 preparação da sola para o topo, 006 contato, 007 transferência, 008 liberação posterior, 009 avanço da segunda perna, 010 saída.",
+      "source": "step_up_32.png"
     },
     "micro_step_down": {
       "height": ">4–16 u · gabarito 16 u · checar 8 u",
@@ -2168,7 +2170,7 @@ const { families, entries } = JSON.parse(byId('catalog').textContent);
 const valid = new Set(families.flatMap(family => family.groups.flatMap(([, items]) => items.map(([name]) => name))));
 const storageKey = 'projetoeu2d.animationTracker.v1';
 const notes = {
-  terrain: 'Etapa 1: subida baixa em teste, outras duas em produção e duas descidas aprovadas. As medidas vêm da cápsula no jogo.',
+  terrain: 'Etapa 1: três subidas em teste e duas descidas aprovadas. As medidas vêm da cápsula no jogo.',
   ledge: 'Suspensão e transições de borda. Confirme as âncoras no protótipo antes de produzir.',
   combat: 'Chutes pendentes. Avalie a lateralidade com os chutes existentes como referência.',
   review: 'Referências já implementadas. A marcação aqui registra revisão concluída.',

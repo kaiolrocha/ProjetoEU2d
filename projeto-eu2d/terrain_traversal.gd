@@ -3,7 +3,10 @@ extends RefCounted
 const Config := preload("res://terrain_traversal_config.gd")
 const MICRO := &"adjusted_locomotion"
 const LOW_STEP_UP := &"step_up_low"
+const MID_STEP_UP := &"step_up_mid"
+const TOP_STEP_UP := &"step_up_32"
 const LOW_STEP_UP_LIMIT := 12.0
+const MID_STEP_UP_LIMIT := 24.0
 const EDGE := &"edge_drop"
 const CLIMB := &"assisted_climb"
 const HAZARDS := &"terrain_traversal_hazard"
@@ -76,7 +79,9 @@ func classify(height: float) -> StringName:
 		return MICRO
 	if height < 0.0:
 		if size <= config.step_up_limit:
-			return LOW_STEP_UP if size <= LOW_STEP_UP_LIMIT else &"step_up"
+			if size <= LOW_STEP_UP_LIMIT:
+				return LOW_STEP_UP
+			return MID_STEP_UP if size <= MID_STEP_UP_LIMIT else TOP_STEP_UP
 		return &"high_step_up"
 	if size <= config.micro_step_down_limit:
 		return &"micro_step_down"

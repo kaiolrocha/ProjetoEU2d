@@ -161,6 +161,24 @@
 [ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_004.png" id="step_up_low_004"]
 [ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_005.png" id="step_up_low_005"]
 [ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_006.png" id="step_up_low_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_001.png" id="step_up_mid_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_002.png" id="step_up_mid_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_003.png" id="step_up_mid_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_004.png" id="step_up_mid_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_005.png" id="step_up_mid_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_006.png" id="step_up_mid_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_007.png" id="step_up_mid_007"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_mid/step_up_mid_008.png" id="step_up_mid_008"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_001.png" id="step_up_32_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_002.png" id="step_up_32_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_003.png" id="step_up_32_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_004.png" id="step_up_32_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_005.png" id="step_up_32_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_006.png" id="step_up_32_006"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_007.png" id="step_up_32_007"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_008.png" id="step_up_32_008"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_009.png" id="step_up_32_009"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_32/step_up_32_010.png" id="step_up_32_010"]
 
 [sub_resource type="AtlasTexture" id="attack_0"]
 atlas = ExtResource("attack")
@@ -928,5 +946,69 @@ animations = [{
 }],
 "loop": 0,
 "name": &"step_up_low",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_mid_008")
+}],
+"loop": 0,
+"name": &"step_up_mid",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("step_up_32_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_006")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_007")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_008")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_009")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_32_010")
+}],
+"loop": 0,
+"name": &"step_up_32",
 "speed": 16.0
 }]
