@@ -1,6 +1,6 @@
 # ProjetoEU2d — Contexto para geração de animações
 
-**Atualizado em 11/12/2026.** Contexto derivado para gerar e avaliar arte no ChatGPT ou Gemini. Envie este arquivo com `sprite_master.png` e `arte_conceitual.png`. Para um movimento específico, inclua apenas referências aprovadas diretamente relevantes e descreva no prompt o ID, a geometria, os apoios e cada pose solicitada.
+**Revisão documental 1.1 · 11/12/2026.** Diretriz de folhas de origem atualizada nas seções C e G. Contexto derivado para gerar e avaliar arte no ChatGPT ou Gemini. Envie este arquivo com `sprite_master.png` e `arte_conceitual.png`. Para um movimento específico, inclua apenas referências aprovadas diretamente relevantes e descreva no prompt o ID, a geometria, os apoios e cada pose solicitada.
 
 **Fontes e precedência.** `ANIMATION_SPEC.md` rege o contrato de imagem. `ART_DIRECTION_SPEC.md` rege a direção artística geral. `ANIMATION_ERRORS.md` registra as regressões. `TERRAIN_TRAVERSAL_SPEC.md` rege mecânica e percursos. `TERRAIN_TRAVERSAL_CHECKLIST.md` rege as fichas, contagens e aprovações da arte. `ANIMATION_WORKFLOW.md` rege o processo. Em caso de divergência, vale a fonte oficial do assunto. Revise este resumo após alterar uma dessas fontes e confirme estado, escopo e unidades antes de copiar números. Se duas fontes oficiais divergirem, registre a diferença para decisão.
 
@@ -18,7 +18,8 @@ ProjetoEU2d é um metroidvania de ação 2D. O primeiro recorte jogável é Elyn
 ## C. Contrato de imagem
 
 - PNG RGBA final de 512 × 512 px por quadro. Altura neutra nominal de 320 px, do topo em Y = 128 até a linha do chão em Y = 448. Pivô comum (256, 448). Margem mínima de 8 px de alfa zero em todas as bordas. Margem neutra inferior de 64 px. Perspectiva, eixo e proporções iguais em todos os quadros, com flexão e extensão naturais.
-- Produza quadros avulsos ou células iguais e independentes em ordem esquerda–direita, cima–baixo. Confirme resolução e limites de cada célula. Prefira lotes de até quatro poses ou quadros avulsos para extensões longas. Nenhum membro, fragmento ou sombra pode cruzar uma célula.
+- Priorize a sequência completa em uma geração se a resolução, o espaço e a qualidade visual permitirem. Prefira folhas de 4 a 8 quadros. Use 9 a 12 ou mais quando a continuidade anatômica e biomecânica justificar. Use folhas menores ou quadros avulsos para correções pontuais, poses complexas ou problemas de qualidade. A quantidade por folha é flexível.
+- Use células iguais e independentes em ordem esquerda–direita, cima–baixo. Avalie a folha pela qualidade visual, consistência anatômica, resolução individual, margens, transparência e ausência de contaminação. Nenhum membro, fragmento ou sombra pode cruzar uma célula.
 - Fundo com transparência real. Sem cenário, degrau, linha de grade, letras, numeração ou efeitos externos incorporados. Use guias geométricas apenas durante a conferência.
 - Preserve a origem e separe os PNGs finais. Use escala proporcional única por folha e translação referenciada ao pivô. Preserve as diferenças de altura provenientes da pose. Evite recentralizar silhuetas, forçar altura igual ou alinhar toda sola automaticamente em Y = 448.
 - Recorte e revise no tamanho final em fundos claro e escuro. Confira alfa, contorno, margens e integridade da silhueta. Identifique os quadros em ordem com `nome_da_animacao_001.png`, `nome_da_animacao_002.png` e assim por diante.
@@ -119,5 +120,5 @@ Nas candidatas, conferir a elevação sobre as duas faces, o alcance da sola e a
 
 1. Leia o prompt individual e confira referências anexadas, gabarito, apoios, lado anatômico, entrada e saída.
 2. Gere só as poses-chave solicitadas. Confira identidade, silhueta e contatos frente ao mestre e ao gabarito.
-3. Após a aprovação dessas poses, produza intermediários em lotes pequenos. Preserve identidade dos membros, fase e continuidade. Use a duração física como referência para distribuir eventos.
+3. Após a aprovação dessas poses, produza os intermediários seguindo a diretriz de folhas da seção C. Preserve identidade dos membros, fase e continuidade. Use a duração física como referência para distribuir eventos.
 4. Normalize em PNGs sequenciais e confira cada quadro e uma prévia animada. Apresente as imagens para avaliação e indique qualquer pose cuja geometria ou apoio ainda dependa de conferência no jogo.
