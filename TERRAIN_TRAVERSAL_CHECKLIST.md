@@ -2,7 +2,7 @@
 
 [Lista visual em HTML](animation_tracker.html) · [Checklist por quadro](TERRAIN_TRAVERSAL_FRAME_CHECKLIST.md) · [Implementação de Terrain Traversal](TERRAIN_TRAVERSAL_ETAPA_1.md)
 
-São **162 itens**, com **23 na Etapa 1**. A antiga ficha única de subida foi substituída no inventário por três variantes de altura. As duas descidas baixas foram aprovadas no teste em jogo. Os itens dependentes de protótipo, reuso ou decisão artística continuam pendentes.
+São **162 itens**, com **23 na Etapa 1**. A antiga ficha única de subida foi substituída no inventário por três variantes de altura. A primeira, `step_up_low`, está em teste no jogo. As duas descidas baixas foram aprovadas no teste em jogo. Os itens dependentes de protótipo, reuso ou decisão artística continuam pendentes.
 
 **Aprovada** identifica a arte aceita no teste em jogo. **A produzir** inclui as novas variantes de subida, com contagens iniciais para aprovar após testar as poses-chave. **Refazer arte** identifica as referências provisórias ainda em revisão, inclusive as de 42 u. **Folha local** indica uma origem encontrada sem aprovação ou importação final. **Pose local** indica apenas o primeiro quadro encontrado.
 
@@ -41,7 +41,7 @@ Coordenadas de referência do pivô, em u, relativas à superfície inicial. O �
 
 | Animação | Quadros previstos | Altura e geometria | ΔX do pivô | Apoio dos pés | Apoio das mãos | Situação |
 |---|---:|---|---|---|---|---|
-| `step_up_low` | 6 | Acima de 4 até 12 u · gabarito 8 u | 50 u em 0,257 s a pé no gabarito | Posterior sustenta embaixo. Líder faz elevação curta e assenta no topo antes de receber o peso. | Livres, com balanço de caminhada. | A produzir |
+| `step_up_low` | 6 | Acima de 4 até 12 u · gabarito 8 u | 50 u em 0,257 s a pé no gabarito | Posterior sustenta embaixo. Líder faz elevação curta e assenta no topo antes de receber o peso. | Livres, com balanço de caminhada. | Em teste · `step_up_low.png` |
 | `step_up_mid` | 8 | Acima de 12 até 24 u · gabarito 24 u | 50 u em 0,310 s a pé no gabarito | Posterior permanece apoiado até o líder passar pela quina e assentar no topo. Mostrar a transferência antes de recolher a perna posterior. | Livres, equilibrando a transferência. | A produzir |
 | `step_up_32` | 10 | Acima de 24 até 32 u · gabarito 32 u | 50 u em 0,337 s a pé · X −38 → −19,45 → −9,50 → +12 | Posterior sustenta embaixo. Líder eleva, passa pela quina e assenta. Separar o início da transferência, a soltura posterior e a recuperação. | Livres durante todo o movimento. | A produzir |
 | `micro_step_down` | 4 | >4–16 u · gabarito 16 u · checar 8 u | 42,61 u a 8 u · 45,81 u a 16 u | Posterior sustenta em cima · líder assenta embaixo · posterior solta sem salto. | Livres. | Aprovada · `micro_step_down.png` |
@@ -73,7 +73,7 @@ Coordenadas de referência do pivô, em u, relativas à superfície inicial. O �
 | `step_up_mid` | 001 aproximação, 002 flexão, 003 elevação do líder, 004 passagem pela quina, 005 contato no topo, 006 transferência, 007 avanço do posterior, 008 saída. |
 | `step_up_32` | 001 aproximação, 002 flexão com o posterior apoiado, 003 elevação inicial do líder, 004 líder passa pela quina, 005 preparação da sola para o topo, 006 contato, 007 transferência, 008 liberação posterior, 009 avanço da segunda perna, 010 saída. |
 
-O ganho de quadros dá mais resolução às trocas de apoio dentro da duração física medida. Os números são pontos de partida para o teste de poses. Até 4 u vale a locomoção ajustada. Acima de 32 u, o planejamento segue em `high_step_up`. As três novas fichas sucedem a folha única de quatro quadros que roda hoje no jogo.
+O ganho de quadros dá mais resolução às trocas de apoio dentro da duração física medida. Até 4 u vale a locomoção ajustada. De 4 a 12 u, a arte ativa é `step_up_low`, com o limite inferior excluído. Acima de 12 u, o jogo usa a locomoção nas subidas enquanto as outras artes estão em produção. A folha de quatro quadros anterior permanece acessível na prévia de arte provisória.
 
 ### Aterrissagens e quedas controladas
 

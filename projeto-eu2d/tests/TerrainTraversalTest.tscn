@@ -23,7 +23,7 @@ offset_left = -211.0
 offset_top = 8.0
 offset_right = -8.0
 focus_mode = 0
-text = "Prévia dos degraus altos"
+text = "Prévia de arte provisória"
 
 [node name="Navigation" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 2

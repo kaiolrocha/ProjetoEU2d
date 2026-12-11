@@ -4,10 +4,12 @@ const Player := preload("res://player.gd")
 const Terrain := preload("res://terrain_traversal.gd")
 const PlayerScene := preload("res://Player.tscn")
 const Trap := preload("res://spike_trap.tscn")
-const HEIGHTS := [3, 4, 5, 8, 15, 16, 17, 31, 32, 33, 42, 56, 63, 64, 65, 66, 96]
-const UP := [Terrain.MICRO, Terrain.MICRO, &"step_up", &"step_up", &"step_up", &"step_up", &"step_up",
+const HEIGHTS := [3, 4, 5, 8, 11, 12, 13, 15, 16, 17, 31, 32, 33, 42, 56, 63, 64, 65, 66, 96]
+const UP := [Terrain.MICRO, Terrain.MICRO, Terrain.LOW_STEP_UP, Terrain.LOW_STEP_UP,
+	Terrain.LOW_STEP_UP, Terrain.LOW_STEP_UP, &"step_up", &"step_up", &"step_up", &"step_up",
 	&"step_up", &"step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"", &""]
-const DOWN := [Terrain.MICRO, Terrain.MICRO, &"micro_step_down", &"micro_step_down", &"micro_step_down", &"micro_step_down",
+const DOWN := [Terrain.MICRO, Terrain.MICRO, &"micro_step_down", &"micro_step_down",
+	&"micro_step_down", &"micro_step_down", &"micro_step_down", &"micro_step_down", &"micro_step_down",
 	&"step_down", &"step_down", &"step_down", &"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", Terrain.EDGE, Terrain.EDGE]
 const INPUTS := [&"move_left", &"move_right", &"run", &"jump", &"crouch"]
 
@@ -64,7 +66,7 @@ func _cross(height: float, direction: float, running: bool, descending: bool, ex
 			if not techniques.has(step.technique):
 				techniques.append(step.technique)
 			correct_orientation = correct_orientation and _player.sprite.flip_h == (direction < 0.0)
-			var animated := step.technique in [&"step_up", &"micro_step_down", &"step_down"]
+			var animated := step.technique in [Terrain.LOW_STEP_UP, &"micro_step_down", &"step_down"]
 			correct_sprite = correct_sprite and ((_player.sprite.animation == step.technique) == animated)
 			if animated and _player.sprite.frame not in shown_frames:
 				shown_frames.append(_player.sprite.frame)
@@ -86,7 +88,7 @@ func _cross(height: float, direction: float, running: bool, descending: bool, ex
 		_check(_player.position.x * direction < 0.0 and absf(_player.position.y) < 0.25, "bloqueio em %s" % label)
 	_check(airborne_animation == (expected == Terrain.EDGE), "transição aérea em %s" % label)
 	_check(correct_sprite and correct_orientation, "orientação e animação correta em %s" % label)
-	if expected in [&"step_up", &"micro_step_down", &"step_down"]:
+	if expected in [Terrain.LOW_STEP_UP, &"micro_step_down", &"step_down"]:
 		var last_frame := _player.sprite.sprite_frames.get_frame_count(expected) - 1
 		var sorted_frames := shown_frames.duplicate()
 		sorted_frames.sort()

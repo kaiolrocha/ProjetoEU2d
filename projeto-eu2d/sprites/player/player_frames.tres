@@ -155,6 +155,12 @@
 [ext_resource type="Texture2D" path="res://sprites/player/high_step_down/high_step_down_006.png" id="high_step_down_006"]
 [ext_resource type="Texture2D" path="res://sprites/player/high_step_down/high_step_down_007.png" id="high_step_down_007"]
 [ext_resource type="Texture2D" path="res://sprites/player/high_step_down/high_step_down_008.png" id="high_step_down_008"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_001.png" id="step_up_low_001"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_002.png" id="step_up_low_002"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_003.png" id="step_up_low_003"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_004.png" id="step_up_low_004"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_005.png" id="step_up_low_005"]
+[ext_resource type="Texture2D" path="res://sprites/player/step_up_low/step_up_low_006.png" id="step_up_low_006"]
 
 [sub_resource type="AtlasTexture" id="attack_0"]
 atlas = ExtResource("attack")
@@ -899,5 +905,28 @@ animations = [{
 }],
 "loop": 0,
 "name": &"high_step_down",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("step_up_low_001")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_low_002")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_low_003")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_low_004")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_low_005")
+}, {
+"duration": 1.0,
+"texture": ExtResource("step_up_low_006")
+}],
+"loop": 0,
+"name": &"step_up_low",
 "speed": 16.0
 }]

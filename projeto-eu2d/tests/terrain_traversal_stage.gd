@@ -7,7 +7,7 @@ const HUD := preload("res://ui/hud.tscn")
 const Trap := preload("res://spike_trap.tscn")
 const Dummy := preload("res://training_dummy.tscn")
 const Stalker := preload("res://bark_stalker.tscn")
-const HEIGHTS := [4, 8, 16, 24, 32, 42, 56, 65, 80, 96, 112]
+const HEIGHTS := [4, 8, 12, 16, 24, 32, 42, 56, 65, 80, 96, 112]
 const EXTRA := ["Escada regular", "Escada irregular", "Apoio estreito", "Teto baixo",
 	"Obstáculo lateral", "Emenda plana", "One-way", "Vão sem apoio", "Espinhos", "Dummy e Corteceiro", "Pulo agachado"]
 const STATION_WIDTH := 1380.0
@@ -31,7 +31,7 @@ func _ready() -> void:
 	preview.toggled.connect(func(enabled: bool) -> void: player.traversal_config.preview_step_art = enabled)
 	for index in selection.item_count:
 		_build(index)
-	var initial := HEIGHTS.find(32)
+	var initial := HEIGHTS.find(8)
 	selection.select(initial)
 	_place_player(initial, false)
 

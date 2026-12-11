@@ -1008,7 +1008,8 @@
       "distance": "50 u em 0,257 s a pé no gabarito",
       "feet": "Posterior sustenta embaixo. Líder faz elevação curta e assenta no topo antes de receber o peso.",
       "hands": "Livres, com balanço de caminhada.",
-      "status": "A produzir",
+      "status": "Em teste",
+      "source": "step_up_low.png",
       "poses": "001 aproximação, 002 flexão curta, 003 elevação do líder, 004 contato no topo, 005 transferência e liberação posterior, 006 saída."
     },
     "step_up_mid": {
@@ -2167,7 +2168,7 @@ const { families, entries } = JSON.parse(byId('catalog').textContent);
 const valid = new Set(families.flatMap(family => family.groups.flatMap(([, items]) => items.map(([name]) => name))));
 const storageKey = 'projetoeu2d.animationTracker.v1';
 const notes = {
-  terrain: 'Etapa 1: três faixas de subida a produzir e duas descidas aprovadas. As medidas vêm da cápsula no jogo.',
+  terrain: 'Etapa 1: subida baixa em teste, outras duas em produção e duas descidas aprovadas. As medidas vêm da cápsula no jogo.',
   ledge: 'Suspensão e transições de borda. Confirme as âncoras no protótipo antes de produzir.',
   combat: 'Chutes pendentes. Avalie a lateralidade com os chutes existentes como referência.',
   review: 'Referências já implementadas. A marcação aqui registra revisão concluída.',

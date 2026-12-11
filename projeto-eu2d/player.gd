@@ -5,16 +5,16 @@ signal stepped_up(height: float)
 
 const RUN_STATES := ["run_start", "run", "run_stop"]
 const TRAVERSAL_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
-const ACTIVE_STEP_ART := [&"step_up", &"micro_step_down", &"step_down"]
 const TerrainTraversal := preload("res://terrain_traversal.gd")
 const TraversalConfig := preload("res://terrain_traversal_config.gd")
+const ACTIVE_STEP_ART := [TerrainTraversal.LOW_STEP_UP, &"micro_step_down", &"step_down"]
 const NORMALIZED_SPRITE_STATES := [
 	"idle", "walk", "run_start", "run", "run_stop",
 	"jump_start", "jump_rise", "jump_apex", "jump_fall", "land",
 	"crouch_enter", "crouch_idle", "crouch_walk", "crouch_exit",
 	"attack_1", "attack_2", "crouch_attack_1", "crouch_kick_1", "kick_1",
 	"hurt", "death", "death_2",
-	"step_up", "high_step_up", "micro_step_down", "step_down", "high_step_down",
+	"step_up_low", "step_up", "high_step_up", "micro_step_down", "step_down", "high_step_down",
 ]
 const RUN_START_DURATION := 4.0 / 16.0
 const RUN_STOP_DURATION := 4.0 / 8.0
@@ -342,6 +342,13 @@ func _step_traversal(delta: float, direction: float) -> void:
 				var preparation := 2.0 if step.technique == &"step_down" else 1.0
 				if step.elapsed < step.commit_time:
 					frame = preparation * step.elapsed / step.commit_time
+				elif step.technique == TerrainTraversal.LOW_STEP_UP:
+					# Pose 004 is the leading sole's contact as the capsule clears the lip.
+					var contact_time := step.times[-2]
+					if step.elapsed < contact_time:
+						frame = lerpf(preparation, 3.0, inverse_lerp(step.commit_time, contact_time, step.elapsed))
+					else:
+						frame = lerpf(3.0, float(count), inverse_lerp(contact_time, step.duration, step.elapsed))
 				else:
 					frame = lerpf(preparation, float(count), inverse_lerp(step.commit_time, step.duration, step.elapsed))
 			sprite.set_frame_and_progress(mini(count - 1, floori(frame)), fposmod(frame, 1.0))
