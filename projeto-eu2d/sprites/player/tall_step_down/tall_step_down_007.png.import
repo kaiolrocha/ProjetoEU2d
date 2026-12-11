@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl64c26dug2vp"
-path="res://.godot/imported/high_step_up_007.png-471e8ae712e92d58acb1dfcca712e1b6.ctex"
+uid="uid://c2p8uig2onykk"
+path="res://.godot/imported/tall_step_down_007.png-17a51efea9129a38d35770e5bfc41b37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/player/high_step_up/high_step_up_007.png"
-dest_files=["res://.godot/imported/high_step_up_007.png-471e8ae712e92d58acb1dfcca712e1b6.ctex"]
+source_file="res://sprites/player/tall_step_down/tall_step_down_007.png"
+dest_files=["res://.godot/imported/tall_step_down_007.png-17a51efea9129a38d35770e5bfc41b37.ctex"]
 
 [params]
 

@@ -52,12 +52,12 @@ O motor move a cápsula. Desenhe os membros em relação ao pivô físico de cad
 | `step_up_low` | >4–12 u · produzir em 8 u (15,53 px) | 50 u em 0,257 s a 8 u | 6 em teste |
 | `step_up_mid` | >12–24 u · produzir em 24 u (46,60 px) | 50 u em 0,310 s a 24 u | 8 em teste |
 | `step_up_32` | >24–32 u · produzir em 32 u (62,14 px) | 50 u em 0,337 s a 32 u | 10 em teste |
-| `high_step_up` | >32–42 u · gabarito 42 u (81,55 px) | 50 u em 0,371 s a 42 u | Prévia de 8 quadros, refazer |
-| `tall_step_up` | >42–65 u · gabarito 56 u (108,74 px) · validar 63–65 u | 50 u, 0,492 s no ensaio de 65 u | Quatro poses-chave, contagem final em aberto |
+| `high_step_up` | >32–42 u · gabarito 42 u (81,55 px) | 50 u em 0,371 s a 42 u | 6 quadros, em teste |
+| `tall_step_up` | >42–65 u · gabarito 56 u (108,74 px) · validar 63–65 u | 50 u, 0,492 s no ensaio de 65 u | 12 quadros, em teste |
 | `micro_step_down` | >4–16 u · gabarito 16 u · conferir 8 u | 42,61 u a 8 u e 45,81 u a 16 u | 4, aprovada em jogo |
 | `step_down` | >16–32 u · gabarito 32 u | 52,21 u em 0,285 s a 32 u | 6, aprovada em jogo |
-| `high_step_down` | >32–42 u · gabarito 42 u | 53,41 u em 0,318 s a 42 u | Prévia de 8 quadros, refazer |
-| `tall_step_down` | >42–65 u · gabarito 56 u · validar 63–65 u | 53,41 u em 0,496 s a 65 u, com pausa de 0,10 s no topo | A produzir |
+| `high_step_down` | >32–42 u · gabarito 42 u | 53,41 u em 0,318 s a 42 u | 8 quadros, em teste |
+| `tall_step_down` | >42–65 u · gabarito 56 u · validar 63–65 u | 53,41 u em 0,496 s a 65 u, com pausa de 0,10 s no topo | 12 quadros, em teste |
 | `assisted_climb` | >65–96 u · gabarito 96 u (186,41 px) · comando de salto junto à face | 62 u em 0,830 s a 96 u, incluindo 0,12 s de preparo | Poses com mãos propostas |
 
 As divisões high/tall são fichas de arte para a mesma família de degraus altos no motor. A descida a 63/64 u é contínua. Acima de 65 u, ou sem destino alcançável, o motor espera 0,10 s sobre o apoio antes da queda convencional se a direção for mantida. A 42 u, é possível parar na aproximação ao soltar a direção. A escalada é assistida pela cápsula. A futura pose de mãos deve ancorar palmas e soltar após transferência ao joelho ou ao pé superior. As animações de Ledge Grab e as novas reações de aterrissagem continuam em planejamento.

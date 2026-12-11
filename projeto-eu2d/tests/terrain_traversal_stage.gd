@@ -16,7 +16,6 @@ const PLATFORM := Color("4d9b8a")
 
 @onready var selection: OptionButton = $CanvasLayer/Navigation/Station
 @onready var camera: FollowCamera = $Camera2D
-@onready var preview: CheckButton = $CanvasLayer/Preview
 var player: Player
 var hud: CanvasLayer
 
@@ -28,7 +27,6 @@ func _ready() -> void:
 	selection.item_selected.connect(func(index: int) -> void: _place_player(index, false))
 	$CanvasLayer/Navigation/Left.pressed.connect(func() -> void: _place_player(selection.selected, false))
 	$CanvasLayer/Navigation/Right.pressed.connect(func() -> void: _place_player(selection.selected, true))
-	preview.toggled.connect(func(enabled: bool) -> void: player.traversal_config.preview_step_art = enabled)
 	for index in selection.item_count:
 		_build(index)
 	var initial := HEIGHTS.find(8)
@@ -42,7 +40,6 @@ func _place_player(index: int, from_right: bool) -> void:
 		remove_child(hud)
 		hud.queue_free()
 	player = PlayerScene.instantiate()
-	player.traversal_config.preview_step_art = preview.button_pressed
 	player.position = Vector2(index * STATION_WIDTH + (205.0 if from_right else -205.0), 0.0)
 	if index == HEIGHTS.size() + 7 and not from_right:
 		player.position.y = -64.0

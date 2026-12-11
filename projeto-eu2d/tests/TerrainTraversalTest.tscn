@@ -16,15 +16,6 @@ dead_zone_half_size = Vector2(240, 160)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 2
 
-[node name="Preview" type="CheckButton" parent="CanvasLayer"]
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -211.0
-offset_top = 8.0
-offset_right = -8.0
-focus_mode = 0
-text = "Prévia de arte provisória"
-
 [node name="Navigation" type="HBoxContainer" parent="CanvasLayer"]
 anchors_preset = 2
 anchor_top = 1.0

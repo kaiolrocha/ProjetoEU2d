@@ -83,32 +83,30 @@ Em cada revisão, registre tempo ou quadro, posição do pivô, coordenadas das 
 
 ### `high_step_up`
 
-- **Refazer arte · `high_step_up_gemini.png`** · 8 quadros (`high_step_up_001.png` a `high_step_up_008.png`).
+- **Em teste · `high_step_up.png`** · 6 quadros.
 - **Gabarito e faixa** · >32–42 u · referência 42 u · checar 33 u no motor
 - **Percurso** · 50 u a 42 u · X −38 → +12, com elevação maior que em 32 u · 0,371 s a pé em 42 u
 - **Apoios** · Pés. Posterior plantado na preparação · líder toca topo antes do avanço do corpo. Mãos. Livres, equilibram o tronco.
 - **Poses a avaliar** · Elevação acentuada do joelho; apoio do pé; elevação do quadril; saída.
-- A arte de oito quadros está disponível para prévia. A contagem da revisão depende das poses-chave em 42 u.
 
 ### `high_step_down`
 
-- **Refazer arte · `high_step_down_gemini.png`** · 8 quadros (`high_step_down_001.png` a `high_step_down_008.png`).
+- **Em teste · `high_step_down.png`** · 8 quadros.
 - **Gabarito e faixa** · >32–42 u · referência 42 u · checar 33 u no motor
 - **Percurso** · 53,41 u a 42 u · X −19 → +34,41 · 0,318 s a pé em 42 u
 - **Apoios** · Pés. Posterior flexiona no topo · líder alcança o piso inferior e carrega antes da próxima passada. Mãos. Livres.
 - **Poses a avaliar** · Flexão controlada da perna superior; extensão inferior; transferência; saída.
-- A arte de oito quadros está disponível para prévia. A contagem da revisão depende das poses-chave em 42 u.
 
 ### `tall_step_up`
 
-- **A produzir** · contagem após poses-chave.
+- **Em teste · `tall_step_up.png`** · 12 quadros.
 - **Gabarito e faixa** · >42–65 u · preparar 56 u e conferir 63–65 u
 - **Percurso** · 50 u a 56/65 u · a 65 u a cápsula sobe em X −19,45 antes de cruzar · 0,492 s a pé em 65 u
 - **Apoios** · Pés. Posterior carregado embaixo · líder alcança topo · transferência libera posterior. Conferir ANIM-022 em 65 u. Mãos. Livres · separar da escalada.
 
 #### Quatro poses-chave de `tall_step_up` v1.0
 
-Gabarito de 56 u, piso inferior Y = 0, topo Y = −56 u, quina X = 0. A separação das solas na pose de duplo apoio é de 108,74 px. Use a esquerda anatômica como líder e a direita como sustentação inicial neste lote. Mãos livres para equilíbrio. Caminhada a 200 u/s, avanço de 50 u (X −38 → +12), sem loop. A referência de 0,492 s pertence à rota de 65 u. A produção tem quatro poses-chave e o número de quadros finais continua em aberto.
+Gabarito de 56 u, piso inferior Y = 0, topo Y = −56 u, quina X = 0. A separação das solas na pose de duplo apoio é de 108,74 px. Use a esquerda anatômica como líder e a direita como sustentação inicial neste lote. Mãos livres para equilíbrio. Caminhada a 200 u/s, avanço de 50 u (X −38 → +12), sem loop. A referência de 0,492 s pertence à rota de 65 u. O gabarito define quatro poses-chave para conferir na sequência integrada.
 
 1. **001 · Preparação apoiada.** Pé direito plantado e joelho direito fletido. A perna esquerda começa a subir. Inclinar moderadamente o tronco, com cabeça para a direção da passada e braços livres.
 2. **002 · Contato superior.** A sola esquerda vence a quina e assenta no topo. Flexionar quadril e joelho esquerdos, com o direito ainda sustentando no piso inferior. Validar os 108,74 px entre os apoios sem alongar as pernas.
@@ -121,7 +119,7 @@ O pé inferior só cabe até 28,84 u abaixo do pivô com a margem de 8 px. Local
 
 ### `tall_step_down`
 
-- **A produzir** · contagem após poses-chave.
+- **Em teste · `tall_step_down.png`** · 12 quadros.
 - **Gabarito e faixa** · >42–65 u · preparar 56 u e conferir 63–65 u
 - **Percurso** · 53,41 u a 56/65 u · ΔX = 0 na pausa de 0,10 s em 65 u · 0,496 s a pé em 65 u
 - **Apoios** · Pés. Posterior carrega até iniciar descida · líder recebe peso embaixo · posterior solta depois. Mãos. Livres, contrapõem a descida.
@@ -1270,7 +1268,7 @@ Seis quadros no lote inicial. `step_up_keymaster.png` era a referência da pose 
 
 ## Próximos testes
 
-- [ ] Avaliar as três subidas atuais, a prévia dos degraus altos e as saídas em caminhada e corrida, ida e volta. Verificar apoio estreito, escadas, teto baixo e pulo agachado.
+- [ ] Avaliar as subidas e descidas integradas e as saídas em caminhada e corrida, ida e volta. Verificar apoio estreito, escadas, teto baixo e pulo agachado.
 - [ ] P10 · Refinar câmera, acessibilidade, variantes e level design.
 - [ ] P11 · Avaliar expansões ambientais e progressão mediante especificação.
 

@@ -7,15 +7,26 @@ const RUN_STATES := ["run_start", "run", "run_stop"]
 const TRAVERSAL_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
 const TerrainTraversal := preload("res://terrain_traversal.gd")
 const TraversalConfig := preload("res://terrain_traversal_config.gd")
-const STEP_UP_CONTACT_FRAMES := {TerrainTraversal.LOW_STEP_UP: 3.0, TerrainTraversal.MID_STEP_UP: 4.0, TerrainTraversal.TOP_STEP_UP: 5.0}
-const ACTIVE_STEP_ART := [TerrainTraversal.LOW_STEP_UP, TerrainTraversal.MID_STEP_UP, TerrainTraversal.TOP_STEP_UP, &"micro_step_down", &"step_down"]
+const STEP_UP_CONTACT_FRAMES := {
+	TerrainTraversal.LOW_STEP_UP: 3.0, TerrainTraversal.MID_STEP_UP: 4.0, TerrainTraversal.TOP_STEP_UP: 5.0,
+	TerrainTraversal.HIGH_STEP_UP: 3.0, TerrainTraversal.TALL_STEP_UP: 6.0,
+}
+const STEP_PREPARATION_FRAMES := {
+	&"step_down": 2.0, TerrainTraversal.HIGH_STEP_DOWN: 2.0, TerrainTraversal.TALL_STEP_DOWN: 3.0,
+}
+const ACTIVE_STEP_ART := [
+	TerrainTraversal.LOW_STEP_UP, TerrainTraversal.MID_STEP_UP, TerrainTraversal.TOP_STEP_UP,
+	TerrainTraversal.HIGH_STEP_UP, TerrainTraversal.TALL_STEP_UP,
+	&"micro_step_down", &"step_down", TerrainTraversal.HIGH_STEP_DOWN, TerrainTraversal.TALL_STEP_DOWN,
+]
 const NORMALIZED_SPRITE_STATES := [
 	"idle", "walk", "run_start", "run", "run_stop",
 	"jump_start", "jump_rise", "jump_apex", "jump_fall", "land",
 	"crouch_enter", "crouch_idle", "crouch_walk", "crouch_exit",
 	"attack_1", "attack_2", "crouch_attack_1", "crouch_kick_1", "kick_1",
 	"hurt", "death", "death_2",
-	"step_up_low", "step_up_mid", "step_up_32", "step_up", "high_step_up", "micro_step_down", "step_down", "high_step_down",
+	"step_up_low", "step_up_mid", "step_up_32", "step_up", "high_step_up", "tall_step_up",
+	"micro_step_down", "step_down", "high_step_down", "tall_step_down",
 ]
 const RUN_START_DURATION := 4.0 / 16.0
 const RUN_STOP_DURATION := 4.0 / 8.0
@@ -330,31 +341,27 @@ func _step_traversal(delta: float, direction: float) -> void:
 		return
 
 	if valid and not completed:
-		var preview := String(step.technique)
-		var active_art := step.technique in ACTIVE_STEP_ART
-		if (active_art or traversal_config.preview_step_art) and not step.crouched and sprite.sprite_frames.has_animation(preview):
-			_play_state(preview)
+		if step.technique in ACTIVE_STEP_ART and not step.crouched and sprite.sprite_frames.has_animation(step.technique):
+			_play_state(String(step.technique))
 			sprite.pause()
-			var count := sprite.sprite_frames.get_frame_count(preview)
-			var frame := count * step.elapsed / step.duration
-			if active_art:
-				# Keep the preparatory poses on the source support. The remaining
-				# poses follow the capsule's transfer, including when running.
-				var preparation := 2.0 if step.technique == &"step_down" else 1.0
-				if step.elapsed < step.commit_time:
-					frame = preparation * step.elapsed / step.commit_time
-				elif STEP_UP_CONTACT_FRAMES.has(step.technique):
-					# The leading sole reaches the top as the capsule clears the lip.
-					var contact_frame: float = STEP_UP_CONTACT_FRAMES[step.technique]
-					var contact_time := step.times[-2]
-					if step.elapsed < contact_time:
-						frame = lerpf(preparation, contact_frame, inverse_lerp(step.commit_time, contact_time, step.elapsed))
-					else:
-						frame = lerpf(contact_frame, float(count), inverse_lerp(contact_time, step.duration, step.elapsed))
-						if step.duration - step.elapsed <= delta:
-							frame = count - 1
+			var count := sprite.sprite_frames.get_frame_count(step.technique)
+			# Keep preparation on the source support and follow the capsule's transfer.
+			var preparation: float = STEP_PREPARATION_FRAMES.get(step.technique, 1.0)
+			var frame: float
+			if step.elapsed < step.commit_time:
+				frame = preparation * step.elapsed / step.commit_time
+			elif STEP_UP_CONTACT_FRAMES.has(step.technique):
+				# Time the leading sole's contact to the capsule clearing the lip.
+				var contact_frame: float = STEP_UP_CONTACT_FRAMES[step.technique]
+				var contact_time := step.times[-2]
+				if step.elapsed < contact_time:
+					frame = lerpf(preparation, contact_frame, inverse_lerp(step.commit_time, contact_time, step.elapsed))
 				else:
-					frame = lerpf(preparation, float(count), inverse_lerp(step.commit_time, step.duration, step.elapsed))
+					frame = lerpf(contact_frame, float(count), inverse_lerp(contact_time, step.duration, step.elapsed))
+			else:
+				frame = lerpf(preparation, float(count), inverse_lerp(step.commit_time, step.duration, step.elapsed))
+			if step.duration - step.elapsed <= delta:
+				frame = count - 1
 			sprite.set_frame_and_progress(mini(count - 1, floori(frame)), fposmod(frame, 1.0))
 		elif step.technique == TerrainTraversal.CLIMB or (not step.crouched and not step.committed()
 			and absf(global_position.x - start.x) < 0.1):

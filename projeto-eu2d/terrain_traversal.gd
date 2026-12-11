@@ -5,8 +5,13 @@ const MICRO := &"adjusted_locomotion"
 const LOW_STEP_UP := &"step_up_low"
 const MID_STEP_UP := &"step_up_mid"
 const TOP_STEP_UP := &"step_up_32"
+const HIGH_STEP_UP := &"high_step_up"
+const HIGH_STEP_DOWN := &"high_step_down"
+const TALL_STEP_UP := &"tall_step_up"
+const TALL_STEP_DOWN := &"tall_step_down"
 const LOW_STEP_UP_LIMIT := 12.0
 const MID_STEP_UP_LIMIT := 24.0
+const HIGH_STEP_ART_LIMIT := 42.0
 const EDGE := &"edge_drop"
 const CLIMB := &"assisted_climb"
 const HAZARDS := &"terrain_traversal_hazard"
@@ -82,10 +87,12 @@ func classify(height: float) -> StringName:
 			if size <= LOW_STEP_UP_LIMIT:
 				return LOW_STEP_UP
 			return MID_STEP_UP if size <= MID_STEP_UP_LIMIT else TOP_STEP_UP
-		return &"high_step_up"
+		return HIGH_STEP_UP if size <= HIGH_STEP_ART_LIMIT else TALL_STEP_UP
 	if size <= config.micro_step_down_limit:
 		return &"micro_step_down"
-	return &"step_down" if size <= config.step_down_limit else &"high_step_down"
+	if size <= config.step_down_limit:
+		return &"step_down"
+	return HIGH_STEP_DOWN if size <= HIGH_STEP_ART_LIMIT else TALL_STEP_DOWN
 
 func probe(direction: float, speed: float, crouched: bool, climb_pressed := false) -> Step:
 	if not config.enabled or is_zero_approx(direction) or not _body.get_platform_velocity().is_zero_approx():
@@ -165,7 +172,7 @@ func _plan_rise(step: Step, face: Dictionary, ground_y: float, feet_offset: floa
 	if not is_equal_approx(ground_y, step.source.y) or (approach_x - origin.x) * direction < 0.0:
 		approach_x = origin.x
 	var top_y: float = support.position.y - feet_offset
-	var tall := -step.height > 42.0
+	var tall := -step.height > HIGH_STEP_ART_LIMIT
 	var horizontal := speed * (config.tall_speed_ratio if tall else config.shallow_speed_ratio)
 	var vertical := 250.0 if climbing else (460.0 if narrow else clampf(horizontal * 1.55, 275.0, 465.0))
 	step.add_point(Vector2(approach_x, origin.y), speed, vertical)

@@ -4,15 +4,15 @@ const Player := preload("res://player.gd")
 const Terrain := preload("res://terrain_traversal.gd")
 const PlayerScene := preload("res://Player.tscn")
 const Trap := preload("res://spike_trap.tscn")
-const HEIGHTS := [3, 4, 5, 8, 11, 12, 13, 15, 16, 17, 23, 24, 25, 31, 32, 33, 42, 56, 63, 64, 65, 66, 96]
+const HEIGHTS := [3, 4, 5, 8, 11, 12, 13, 15, 16, 17, 23, 24, 25, 31, 32, 33, 42, 43, 56, 63, 64, 65, 66, 96]
 const UP := [Terrain.MICRO, Terrain.MICRO, Terrain.LOW_STEP_UP, Terrain.LOW_STEP_UP,
 	Terrain.LOW_STEP_UP, Terrain.LOW_STEP_UP, Terrain.MID_STEP_UP, Terrain.MID_STEP_UP, Terrain.MID_STEP_UP, Terrain.MID_STEP_UP,
 	Terrain.MID_STEP_UP, Terrain.MID_STEP_UP, Terrain.TOP_STEP_UP, Terrain.TOP_STEP_UP, Terrain.TOP_STEP_UP,
-	&"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"high_step_up", &"", &""]
+	&"high_step_up", &"high_step_up", &"tall_step_up", &"tall_step_up", &"tall_step_up", &"tall_step_up", &"tall_step_up", &"", &""]
 const DOWN := [Terrain.MICRO, Terrain.MICRO, &"micro_step_down", &"micro_step_down",
 	&"micro_step_down", &"micro_step_down", &"micro_step_down", &"micro_step_down", &"micro_step_down",
 	&"step_down", &"step_down", &"step_down", &"step_down", &"step_down", &"step_down",
-	&"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", &"high_step_down", Terrain.EDGE, Terrain.EDGE]
+	&"high_step_down", &"high_step_down", &"tall_step_down", &"tall_step_down", &"tall_step_down", &"tall_step_down", &"tall_step_down", Terrain.EDGE, Terrain.EDGE]
 const INPUTS := [&"move_left", &"move_right", &"run", &"jump", &"crouch"]
 
 var _stage: Node2D
