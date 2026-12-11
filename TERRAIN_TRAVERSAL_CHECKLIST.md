@@ -130,7 +130,8 @@ O pé inferior só cabe até 28,84 u abaixo do pivô com a margem de 8 px. Local
 - **Gabarito físico vigente** · Tampo de 10 u de largura × 32 u de altura.
 - **Percurso** · 81,58 u na soma dos planos, X −38,33 → +1,35 → +43,25 · apoio curto em X 0–10
 - **Apoios** · Pés. Líder no tampo entre X 0 e +10 · encurtar passada · primeiro pé de saída procura chão além do tampo. Mãos. Livres · oscilação pequena.
-- **Protótipo em teste · `narrow_step_over_mid`** · Caminhada, 0 SP adicionais, 10 quadros previstos. Em 32 × 10 u, plano contínuo de 81,58 u em 0,4884 s, com chegada ao topo no marco de 0,2548 s. Testar nos dois sentidos nas estações TR-021 de `TerrainTraversalTest.tscn`. Arte provisória de subida e descida. Revisar contato parcial, transferência, liberação e encaixe no canvas antes da produção.
+- **Poses atuais aceitas para esta etapa · `narrow_step_over_mid`** · Reutiliza as poses de subida e descida. Caminhada, 0 SP adicionais. Em 32 × 10 u, plano contínuo de 81,58 u em 0,4884 s, com chegada ao topo no marco de 0,2548 s. Testar nos dois sentidos nas estações TR-021 de `TerrainTraversalTest.tscn`.
+- **Poses futuras · 10 quadros estimados** · Preparação sobre o pé posterior, contato parcial do líder no tampo, transferência de peso para uma sola, contato do outro pé no piso de saída, liberação do tampo e retomada da caminhada. Conferir os apoios e o encaixe no canvas se a produção for retomada.
 
 ### Estudo de transposição de obstáculos (TR-021)
 
