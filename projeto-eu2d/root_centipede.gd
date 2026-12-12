@@ -39,10 +39,10 @@ const ATTACK_CLEARANCE := [
 ]
 
 @export_group("Movement")
-@export_range(1.0, 500.0, 1.0, "suffix:px/s") var patrol_speed := 24.0
-@export_range(1.0, 500.0, 1.0, "suffix:px/s") var chase_speed := 34.0
-@export_range(1.0, 3000.0, 1.0, "suffix:px/s²") var acceleration := 74.0
-@export_range(1.0, 3000.0, 1.0, "suffix:px/s²") var deceleration := 74.0
+@export_range(1.0, 500.0, 1.0, "suffix:px/s") var patrol_speed := 26.0
+@export_range(1.0, 500.0, 1.0, "suffix:px/s") var chase_speed := 48.0
+@export_range(1.0, 3000.0, 1.0, "suffix:px/s²") var acceleration := 96.0
+@export_range(1.0, 3000.0, 1.0, "suffix:px/s²") var deceleration := 96.0
 @export_range(0.0, 10.0, 0.05, "suffix:s") var idle_duration := 0.75
 @export var start_facing_left := false
 
@@ -527,8 +527,10 @@ func _set_state(next: State) -> void:
 	if state == next or state == State.DEATH_IDLE or (state == State.DEATH and next != State.DEATH_IDLE):
 		return
 	var keep_phase := (state == State.CRAWL or state == State.CRAWL_FAST) and (next == State.CRAWL or next == State.CRAWL_FAST)
-	var previous_frame := sprite.frame
-	var previous_progress := sprite.frame_progress
+	var phase := 0.0
+	if keep_phase:
+		var previous_count := sprite.sprite_frames.get_frame_count(ANIMATIONS[state])
+		phase = fposmod((sprite.frame + sprite.frame_progress) / previous_count, 1.0)
 	previous_state = state
 	state = next
 	_animation_finished = false
@@ -547,7 +549,9 @@ func _set_state(next: State) -> void:
 		_hit_targets.clear()
 		sprite.pause()
 	if keep_phase:
-		sprite.set_frame_and_progress(previous_frame, previous_progress)
+		var frame_in_cycle := phase * sprite.sprite_frames.get_frame_count(animation)
+		var frame := floori(frame_in_cycle)
+		sprite.set_frame_and_progress(frame, frame_in_cycle - frame)
 	_sync_head()
 
 

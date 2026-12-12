@@ -18,6 +18,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _test_assets_and_patrol()
+	await _test_cycle_phase()
 	await _test_tunnel_and_wall()
 	await _test_edge()
 	await _test_small_drop()
@@ -33,13 +34,12 @@ func _test_assets_and_patrol() -> void:
 	var enemy := _spawn_enemy(Vector2.ZERO)
 	var library := enemy.sprite.sprite_frames
 	var expected := {&"idle": [8, 8, true], &"crawl_start": [6, 12, false],
-		&"crawl": [24, 24, true], &"crawl_fast": [24, 32, true], &"crawl_stop": [6, 12, false],
+		&"crawl": [32, 24, true], &"crawl_fast": [24, 40, true], &"crawl_stop": [6, 12, false],
 		&"turn": [12, 16, false], &"attack_telegraph": [12, 16, false],
 		&"attack_bite": [16, 32, false], &"attack_recovery": [12, 16, false],
 		&"hurt": [6, 20, false], &"death": [24, 16, false], &"death_idle": [4, 4, false]}
 	_check(library.get_animation_names().size() == expected.size(), "twelve clips")
 	var pages := {}
-	var locomotion_atlas: Texture2D
 	var clip_index := 0
 	for animation: StringName in expected:
 		var settings: Array = expected[animation]
@@ -48,13 +48,9 @@ func _test_assets_and_patrol() -> void:
 			and library.get_animation_loop(animation) == settings[2], "timing for " + animation)
 		for index in library.get_frame_count(animation):
 			var frame := library.get_frame_texture(animation, index) as AtlasTexture
-			var expected_height := 144 if clip_index < 5 else 224
+			var expected_height := 176 if animation == &"crawl_fast" else (144 if clip_index < 5 else 224)
 			_check(frame != null and frame.get_size() == Vector2(480, expected_height) and frame.filter_clip,
 				"atlas canvas and halo")
-			if locomotion_atlas == null:
-				locomotion_atlas = frame.atlas
-			if clip_index < 5:
-				_check(frame.atlas == locomotion_atlas, "locomotion retains its original texture page")
 			pages[frame.atlas] = true
 		clip_index += 1
 	for page: Texture2D in pages:
@@ -83,6 +79,34 @@ func _test_assets_and_patrol() -> void:
 		"patrol completes start and stop before next start")
 	_check(flipped_from_idle and starts_from_idle, "flip occurs once at the end of the turn")
 	_check(max_x > 90.0 and max_x <= 110.0 and continuous, "patrol stays within its limit with continuous movement")
+	await _cleanup()
+
+
+func _test_cycle_phase() -> void:
+	_setup()
+	var enemy := _spawn_enemy(Vector2.ZERO)
+	enemy.set_physics_process(false)
+	enemy._set_state(State.CRAWL)
+	enemy.sprite.set_frame_and_progress(31, 0.5)
+	enemy._set_state(State.CRAWL_FAST)
+	_check(enemy.sprite.frame == 23 and is_equal_approx(enemy.sprite.frame_progress, 0.625),
+		"32-to-24 preserves cycle phase near the end")
+	_check(enemy.sprite.offset.y == -56.0, "taller fast canvas retains the ground pivot")
+	enemy._set_state(State.CRAWL)
+	_check(enemy.sprite.frame == 31 and is_equal_approx(enemy.sprite.frame_progress, 0.5),
+		"24-to-32 restores the same fractional phase")
+	_check(enemy.sprite.offset.y == -40.0, "normal canvas retains the ground pivot")
+
+	for clip: int in [State.CRAWL, State.CRAWL_FAST]:
+		enemy._set_state(clip)
+		var count := enemy.sprite.sprite_frames.get_frame_count(enemy.sprite.animation)
+		enemy.sprite.set_frame_and_progress(count - 1, 0.95)
+		await _ticks(6)
+		_check(enemy.sprite.is_playing() and enemy.sprite.frame < 5, "loop wraps into its first poses")
+
+	enemy._set_state(State.CRAWL_STOP)
+	_check(enemy.sprite.frame == 0 and enemy.sprite.offset.y == -40.0,
+		"exit from the taller loop starts the original stop at its ground pivot")
 	await _cleanup()
 
 
@@ -141,6 +165,8 @@ func _test_chase() -> void:
 	_setup()
 	_solid(Rect2(-1300, 0, 2600, 64))
 	var enemy := _spawn_enemy(Vector2.ZERO, 180.0, 950.0)
+	enemy.detection_range = 400.0
+	enemy.lose_target_range = 480.0
 	enemy.cooldown_remaining = 60.0
 	enemy.approach_distance = 228.0
 	var player := PLAYER_SCENE.instantiate() as Player
@@ -152,10 +178,11 @@ func _test_chase() -> void:
 	player.position = Vector2(enemy.position.x + 385.0, 0)
 	var phase_kept := false
 	for i in 20:
-		var previous_frame := enemy.sprite.frame
+		var previous_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 32.0
 		await physics_frame
 		if enemy.state == State.CRAWL_FAST:
-			phase_kept = posmod(enemy.sprite.frame - previous_frame, 24) <= 2
+			var fast_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 24.0
+			phase_kept = absf(wrapf(fast_phase - previous_phase, -0.5, 0.5)) < 0.08
 			break
 	_check(phase_kept, "enters fast crawl without restarting the cycle")
 
