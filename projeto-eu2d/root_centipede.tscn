@@ -9,7 +9,13 @@
 size = Vector2(272, 58)
 
 [sub_resource type="RectangleShape2D" id="hurt_shape"]
-size = Vector2(286, 56)
+size = Vector2(286, 60)
+
+[sub_resource type="CircleShape2D" id="head_shape"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="bite_shape"]
+size = Vector2(44, 42)
 
 [sub_resource type="CircleShape2D" id="detection"]
 resource_local_to_scene = true
@@ -37,14 +43,26 @@ script = ExtResource("health")
 [node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
 collision_layer = 2
 collision_mask = 0
-monitorable = false
 monitoring = false
 script = ExtResource("hurtbox")
 health = NodePath("../Health")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -36)
+[node name="Torso" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -39)
 shape = SubResource("hurt_shape")
+
+[node name="Head" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(133, -55)
+shape = SubResource("head_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("bite_shape")
 disabled = true
 
 [node name="DetectionArea" type="Area2D" parent="."]
@@ -67,6 +85,6 @@ target_position = Vector2(0, 34)
 visible = false
 z_index = 5
 offset_left = -145.0
-offset_top = -155.0
+offset_top = -318.0
 mouse_filter = 2
 theme_override_constants/outline_size = 4

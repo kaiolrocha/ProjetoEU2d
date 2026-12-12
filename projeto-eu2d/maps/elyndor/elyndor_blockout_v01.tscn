@@ -539,7 +539,9 @@ z_index = 2
 position = Vector2(2624, 64)
 
 [node name="RootCentipede" parent="Enemies" instance=ExtResource("root_centipede")]
-position = Vector2(2944, 64)
+position = Vector2(3358, 64)
+patrol_range = 72.0
+territory_radius = 96.0
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(320, 0)

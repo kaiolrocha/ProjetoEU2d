@@ -1000,6 +1000,70 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "root_centipede",
+      "title": "Lacraia-das-Raízes",
+      "groups": [
+        [
+          "Etapa 1 · Locomoção terrestre",
+          [
+            [
+              "root_centipede/idle",
+              8
+            ],
+            [
+              "root_centipede/crawl_start",
+              6
+            ],
+            [
+              "root_centipede/crawl",
+              24
+            ],
+            [
+              "root_centipede/crawl_fast",
+              24
+            ],
+            [
+              "root_centipede/crawl_stop",
+              6
+            ]
+          ]
+        ],
+        [
+          "Etapa 2 · Combate, dano e morte",
+          [
+            [
+              "root_centipede/turn",
+              12
+            ],
+            [
+              "root_centipede/attack_telegraph",
+              12
+            ],
+            [
+              "root_centipede/attack_bite",
+              16
+            ],
+            [
+              "root_centipede/attack_recovery",
+              12
+            ],
+            [
+              "root_centipede/hurt",
+              6
+            ],
+            [
+              "root_centipede/death",
+              24
+            ],
+            [
+              "root_centipede/death_idle",
+              4
+            ]
+          ]
+        ]
+      ]
     }
   ],
   "entries": {
@@ -2162,6 +2226,90 @@
       "feet": "Um pé pivota, outro muda de posição antes de carregar.",
       "hands": "Livres, equilibram.",
       "status": "Ideia"
+    },
+    "root_centipede/idle": {
+      "height": "Origem nos apoios",
+      "distance": "8 FPS",
+      "feet": "Apoios em repouso.",
+      "source": "projeto-eu2d/sprites/lacraia/idle.png",
+      "status": "Em teste"
+    },
+    "root_centipede/crawl_start": {
+      "height": "Origem nos apoios",
+      "distance": "12 FPS",
+      "feet": "Aceleração com apoio no solo.",
+      "source": "projeto-eu2d/sprites/lacraia/craw_start.png",
+      "status": "Em teste"
+    },
+    "root_centipede/crawl": {
+      "height": "Origem nos apoios",
+      "distance": "24 FPS",
+      "feet": "Ciclo de patrulha.",
+      "source": "projeto-eu2d/sprites/lacraia/craw.png",
+      "status": "Em teste"
+    },
+    "root_centipede/crawl_fast": {
+      "height": "Origem nos apoios",
+      "distance": "32 FPS",
+      "feet": "Ciclo de perseguição, com fase compartilhada.",
+      "source": "projeto-eu2d/sprites/lacraia/craw_fast.png",
+      "status": "Em teste"
+    },
+    "root_centipede/crawl_stop": {
+      "height": "Origem nos apoios",
+      "distance": "12 FPS",
+      "feet": "Frenagem até repouso.",
+      "source": "projeto-eu2d/sprites/lacraia/craw_stop.png",
+      "status": "Em teste"
+    },
+    "root_centipede/turn": {
+      "height": "Origem nos apoios",
+      "distance": "16 FPS",
+      "feet": "Giro com tronco curvado e mudança de direção na conclusão.",
+      "source": "projeto-eu2d/sprites/lacraia/turn.png",
+      "status": "Em teste"
+    },
+    "root_centipede/attack_telegraph": {
+      "height": "Origem nos apoios",
+      "distance": "16 FPS",
+      "feet": "Eleva a parte anterior durante 0,75 s.",
+      "source": "projeto-eu2d/sprites/lacraia/attack_telegraph.png",
+      "status": "Em teste"
+    },
+    "root_centipede/attack_bite": {
+      "height": "Origem nos apoios",
+      "distance": "32 FPS",
+      "feet": "Forcípulas ativas nos quadros 06–08.",
+      "source": "projeto-eu2d/sprites/lacraia/attack_bite.png",
+      "status": "Em teste"
+    },
+    "root_centipede/attack_recovery": {
+      "height": "Origem nos apoios",
+      "distance": "16 FPS",
+      "feet": "Recolhe a parte dianteira durante 0,75 s.",
+      "source": "projeto-eu2d/sprites/lacraia/attack_recovery.png",
+      "status": "Em teste"
+    },
+    "root_centipede/hurt": {
+      "height": "Origem nos apoios",
+      "distance": "20 FPS",
+      "feet": "Reação com recuo físico. O quadro 02 destaca o impacto.",
+      "source": "projeto-eu2d/sprites/lacraia/hurt.png",
+      "status": "Em teste"
+    },
+    "root_centipede/death": {
+      "height": "Origem nos apoios",
+      "distance": "16 FPS",
+      "feet": "Colapso completo na direção atual.",
+      "source": "projeto-eu2d/sprites/lacraia/death.png",
+      "status": "Em teste"
+    },
+    "root_centipede/death_idle": {
+      "height": "Origem nos apoios",
+      "distance": "4 FPS",
+      "feet": "Sequência única seguida de retenção da última pose.",
+      "source": "projeto-eu2d/sprites/lacraia/death_idle.png",
+      "status": "Em teste"
     }
   }
 }</script>
@@ -2178,6 +2326,7 @@ const notes = {
   combat: 'Chutes pendentes. Avalie a lateralidade com os chutes existentes como referência.',
   review: 'Referências já implementadas. A marcação aqui registra revisão concluída.',
   optional: 'Propostas fora do inventário principal, com produção condicionada à aprovação.',
+  root_centipede: 'Doze animações em jogo. A aprovação visual em movimento fica em aberto.',
   ideas: 'Ideias do arquivo de movimentos possíveis, ainda sem protótipo ou contagem de quadros.'
 };
 let completed = new Set();
@@ -2237,8 +2386,10 @@ function buildRow(name, frames) {
 
   const fields = element('dl');
   const items = info ? [
-    ['Pés', info.feet], ['Mãos', info.hands],
-    ['Quadros previstos', frames || 'Após poses-chave'], ['Origem local', info.source || '—']
+    [name.startsWith('root_centipede/') ? 'Pose e apoios' : 'Pés', info.feet],
+    ...(info.hands ? [['Mãos', info.hands]] : []),
+    [name.startsWith('root_centipede/') ? 'Quadros importados' : 'Quadros previstos', frames || 'Após poses-chave'],
+    ['Origem local', info.source || '—']
   ] : [['Quadros', frames]];
   items.forEach(([label, value]) => {
     const field = element('div');

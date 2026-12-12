@@ -33,9 +33,14 @@ func _test_assets_and_patrol() -> void:
 	var enemy := _spawn_enemy(Vector2.ZERO)
 	var library := enemy.sprite.sprite_frames
 	var expected := {&"idle": [8, 8, true], &"crawl_start": [6, 12, false],
-		&"crawl": [24, 24, true], &"crawl_fast": [24, 32, true], &"crawl_stop": [6, 12, false]}
-	_check(library.get_animation_names().size() == expected.size(), "five clips")
+		&"crawl": [24, 24, true], &"crawl_fast": [24, 32, true], &"crawl_stop": [6, 12, false],
+		&"turn": [12, 16, false], &"attack_telegraph": [12, 16, false],
+		&"attack_bite": [16, 32, false], &"attack_recovery": [12, 16, false],
+		&"hurt": [6, 20, false], &"death": [24, 16, false], &"death_idle": [4, 4, false]}
+	_check(library.get_animation_names().size() == expected.size(), "twelve clips")
 	var pages := {}
+	var locomotion_atlas: Texture2D
+	var clip_index := 0
 	for animation: StringName in expected:
 		var settings: Array = expected[animation]
 		_check(library.get_frame_count(animation) == settings[0]
@@ -43,18 +48,25 @@ func _test_assets_and_patrol() -> void:
 			and library.get_animation_loop(animation) == settings[2], "timing for " + animation)
 		for index in library.get_frame_count(animation):
 			var frame := library.get_frame_texture(animation, index) as AtlasTexture
-			_check(frame != null and frame.get_size() == Vector2(480, 144) and frame.filter_clip,
+			var expected_height := 144 if clip_index < 5 else 224
+			_check(frame != null and frame.get_size() == Vector2(480, expected_height) and frame.filter_clip,
 				"atlas canvas and halo")
+			if locomotion_atlas == null:
+				locomotion_atlas = frame.atlas
+			if clip_index < 5:
+				_check(frame.atlas == locomotion_atlas, "locomotion retains its original texture page")
 			pages[frame.atlas] = true
-	_check(pages.size() == 1, "all clips share one texture page")
-	_check(not enemy.get_node("Hurtbox").monitorable and not enemy.debug_label.visible,
-		"inactive hurtbox and hidden debug")
+		clip_index += 1
+	for page: Texture2D in pages:
+		_check(maxf(page.get_width(), page.get_height()) <= 2048, "each atlas fits the texture limit")
+	_check(enemy.hurtbox.monitorable and enemy.attack_shape.disabled and not enemy.debug_label.visible,
+		"active hurtbox, inactive attack shape and hidden debug")
 	var states: Array[int] = [State.IDLE]
 	var max_x := 0.0
 	var flipped_from_idle := false
 	var continuous := true
 	var starts_from_idle := true
-	for i in 475:
+	for i in 535:
 		var previous_facing := enemy.facing
 		var previous_state := enemy.state
 		var previous_x := enemy.position.x
@@ -62,14 +74,14 @@ func _test_assets_and_patrol() -> void:
 		if enemy.state != states.back():
 			states.append(enemy.state)
 		if previous_facing != enemy.facing:
-			flipped_from_idle = previous_state == State.IDLE and enemy.state == State.CRAWL_START and enemy.sprite.flip_h
+			flipped_from_idle = previous_state == State.TURN and enemy.state == State.IDLE and enemy.sprite.flip_h
 		if enemy.state == State.CRAWL_START and previous_state != State.CRAWL_START:
 			starts_from_idle = starts_from_idle and previous_state == State.IDLE
 		continuous = continuous and absf(enemy.position.x - previous_x) < 2.0
 		max_x = maxf(max_x, enemy.position.x)
-	_check(states.slice(0, 6) == [State.IDLE, State.CRAWL_START, State.CRAWL, State.CRAWL_STOP, State.IDLE, State.CRAWL_START],
+	_check(states.slice(0, 7) == [State.IDLE, State.CRAWL_START, State.CRAWL, State.CRAWL_STOP, State.TURN, State.IDLE, State.CRAWL_START],
 		"patrol completes start and stop before next start")
-	_check(flipped_from_idle and starts_from_idle, "flip occurs at the end of idle")
+	_check(flipped_from_idle and starts_from_idle, "flip occurs once at the end of the turn")
 	_check(max_x > 90.0 and max_x <= 110.0 and continuous, "patrol stays within its limit with continuous movement")
 	await _cleanup()
 
@@ -129,6 +141,8 @@ func _test_chase() -> void:
 	_setup()
 	_solid(Rect2(-1300, 0, 2600, 64))
 	var enemy := _spawn_enemy(Vector2.ZERO, 180.0, 950.0)
+	enemy.cooldown_remaining = 60.0
+	enemy.approach_distance = 228.0
 	var player := PLAYER_SCENE.instantiate() as Player
 	player.position = Vector2(1200, 0)
 	_stage.add_child(player)
@@ -159,7 +173,7 @@ func _test_chase() -> void:
 	_check(is_equal_approx(stopped_x, enemy.position.x), "proximity deadband prevents movement chatter")
 	_check(player.health.current_hp == player.health.max_hp, "no contact damage")
 	player.position = Vector2(-1200, 0)
-	await _ticks(260)
+	await _ticks(310)
 	_check(not is_instance_valid(enemy._target) and enemy.facing < 0.0,
 		"loses the player and returns to its patrol direction")
 	player.position = Vector2(enemy.position.x - 300.0, -160.0)
@@ -177,8 +191,9 @@ func _test_elyndor() -> void:
 	print("Elyndor load and instantiate (headless ms): ", (Time.get_ticks_usec() - start) / 1000.0)
 	_stage.add_child(enemy)
 	var centipede := enemy.get_node("Enemies/RootCentipede") as Centipede
+	var home_x := centipede.position.x
 	await _ticks(80)
-	_check(centipede != null and centipede.position.x > 2944.0 and centipede.is_on_floor(),
+	_check(centipede != null and centipede.position.x > home_x and centipede.is_on_floor(),
 		"Elyndor instance patrols the lower route")
 	await _cleanup()
 
