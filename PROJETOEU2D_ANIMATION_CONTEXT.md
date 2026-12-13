@@ -1,6 +1,8 @@
 # ProjetoEU2d — Contexto para geração de animações
 
-**Revisão documental 1.1 · 11/12/2026.** Diretriz de folhas de origem atualizada nas seções C e G. Contexto derivado para gerar e avaliar arte no ChatGPT ou Gemini. Envie este arquivo com `sprite_master.png` e `arte_conceitual.png`. Para um movimento específico, inclua apenas referências aprovadas diretamente relevantes e descreva no prompt o ID, a geometria, os apoios e cada pose solicitada.
+**Revisão documental 1.2 · 12/12/2026.** Contexto derivado para gerar e avaliar arte no ChatGPT ou Gemini. Envie este arquivo com `sprite_master.png` e `arte_conceitual.png`. Para um movimento específico, inclua apenas referências aprovadas diretamente relevantes e descreva no prompt o ID, a geometria, os apoios e cada pose solicitada.
+
+**Produção pausada desde 12/12/2026.** Use o contexto para revisar arte existente e orientar correções pontuais quando uma animação bloquear outra frente. Na retomada, consultar o estado da família em `STATUS.md` e, para lotes grandes, a seção 15 de `ANIMATION_WORKFLOW.md` sobre o piloto híbrido 3D → 2D. O fluxo abaixo documenta o método quadro a quadro, disponível para animações pontuais, efeitos e criaturas.
 
 **Fontes e precedência.** `ANIMATION_SPEC.md` rege o contrato de imagem. `ART_DIRECTION_SPEC.md` rege a direção artística geral. `ANIMATION_ERRORS.md` registra as regressões. `TERRAIN_TRAVERSAL_SPEC.md` rege mecânica e percursos. `TERRAIN_TRAVERSAL_CHECKLIST.md` rege as fichas, contagens e aprovações da arte. `ANIMATION_WORKFLOW.md` rege o processo. Em caso de divergência, vale a fonte oficial do assunto. Revise este resumo após alterar uma dessas fontes e confirme estado, escopo e unidades antes de copiar números. Se duas fontes oficiais divergirem, registre a diferença para decisão.
 

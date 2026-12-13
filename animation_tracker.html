@@ -67,9 +67,11 @@
 <body>
 <main>
   <h1>Checklist de animações</h1>
-  <p class="muted">ProjetoEU2d · Comece pela Etapa 1 e abra cada movimento para conferir os apoios.</p>
+  <p><strong>Produção de novas animações pausada desde 12/12/2026.</strong> As situações abaixo indicam a etapa alcançada por cada sequência. Testes dos clipes existentes e correções pontuais necessárias a outras frentes podem continuar.</p>
+  <p class="muted">Na retomada de lotes grandes, a primeira avaliação será um piloto 3D para produzir sprites 2D. A adoção depende de aprovação explícita do usuário. O status e o plano completo estão em <code>STATUS.md</code> e <code>ANIMATION_WORKFLOW.md</code> no workspace local.</p>
   <div class="links">
     <a href="TERRAIN_TRAVERSAL_CHECKLIST.md">Checklist técnico e fichas de quadros</a>
+    <a href="PROJETOEU2D_ANIMATION_CONTEXT.md">Contexto artístico</a>
   </div>
   <div class="filters">
     <label>Família <select id="family"></select></label>
@@ -2321,12 +2323,12 @@ const { families, entries } = JSON.parse(byId('catalog').textContent);
 const valid = new Set(families.flatMap(family => family.groups.flatMap(([, items]) => items.map(([name]) => name))));
 const storageKey = 'projetoeu2d.animationTracker.v1';
 const notes = {
-  terrain: 'Etapa 1: três subidas em teste e duas descidas aprovadas. As medidas vêm da cápsula no jogo.',
-  ledge: 'Suspensão e transições de borda. Confirme as âncoras no protótipo antes de produzir.',
-  combat: 'Chutes pendentes. Avalie a lateralidade com os chutes existentes como referência.',
-  review: 'Referências já implementadas. A marcação aqui registra revisão concluída.',
+  terrain: 'Duas descidas aprovadas. As três subidas básicas constam em teste no catálogo publicado e têm aprovação com ressalvas anotada no checklist local. Os degraus elevados aguardam revisão em jogo e as folhas de aterrissagem ainda são locais.',
+  ledge: 'Pose local de ledge_idle aguardando revisão. As demais sequências aguardam medição de âncoras e contatos no protótipo.',
+  combat: 'Os dois chutes de direita ficaram no planejamento, com alcance e apoios a medir.',
+  review: 'Referências já implementadas para revisão em jogo. A marcação manual registra a revisão neste navegador.',
   optional: 'Propostas fora do inventário principal, com produção condicionada à aprovação.',
-  root_centipede: 'Onze animações em jogo. A perseguição usa o ciclo crawl.',
+  root_centipede: 'Onze animações em jogo, com avaliação em movimento pendente. A perseguição usa crawl. As duas folhas de crawl_fast são referências locais.',
   ideas: 'Ideias do arquivo de movimentos possíveis, ainda sem protótipo ou contagem de quadros.'
 };
 let completed = new Set();
