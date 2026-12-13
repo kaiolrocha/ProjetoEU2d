@@ -34,7 +34,7 @@ func _test_assets_and_patrol() -> void:
 	var enemy := _spawn_enemy(Vector2.ZERO)
 	var library := enemy.sprite.sprite_frames
 	var expected := {&"idle": [8, 8, true], &"crawl_start": [6, 12, false],
-		&"crawl": [32, 24, true], &"crawl_fast": [24, 40, true], &"crawl_stop": [6, 12, false],
+		&"crawl": [32, 24, true], &"crawl_fast": [48, 40, true], &"crawl_stop": [6, 12, false],
 		&"turn": [12, 16, false], &"attack_telegraph": [12, 16, false],
 		&"attack_bite": [16, 32, false], &"attack_recovery": [12, 16, false],
 		&"hurt": [6, 20, false], &"death": [24, 16, false], &"death_idle": [4, 4, false]}
@@ -89,13 +89,22 @@ func _test_cycle_phase() -> void:
 	enemy._set_state(State.CRAWL)
 	enemy.sprite.set_frame_and_progress(31, 0.5)
 	enemy._set_state(State.CRAWL_FAST)
-	_check(enemy.sprite.frame == 23 and is_equal_approx(enemy.sprite.frame_progress, 0.625),
-		"32-to-24 preserves cycle phase near the end")
+	_check(enemy.sprite.frame == 47 and is_equal_approx(enemy.sprite.frame_progress, 0.25),
+		"32-to-48 preserves cycle phase near the end")
 	_check(enemy.sprite.offset.y == -56.0, "taller fast canvas retains the ground pivot")
 	enemy._set_state(State.CRAWL)
 	_check(enemy.sprite.frame == 31 and is_equal_approx(enemy.sprite.frame_progress, 0.5),
-		"24-to-32 restores the same fractional phase")
+		"48-to-32 restores the same fractional phase")
 	_check(enemy.sprite.offset.y == -40.0, "normal canvas retains the ground pivot")
+
+	enemy.sprite.set_frame_and_progress(16, 0.0)
+	enemy._set_state(State.CRAWL_FAST)
+	_check(enemy.sprite.frame == 24 and is_zero_approx(enemy.sprite.frame_progress),
+		"mid-cycle phase lands on the first pose of part two")
+	enemy.sprite.set_frame_and_progress(23, 0.95)
+	await _ticks(3)
+	_check(enemy.sprite.frame >= 24 and enemy.sprite.frame < 28,
+		"fast crawl crosses the sheet boundary without restarting")
 
 	for clip: int in [State.CRAWL, State.CRAWL_FAST]:
 		enemy._set_state(clip)
@@ -181,7 +190,7 @@ func _test_chase() -> void:
 		var previous_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 32.0
 		await physics_frame
 		if enemy.state == State.CRAWL_FAST:
-			var fast_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 24.0
+			var fast_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 48.0
 			phase_kept = absf(wrapf(fast_phase - previous_phase, -0.5, 0.5)) < 0.08
 			break
 	_check(phase_kept, "enters fast crawl without restarting the cycle")
