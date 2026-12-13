@@ -5,8 +5,8 @@ signal stepped_up(height: float)
 
 const RUN_STATES := ["run_start", "run", "run_stop"]
 const TRAVERSAL_STATES := ["idle", "walk", "run_start", "run", "run_stop"]
-const TerrainTraversal := preload("res://terrain_traversal.gd")
-const TraversalConfig := preload("res://terrain_traversal_config.gd")
+const TerrainTraversal := preload("res://player/terrain_traversal.gd")
+const TraversalConfig := preload("res://player/terrain_traversal_config.gd")
 const STEP_UP_CONTACT_FRAMES := {
 	TerrainTraversal.LOW_STEP_UP: 3.0, TerrainTraversal.MID_STEP_UP: 4.0, TerrainTraversal.TOP_STEP_UP: 5.0,
 	TerrainTraversal.HIGH_STEP_UP: 3.0, TerrainTraversal.TALL_STEP_UP: 6.0,

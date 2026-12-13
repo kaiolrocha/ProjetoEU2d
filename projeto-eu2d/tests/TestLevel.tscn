@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dpxrw1rtrd25i"]
 
-[ext_resource type="PackedScene" path="res://training_dummy.tscn" id="dummy"]
+[ext_resource type="PackedScene" path="res://tests/training_dummy.tscn" id="dummy"]
 [ext_resource type="Script" uid="uid://dygupfvcvsrm3" path="res://display/follow_camera.gd" id="follow_camera"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
-[ext_resource type="PackedScene" uid="uid://da4gy6wabryii" path="res://Player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://spike_trap.tscn" id="spike_trap"]
-[ext_resource type="PackedScene" path="res://tree_enemy.tscn" id="tree_enemy"]
-[ext_resource type="PackedScene" path="res://bark_stalker.tscn" id="bark_stalker"]
+[ext_resource type="PackedScene" uid="uid://da4gy6wabryii" path="res://player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://hazards/spike_trap.tscn" id="spike_trap"]
+[ext_resource type="PackedScene" path="res://enemies/tree_enemy.tscn" id="tree_enemy"]
+[ext_resource type="PackedScene" path="res://enemies/bark_stalker.tscn" id="bark_stalker"]
 
 [sub_resource type="RectangleShape2D" id="ground"]
 size = Vector2(2400, 80)

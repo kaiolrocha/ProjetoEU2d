@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://da4gy6wabryii"]
 
 [ext_resource type="SpriteFrames" uid="uid://bwx5dpdcfyi4" path="res://sprites/player/player_frames.tres" id="frames"]
-[ext_resource type="Script" uid="uid://dxrtwpep3k3ur" path="res://player.gd" id="script"]
+[ext_resource type="Script" uid="uid://dxrtwpep3k3ur" path="res://player/player.gd" id="script"]
 [ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
-[ext_resource type="Script" path="res://player_stamina.gd" id="stamina"]
+[ext_resource type="Script" path="res://player/player_stamina.gd" id="stamina"]
 [ext_resource type="Script" path="res://combat/player_melee_attack.gd" id="melee_attack"]
 
 [sub_resource type="CapsuleShape2D" id="body"]

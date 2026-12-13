@@ -1,12 +1,12 @@
 extends Node2D
 
-const PlayerScene := preload("res://Player.tscn")
-const Player := preload("res://player.gd")
+const PlayerScene := preload("res://player/Player.tscn")
+const Player := preload("res://player/player.gd")
 const FollowCamera := preload("res://display/follow_camera.gd")
 const HUD := preload("res://ui/hud.tscn")
-const Trap := preload("res://spike_trap.tscn")
-const Dummy := preload("res://training_dummy.tscn")
-const Stalker := preload("res://bark_stalker.tscn")
+const Trap := preload("res://hazards/spike_trap.tscn")
+const Dummy := preload("res://tests/training_dummy.tscn")
+const Stalker := preload("res://enemies/bark_stalker.tscn")
 const HEIGHTS := [4, 8, 12, 16, 24, 32, 42, 56, 65, 80, 96, 112]
 const EXTRA := ["Escada regular", "Escada irregular", "Apoio estreito", "Teto baixo",
 	"Obstáculo lateral", "Emenda plana", "One-way", "Vão sem apoio", "Espinhos", "Dummy e Corteceiro", "Pulo agachado"]

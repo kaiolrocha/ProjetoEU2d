@@ -1,6 +1,6 @@
 extends Node2D
 
-const PlayerController = preload("res://player.gd")
+const PlayerController = preload("res://player/player.gd")
 
 @export_range(1, 1000, 1, "or_greater", "suffix:HP") var damage: int = 25
 @export_range(0.05, 10.0, 0.05, "or_greater", "suffix:s") var damage_invulnerability: float = 0.5

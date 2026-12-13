@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://training_dummy.gd" id="dummy"]
+[ext_resource type="Script" path="res://tests/training_dummy.gd" id="dummy"]
 [ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
 [ext_resource type="Texture2D" path="res://sprites/dummy/idle/dummy_idle_001.png" id="idle_001"]

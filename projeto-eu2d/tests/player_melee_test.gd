@@ -1,13 +1,13 @@
 extends SceneTree
 ## godot --headless --path projeto-eu2d --fixed-fps 60 --script res://tests/player_melee_test.gd
 
-const Player = preload("res://player.gd")
-const Stalker = preload("res://bark_stalker.gd")
-const Guardian = preload("res://tree_enemy.gd")
-const PLAYER := preload("res://Player.tscn")
-const STALKER := preload("res://bark_stalker.tscn")
-const GUARDIAN := preload("res://tree_enemy.tscn")
-const DUMMY := preload("res://training_dummy.tscn")
+const Player = preload("res://player/player.gd")
+const Stalker = preload("res://enemies/bark_stalker.gd")
+const Guardian = preload("res://enemies/tree_enemy.gd")
+const PLAYER := preload("res://player/Player.tscn")
+const STALKER := preload("res://enemies/bark_stalker.tscn")
+const GUARDIAN := preload("res://enemies/tree_enemy.tscn")
+const DUMMY := preload("res://tests/training_dummy.tscn")
 const HUD := preload("res://ui/hud.tscn")
 
 var _failures := 0

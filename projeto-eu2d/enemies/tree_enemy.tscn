@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bss1lh86xwxj4"]
 
-[ext_resource type="Script" uid="uid://cwjj3eyonii8r" path="res://tree_enemy.gd" id="enemy"]
+[ext_resource type="Script" uid="uid://cwjj3eyonii8r" path="res://enemies/tree_enemy.gd" id="enemy"]
 [ext_resource type="SpriteFrames" path="res://sprites/tree-enemy/tree_enemy_frames.tres" id="frames"]
 [ext_resource type="Script" uid="uid://cwwamyy5mditt" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" uid="uid://ney0fbio2rfr" path="res://combat/combat_hurtbox.gd" id="hurtbox"]

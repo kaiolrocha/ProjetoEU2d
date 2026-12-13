@@ -1,11 +1,11 @@
 extends SceneTree
 ## godot --headless --path projeto-eu2d --fixed-fps 60 --script res://tests/root_centipede_test.gd
 
-const Centipede = preload("res://root_centipede.gd")
-const Player = preload("res://player.gd")
+const Centipede = preload("res://enemies/root_centipede.gd")
+const Player = preload("res://player/player.gd")
 const State = Centipede.State
-const ENEMY_SCENE := preload("res://root_centipede.tscn")
-const PLAYER_SCENE := preload("res://Player.tscn")
+const ENEMY_SCENE := preload("res://enemies/root_centipede.tscn")
+const PLAYER_SCENE := preload("res://player/Player.tscn")
 
 var _checks := 0
 var _failures := 0

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const PlayerController = preload("res://player.gd")
+const PlayerController = preload("res://player/player.gd")
 const ATTACK_TRAVEL_FRACTIONS := [0.065, 0.167, 0.324, 0.287, 0.130, 0.027]
 const FACING_DEAD_ZONE := 4.0
 const HEAD_POSES := {

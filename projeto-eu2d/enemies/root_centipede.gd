@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const PlayerController = preload("res://player.gd")
+const PlayerController = preload("res://player/player.gd")
 
 enum State {
 	IDLE, CRAWL_START, CRAWL, CRAWL_STOP, TURN,

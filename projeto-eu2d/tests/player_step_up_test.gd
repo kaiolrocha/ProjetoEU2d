@@ -1,8 +1,8 @@
 extends SceneTree
 
 const Stage := preload("res://tests/StepUpTest.tscn")
-const Dummy := preload("res://training_dummy.tscn")
-const PlayerController := preload("res://player.gd")
+const Dummy := preload("res://tests/training_dummy.tscn")
+const PlayerController := preload("res://player/player.gd")
 const PhysicsHz := 60.0
 
 var _stage: Node2D
@@ -213,7 +213,7 @@ func _non_terrain() -> void:
 	_check(_steps.is_empty() and _player.position.x < 165.0, "a low moving actor's body cannot be climbed")
 
 	await _setup(Vector2(95.0, 0.0))
-	var trap := preload("res://spike_trap.tscn").instantiate() as Node2D
+	var trap := preload("res://hazards/spike_trap.tscn").instantiate() as Node2D
 	trap.position.x = 162.0
 	_stage.add_child(trap)
 	Input.action_press(&"move_right")

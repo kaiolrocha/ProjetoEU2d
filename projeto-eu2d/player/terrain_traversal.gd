@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Config := preload("res://terrain_traversal_config.gd")
+const Config := preload("res://player/terrain_traversal_config.gd")
 const MICRO := &"adjusted_locomotion"
 const LOW_STEP_UP := &"step_up_low"
 const MID_STEP_UP := &"step_up_mid"

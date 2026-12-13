@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const PlayerController = preload("res://player.gd")
+const PlayerController = preload("res://player/player.gd")
 const IMPACT_FRAME := 4
 const HIT_FEEDBACK_DURATION := 0.14
 const HIT_FEEDBACK_OFFSET := 4.0

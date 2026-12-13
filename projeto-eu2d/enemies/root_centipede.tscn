@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://root_centipede.gd" id="centipede"]
+[ext_resource type="Script" path="res://enemies/root_centipede.gd" id="centipede"]
 [ext_resource type="SpriteFrames" path="res://sprites/root_centipede/root_centipede_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
 [ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
