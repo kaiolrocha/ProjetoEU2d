@@ -3,12 +3,12 @@ extends CharacterBody2D
 const PlayerController = preload("res://player.gd")
 
 enum State {
-	IDLE, CRAWL_START, CRAWL, CRAWL_FAST, CRAWL_STOP, TURN,
+	IDLE, CRAWL_START, CRAWL, CRAWL_STOP, TURN,
 	ATTACK_TELEGRAPH, ATTACK_BITE, ATTACK_RECOVERY, HURT, DEATH, DEATH_IDLE,
 }
 
 const ANIMATIONS: Array[StringName] = [
-	&"idle", &"crawl_start", &"crawl", &"crawl_fast", &"crawl_stop", &"turn",
+	&"idle", &"crawl_start", &"crawl", &"crawl_stop", &"turn",
 	&"attack_telegraph", &"attack_bite", &"attack_recovery", &"hurt", &"death", &"death_idle",
 ]
 const GROUND_REACH := 164.0
@@ -246,7 +246,7 @@ func _update_motion(delta: float) -> void:
 	else:
 		velocity.x = facing * minf(absf(velocity.x), room / delta)
 	if state != State.CRAWL_START or _animation_finished:
-		_set_state(State.CRAWL_FAST if pursuing else State.CRAWL)
+		_set_state(State.CRAWL)
 
 
 func _brake(delta: float) -> void:
@@ -526,11 +526,6 @@ func _enter_idle() -> void:
 func _set_state(next: State) -> void:
 	if state == next or state == State.DEATH_IDLE or (state == State.DEATH and next != State.DEATH_IDLE):
 		return
-	var keep_phase := (state == State.CRAWL or state == State.CRAWL_FAST) and (next == State.CRAWL or next == State.CRAWL_FAST)
-	var phase := 0.0
-	if keep_phase:
-		var previous_count := sprite.sprite_frames.get_frame_count(ANIMATIONS[state])
-		phase = fposmod((sprite.frame + sprite.frame_progress) / previous_count, 1.0)
 	previous_state = state
 	state = next
 	_animation_finished = false
@@ -548,10 +543,6 @@ func _set_state(next: State) -> void:
 		_bite_remaining = bite_distance
 		_hit_targets.clear()
 		sprite.pause()
-	if keep_phase:
-		var frame_in_cycle := phase * sprite.sprite_frames.get_frame_count(animation)
-		var frame := floori(frame_in_cycle)
-		sprite.set_frame_and_progress(frame, frame_in_cycle - frame)
 	_sync_head()
 
 

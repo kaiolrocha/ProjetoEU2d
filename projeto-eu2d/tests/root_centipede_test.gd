@@ -34,11 +34,11 @@ func _test_assets_and_patrol() -> void:
 	var enemy := _spawn_enemy(Vector2.ZERO)
 	var library := enemy.sprite.sprite_frames
 	var expected := {&"idle": [8, 8, true], &"crawl_start": [6, 12, false],
-		&"crawl": [32, 24, true], &"crawl_fast": [48, 40, true], &"crawl_stop": [6, 12, false],
+		&"crawl": [32, 24, true], &"crawl_stop": [6, 12, false],
 		&"turn": [12, 16, false], &"attack_telegraph": [12, 16, false],
 		&"attack_bite": [16, 32, false], &"attack_recovery": [12, 16, false],
 		&"hurt": [6, 20, false], &"death": [24, 16, false], &"death_idle": [4, 4, false]}
-	_check(library.get_animation_names().size() == expected.size(), "twelve clips")
+	_check(library.get_animation_names().size() == expected.size(), "eleven clips")
 	var pages := {}
 	var clip_index := 0
 	for animation: StringName in expected:
@@ -48,7 +48,7 @@ func _test_assets_and_patrol() -> void:
 			and library.get_animation_loop(animation) == settings[2], "timing for " + animation)
 		for index in library.get_frame_count(animation):
 			var frame := library.get_frame_texture(animation, index) as AtlasTexture
-			var expected_height := 176 if animation == &"crawl_fast" else (144 if clip_index < 5 else 224)
+			var expected_height := 144 if clip_index < 4 else 224
 			_check(frame != null and frame.get_size() == Vector2(480, expected_height) and frame.filter_clip,
 				"atlas canvas and halo")
 			pages[frame.atlas] = true
@@ -87,35 +87,14 @@ func _test_cycle_phase() -> void:
 	var enemy := _spawn_enemy(Vector2.ZERO)
 	enemy.set_physics_process(false)
 	enemy._set_state(State.CRAWL)
-	enemy.sprite.set_frame_and_progress(31, 0.5)
-	enemy._set_state(State.CRAWL_FAST)
-	_check(enemy.sprite.frame == 47 and is_equal_approx(enemy.sprite.frame_progress, 0.25),
-		"32-to-48 preserves cycle phase near the end")
-	_check(enemy.sprite.offset.y == -56.0, "taller fast canvas retains the ground pivot")
-	enemy._set_state(State.CRAWL)
-	_check(enemy.sprite.frame == 31 and is_equal_approx(enemy.sprite.frame_progress, 0.5),
-		"48-to-32 restores the same fractional phase")
 	_check(enemy.sprite.offset.y == -40.0, "normal canvas retains the ground pivot")
-
-	enemy.sprite.set_frame_and_progress(16, 0.0)
-	enemy._set_state(State.CRAWL_FAST)
-	_check(enemy.sprite.frame == 24 and is_zero_approx(enemy.sprite.frame_progress),
-		"mid-cycle phase lands on the first pose of part two")
-	enemy.sprite.set_frame_and_progress(23, 0.95)
-	await _ticks(3)
-	_check(enemy.sprite.frame >= 24 and enemy.sprite.frame < 28,
-		"fast crawl crosses the sheet boundary without restarting")
-
-	for clip: int in [State.CRAWL, State.CRAWL_FAST]:
-		enemy._set_state(clip)
-		var count := enemy.sprite.sprite_frames.get_frame_count(enemy.sprite.animation)
-		enemy.sprite.set_frame_and_progress(count - 1, 0.95)
-		await _ticks(6)
-		_check(enemy.sprite.is_playing() and enemy.sprite.frame < 5, "loop wraps into its first poses")
+	enemy.sprite.set_frame_and_progress(31, 0.95)
+	await _ticks(6)
+	_check(enemy.sprite.is_playing() and enemy.sprite.frame < 5, "loop wraps into its first poses")
 
 	enemy._set_state(State.CRAWL_STOP)
 	_check(enemy.sprite.frame == 0 and enemy.sprite.offset.y == -40.0,
-		"exit from the taller loop starts the original stop at its ground pivot")
+		"exit from the crawl loop starts the original stop at its ground pivot")
 	await _cleanup()
 
 
@@ -174,6 +153,8 @@ func _test_chase() -> void:
 	_setup()
 	_solid(Rect2(-1300, 0, 2600, 64))
 	var enemy := _spawn_enemy(Vector2.ZERO, 180.0, 950.0)
+	enemy.patrol_speed = 26.0
+	enemy.chase_speed = 48.0
 	enemy.detection_range = 400.0
 	enemy.lose_target_range = 480.0
 	enemy.cooldown_remaining = 60.0
@@ -185,20 +166,23 @@ func _test_chase() -> void:
 	await _ticks(90)
 	_check(enemy.state == State.CRAWL, "patrol before detection")
 	player.position = Vector2(enemy.position.x + 385.0, 0)
-	var phase_kept := false
+	enemy.sprite.set_frame_and_progress(15, 0.0)
 	for i in 20:
-		var previous_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 32.0
 		await physics_frame
-		if enemy.state == State.CRAWL_FAST:
-			var fast_phase := (enemy.sprite.frame + enemy.sprite.frame_progress) / 48.0
-			phase_kept = absf(wrapf(fast_phase - previous_phase, -0.5, 0.5)) < 0.08
+		if enemy.desired_speed >= enemy.chase_speed:
 			break
-	_check(phase_kept, "enters fast crawl without restarting the cycle")
+	_check(enemy._target == player and enemy.state == State.CRAWL
+		and enemy.sprite.animation == &"crawl" and enemy.sprite.frame >= 15,
+		"pursuit keeps the normal crawl and does not restart the phase")
+	await _ticks(20)
+	_check(is_equal_approx(enemy.velocity.x, 48.0)
+		and is_equal_approx(enemy.sprite.get_playing_speed(), 1.0),
+		"pursuit reaches 48 units per second using the normal playback rate")
 
 	# While outside acquisition but inside the loss radius, keep chasing.
 	player.position = Vector2(enemy.position.x + 444.0, 0)
 	await _ticks(6)
-	_check(enemy._target == player and enemy.state == State.CRAWL_FAST, "detection hysteresis")
+	_check(enemy._target == player and enemy.state == State.CRAWL and enemy.desired_speed == enemy.chase_speed, "detection hysteresis")
 	player.position = Vector2(enemy.position.x + 350.0, 0)
 	await _ticks(300)
 	_check(enemy.state == State.IDLE and is_zero_approx(enemy.velocity.x)
