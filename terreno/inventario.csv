@@ -1,0 +1,137 @@
+﻿ID;Nome;Família;Lote;Classe;Função;Física(u);Original(px);Implementação(px);Orientação;Conexões;Gabarito;Dependências;Física;Arte;Integração;Visual;Validação técnica;Observações
+A001;Piso contínuo neutro;A;03;Módulo;Apoio horizontal;128×128;1217×1293 v1.0;128×136 d32 e01;Horizontal;O E S;A4;Mestre;Suporte existente;Aprovada;Pendente;Pendente;Em teste;Arte aprovada. Origem prevista (0,76) no PNG e (0,8) no d32. Alfa seletivo nas juntas. Y=13 experimental perde 5 u na base. Ver evidências.
+A002;Rocha em lentes;A;03;Módulo;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;Horizontal;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A003;Terra escura dominante;A;03;Módulo;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;Horizontal;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A004;Musgo descontínuo;A;03;Módulo;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;Horizontal;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A005;Raiz incorporada;A;03;Módulo;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;Horizontal;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A006;Relevo miúdo;A;03;Módulo;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;Horizontal;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A007;Rocha para terra;A;03;Transição;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;O→E;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+A008;Terra para musgo;A;03;Transição;Apoio horizontal;128×128;512×512 + 32 topo;128×128 + 8 topo;O→E;O E S;A4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Apoio Y=0. Faixa superior estreita
+B001;Ajuste compacto 1×1;B;04;Tile básico;Fechar massa;32×32;128×128;32×32;Interior;N E S O;B1;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B002;Ajuste compacto 2×2;B;04;Módulo;Fechar massa;64×64;256×256;64×64;Interior;N E S O;B2;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B003;Terra compactada 4×4;B;04;Módulo;Fechar massa;128×128;512×512;128×128;Interior;N E S O;B4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B004;Rocha fraturada 4×4;B;04;Módulo;Fechar massa;128×128;512×512;128×128;Interior;N E S O;B4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B005;Estratos geológicos 4×4;B;04;Módulo;Fechar massa;128×128;512×512;128×128;Interior;N E S O;B4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B006;Raízes profundas 4×4;B;04;Módulo;Fechar massa;128×128;512×512;128×128;Interior;N E S O;B4;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B007;Terra compactada 8×8;B;04;Módulo;Fechar massa;256×256;1024×1024;256×256;Interior;N E S O;B8;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B008;Rocha fraturada 8×8;B;04;Módulo;Fechar massa;256×256;1024×1024;256×256;Interior;N E S O;B8;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B009;Estratos geológicos 8×8;B;04;Módulo;Fechar massa;256×256;1024×1024;256×256;Interior;N E S O;B8;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+B010;Raízes profundas 8×8;B;04;Módulo;Fechar massa;256×256;1024×1024;256×256;Interior;N E S O;B8;A001;Suporte existente;Planejado;Pendente;Pendente;Pendente;Perfil mineral comum por célula
+C001;Parede contínua;C;05;Módulo;Parede vertical;128×128;512×512;128×128;E;N S O;C4E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C002;Contorno erodido;C;05;Módulo;Parede vertical;128×128;512×512;128×128;E;N S O;C4E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C003;Parede para miolo;C;05;Transição;Parede vertical;128×128;512×512;128×128;E;N S O;C4E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C004;Parede contínua;C;05;Módulo;Parede vertical;256×256;1024×1024;256×256;E;N S O;C8E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C005;Contorno erodido;C;05;Módulo;Parede vertical;256×256;1024×1024;256×256;E;N S O;C8E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C006;Parede para miolo;C;05;Transição;Parede vertical;256×256;1024×1024;256×256;E;N S O;C8E;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C007;Parede contínua;C;05;Módulo;Parede vertical;128×128;512×512;128×128;O;N S E;C4O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C008;Contorno erodido;C;05;Módulo;Parede vertical;128×128;512×512;128×128;O;N S E;C4O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C009;Parede para miolo;C;05;Transição;Parede vertical;128×128;512×512;128×128;O;N S E;C4O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C010;Parede contínua;C;05;Módulo;Parede vertical;256×256;1024×1024;256×256;O;N S E;C8O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C011;Contorno erodido;C;05;Módulo;Parede vertical;256×256;1024×1024;256×256;O;N S E;C8O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+C012;Parede para miolo;C;05;Transição;Parede vertical;256×256;1024×1024;256×256;O;N S E;C8O;B / E;Suporte existente;Planejado;Pendente;Pendente;Pendente;Erosão pintada dentro da face
+D001;Segmento 1:4;D;06;Módulo;Subir a E ou descer a O;128×64;512×256;128×64;E;O E S;D4E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D002;Rocha 1:4;D;06;Módulo;Subir a E ou descer a O;128×64;512×256;128×64;E;O E S;D4E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D003;Raiz portante 1:4;D;06;Módulo;Subir a E ou descer a O;128×64;512×256;128×64;E;O E S;D4E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D004;Segmento 1:2;D;06;Módulo;Subir a E ou descer a O;64×64;256×256;64×64;E;O E S;D2E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D005;Rocha 1:2;D;06;Módulo;Subir a E ou descer a O;64×64;256×256;64×64;E;O E S;D2E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D006;Raiz portante 1:2;D;06;Módulo;Subir a E ou descer a O;64×64;256×256;64×64;E;O E S;D2E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D007;Segmento 1:1;D;06;Módulo;Subir a E ou descer a O;32×64;128×256;32×64;E;O E S;D1E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D008;Rocha 1:1;D;06;Módulo;Subir a E ou descer a O;32×64;128×256;32×64;E;O E S;D1E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D009;Raiz portante 1:1;D;06;Módulo;Subir a E ou descer a O;32×64;128×256;32×64;E;O E S;D1E;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D010;Base / fim da descida;D;06;Transição;Emendar perfis;96×64;384×256;96×64;E;O E S;DpeE;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D011;Topo / início da descida;D;06;Transição;Emendar perfis;96×64;384×256;96×64;E;O E S;DaltoE;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D012;Mudança de gradiente;D;06;Transição;Emendar perfis;192×96;768×384;192×96;E;O E S;DmudaE;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D013;Crista;D;06;Transição;Emendar perfis;128×64;512×256;128×64;Ambas;O E S;DcristaE;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D014;Depressão;D;06;Transição;Emendar perfis;128×64;512×256;128×64;Ambas;O E S;DvaleE;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D015;Segmento 1:4;D;06;Módulo;Subir a O ou descer a E;128×64;512×256;128×64;O;O E S;D4O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D016;Rocha 1:4;D;06;Módulo;Subir a O ou descer a E;128×64;512×256;128×64;O;O E S;D4O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D017;Raiz portante 1:4;D;06;Módulo;Subir a O ou descer a E;128×64;512×256;128×64;O;O E S;D4O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D018;Segmento 1:2;D;06;Módulo;Subir a O ou descer a E;64×64;256×256;64×64;O;O E S;D2O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D019;Rocha 1:2;D;06;Módulo;Subir a O ou descer a E;64×64;256×256;64×64;O;O E S;D2O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D020;Raiz portante 1:2;D;06;Módulo;Subir a O ou descer a E;64×64;256×256;64×64;O;O E S;D2O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D021;Segmento 1:1;D;06;Módulo;Subir a O ou descer a E;32×64;128×256;32×64;O;O E S;D1O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D022;Rocha 1:1;D;06;Módulo;Subir a O ou descer a E;32×64;128×256;32×64;O;O E S;D1O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D023;Raiz portante 1:1;D;06;Módulo;Subir a O ou descer a E;32×64;128×256;32×64;O;O E S;D1O;A / B / sonda;Experimental;Planejado;Pendente;Pendente;Pendente;Repetir com deslocamento vertical de 32 u
+D024;Base / fim da descida;D;06;Transição;Emendar perfis;96×64;384×256;96×64;O;O E S;DpeO;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D025;Topo / início da descida;D;06;Transição;Emendar perfis;96×64;384×256;96×64;O;O E S;DaltoO;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+D026;Mudança de gradiente;D;06;Transição;Emendar perfis;192×96;768×384;192×96;O;O E S;DmudaO;D;Experimental;Planejado;Pendente;Pendente;Pendente;Caso de referência, combinar só sob demanda
+E001;Quina interna sup;E;07;Transição;Encontro da parede com piso;64×64;256×256;64×64;E;S O + parciais E N;EintsupE;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E002;Quina externa sup;E;07;Transição;Encontro da parede com piso;32×32;128×128;32×32;E;S O;EextsupE;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E003;Quina interna inf;E;07;Transição;Encontro da parede com teto;64×64;256×256;64×64;E;N O + parciais E S;EintinfE;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E004;Quina externa inf;E;07;Transição;Encontro da parede com teto;32×32;128×128;32×32;E;N O;EextinfE;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E005;Degrau 4 u;E;07;Especial;Subir a E / descer a O;96×36;384×144;96×36;E;O E S;E4E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E006;Degrau 12 u;E;07;Especial;Subir a E / descer a O;96×44;384×176;96×44;E;O E S;E12E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E007;Degrau 16 u;E;07;Especial;Subir a E / descer a O;96×48;384×192;96×48;E;O E S;E16E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E008;Degrau 24 u;E;07;Especial;Subir a E / descer a O;96×56;384×224;96×56;E;O E S;E24E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E009;Degrau 32 u;E;07;Especial;Subir a E / descer a O;96×64;384×256;96×64;E;O E S;E32E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E010;Degrau 42 u;E;07;Especial;Subir a E / descer a O;96×74;384×296;96×74;E;O E S;E42E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E011;Degrau 56 u;E;07;Especial;Subir a E / descer a O;96×88;384×352;96×88;E;O E S;E56E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E012;Degrau 65 u;E;07;Especial;Subir a E / descer a O;96×97;384×388;96×97;E;O E S;E65E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E013;Escalada 96 u;E;07;Especial;Subir a E / descer a O;96×128;384×512;96×128;E;O E S;E96E;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Acima de 65 a volta é queda
+E014;Quina interna sup;E;07;Transição;Encontro da parede com piso;64×64;256×256;64×64;O;S E + parciais O N;EintsupO;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E015;Quina externa sup;E;07;Transição;Encontro da parede com piso;32×32;128×128;32×32;O;S E;EextsupO;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E016;Quina interna inf;E;07;Transição;Encontro da parede com teto;64×64;256×256;64×64;O;N E + parciais O S;EintinfO;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E017;Quina externa inf;E;07;Transição;Encontro da parede com teto;32×32;128×128;32×32;O;N E;EextinfO;A / C / G;Suporte existente;Planejado;Pendente;Pendente;Pendente;Conferir extensão útil do lábio
+E018;Degrau 4 u;E;07;Especial;Subir a O / descer a E;96×36;384×144;96×36;O;O E S;E4O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E019;Degrau 12 u;E;07;Especial;Subir a O / descer a E;96×44;384×176;96×44;O;O E S;E12O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E020;Degrau 16 u;E;07;Especial;Subir a O / descer a E;96×48;384×192;96×48;O;O E S;E16O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E021;Degrau 24 u;E;07;Especial;Subir a O / descer a E;96×56;384×224;96×56;O;O E S;E24O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Agachado até 24 u
+E022;Degrau 32 u;E;07;Especial;Subir a O / descer a E;96×64;384×256;96×64;O;O E S;E32O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E023;Degrau 42 u;E;07;Especial;Subir a O / descer a E;96×74;384×296;96×74;O;O E S;E42O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E024;Degrau 56 u;E;07;Especial;Subir a O / descer a E;96×88;384×352;96×88;O;O E S;E56O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E025;Degrau 65 u;E;07;Especial;Subir a O / descer a E;96×97;384×388;96×97;O;O E S;E65O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Em pé
+E026;Escalada 96 u;E;07;Especial;Subir a O / descer a E;96×128;384×512;96×128;O;O E S;E96O;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Acima de 65 a volta é queda
+E027;Apoio estreito;E;07;Especial;Transpor tampo;10×32;40×128;10×32;Ambas;S;E10;Traversal;Suporte existente;Planejado;Pendente;Pendente;Pendente;Sem arredondar o topo
+E028;Lábio de precipício;E;07;Especial;Reserva para suspensão;64×64;256×256;64×64;E;O S;Elab;Ledge Grab / C;Experimental;Planejado;Pendente;Pendente;Pendente;Validar alcance e espaço livre antes de espelhar
+E029;Calço 1×1;E;07;Tile básico;Completar transição interna;32×32;128×128;32×32;Interior;N E S O;B1;B;Suporte existente;Planejado;Pendente;Pendente;Pendente;Reutilizar preenchimento
+E030;Calço 2×2;E;07;Tile básico;Completar transição interna;64×64;256×256;64×64;Interior;N E S O;B2;B;Suporte existente;Planejado;Pendente;Pendente;Pendente;Reutilizar preenchimento
+F001;Meio extensível;F;08;Especial;One-way;128×32;512×128;128×32;Horizontal;O E;FUM;A / folga;Suporte existente;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F002;Ponta leste;F;08;Especial;One-way;128×32;512×128;128×32;Horizontal;O;FUE;A / folga;Suporte existente;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F003;Ponta oeste;F;08;Especial;One-way;128×32;512×128;128×32;Horizontal;E;FUO;A / folga;Suporte existente;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F004;Isolada;F;08;Especial;One-way;128×32;512×128;128×32;Horizontal;—;FUI;A / folga;Suporte existente;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F005;Estreita;F;08;Especial;One-way;64×32;256×128;64×32;Horizontal;—;FUN;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Redimensionar caixa e recotar antes da arte
+F006;Raiz de suporte;F;08;Especial;One-way;128×32;512×128;128×32;Horizontal;O E;FUM;A / folga;Suporte existente;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F007;Ventre rochoso espesso;F;08;Especial;One-way;128×64;512×256;128×64;Horizontal;O E;FUB;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Redimensionar caixa e recotar antes da arte
+F008;Meio extensível;F;08;Especial;Sólido suspenso;128×32;512×128;128×32;Horizontal;O E;FSM;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F009;Ponta leste;F;08;Especial;Sólido suspenso;128×32;512×128;128×32;Horizontal;O;FSE;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F010;Ponta oeste;F;08;Especial;Sólido suspenso;128×32;512×128;128×32;Horizontal;E;FSO;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F011;Isolada;F;08;Especial;Sólido suspenso;128×32;512×128;128×32;Horizontal;—;FSI;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F012;Estreita;F;08;Especial;Sólido suspenso;64×32;256×128;64×32;Horizontal;—;FSN;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Redimensionar caixa e recotar antes da arte
+F013;Raiz de suporte;F;08;Especial;Sólido suspenso;128×32;512×128;128×32;Horizontal;O E;FSM;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Manter leitura da face inferior
+F014;Ventre rochoso espesso;F;08;Especial;Sólido suspenso;128×64;512×256;128×64;Horizontal;O E;FSB;A / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Redimensionar caixa e recotar antes da arte
+G001;Teto 1:4;G;09;Módulo;Limite inclinado;128×64;512×256;128×64;E;O E N;G4E;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G002;Teto 1:2;G;09;Módulo;Limite inclinado;64×64;256×256;64×64;E;O E N;G2E;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G003;Teto 1:1;G;09;Módulo;Limite inclinado;32×64;128×256;32×64;E;O E N;G1E;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G004;Teto 1:4;G;09;Módulo;Limite inclinado;128×64;512×256;128×64;O;O E N;G4O;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G005;Teto 1:2;G;09;Módulo;Limite inclinado;64×64;256×256;64×64;O;O E N;G2O;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G006;Teto 1:1;G;09;Módulo;Limite inclinado;32×64;128×256;32×64;O;O E N;G1O;C / folga;Experimental;Planejado;Pendente;Pendente;Pendente;Rever saltos e postura
+G007;Teto contínuo;G;09;Módulo;Cobertura;128×128;512×512;128×128;Horizontal;N O E;G4;C;Suporte existente;Planejado;Pendente;Pendente;Pendente;Medir vão livre
+G008;Saliência de rocha;G;09;Especial;Projeção sobre caminho;128×64;512×256;128×64;E;N O;Gbal;C / G4;Experimental;Planejado;Pendente;Pendente;Pendente;Testar colisão inferior
+G009;Entrada de caverna;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+G010;Saída de caverna;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+G011;Galeria baixa;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+G012;Reentrância;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+G013;Cavidade natural;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+G014;Formação suspensa;G;09;Composição;Compor vão;256×128;1024×512;256×128;Por mapa;N / paredes;G4;G / C / E;Experimental;Planejado;Pendente;Pendente;Pendente;Caixa de estudo. Recotar composição
+H001;Raiz superficial;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H002;Raiz subterrânea;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H003;Raiz entre módulos;H;10;Sobreposição;Quebrar repetição;256×64;1024×256;256×64;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H004;Raiz independente;H;10;Objeto;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H005;Musgo adicional;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H006;Seixos;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H007;Fragmentos de rocha;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H008;Fissura;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H009;Terra solta;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+H010;Folhiço;H;10;Sobreposição;Quebrar repetição;64×32;256×128;64×32;Livre;—;—;A / B;Sem colisão;Planejado;Pendente;Pendente;Pendente;Se portante, reclassificar em D ou F
+I001;Rochedo;I;11;Objeto;Silhueta de fundo;256×128;1024×512;256×128;Por mapa;—;—;B / C / G / mapa;Sem colisão;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I002;Afloramento;I;11;Módulo;Compor relevo;256×128;1024×512;256×128;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I003;Penhasco;I;11;Composição;Compor relevo;384×256;1536×1024;384×256;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I004;Grande cavidade;I;11;Composição;Compor relevo;384×256;1536×1024;384×256;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I005;Massa irregular;I;11;Composição;Compor relevo;384×256;1536×1024;384×256;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I006;Arco natural;I;11;Composição;Compor relevo;384×256;1536×1024;384×256;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I007;Massa subterrânea;I;11;Módulo;Compor relevo;256×128;1024×512;256×128;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I008;Monumento geológico;I;11;Objeto;Silhueta de fundo;256×128;1024×512;256×128;Por mapa;—;—;B / C / G / mapa;Sem colisão;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I009;Talude erodido;I;11;Composição;Compor relevo;384×256;1536×1024;384×256;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I010;Margem fluvial;I;11;Transição;Compor relevo;256×128;1024×512;256×128;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I011;Solo úmido;I;11;Transição;Compor relevo;256×128;1024×512;256×128;Por mapa;Por perfil;—;B / C / G / mapa;Experimental;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa
+I012;Concreção de caverna;I;11;Objeto;Silhueta de fundo;256×128;1024×512;256×128;Por mapa;—;—;B / C / G / mapa;Sem colisão;Planejado;Pendente;Pendente;Pendente;Envelope indicativo a recotar no mapa

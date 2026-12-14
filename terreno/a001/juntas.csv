@@ -1,0 +1,17 @@
+modo,largura,altura,zoom,filtro,fase_px,juntas,amostras,delta_maior_3,delta_max
+window,1280,720,0.275,linear_mip,0.0,15,4350,0,0
+window,1280,720,0.275,linear_mip,0.5,15,4350,0,0
+window,1280,720,0.275,nearest_mip,0.0,15,4350,0,0
+window,1280,720,0.275,nearest_mip,0.5,15,4350,0,0
+window,1280,720,0.5,linear_mip,0.0,9,4680,0,0
+window,1280,720,0.5,linear_mip,0.5,9,4680,0,0
+window,1280,720,0.5,nearest_mip,0.0,9,4680,0,0
+window,1280,720,0.5,nearest_mip,0.5,9,4680,0,0
+full,1920,1080,0.275,linear_mip,0.0,15,6450,0,0
+full,1920,1080,0.275,linear_mip,0.5,15,6450,0,0
+full,1920,1080,0.275,nearest_mip,0.0,15,6450,0,0
+full,1920,1080,0.275,nearest_mip,0.5,15,6450,0,0
+full,1920,1080,0.5,linear_mip,0.0,9,7020,0,0
+full,1920,1080,0.5,linear_mip,0.5,9,7020,0,0
+full,1920,1080,0.5,nearest_mip,0.0,9,7020,0,0
+full,1920,1080,0.5,nearest_mip,0.5,9,7020,0,0

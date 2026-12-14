@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) UHD Graphics
+
+arte-conceitual/cenarios/ancient_forest/a_highly_detailed_painted_2d_game_tileset_art_imag_1.png RGBA+mips bytes 8388432
+terreno/a001/a001_v10_d32_e01.png RGBA+mips bytes 92820
+OK idle (192.0, -0.003092) idle
+OK B (192.0, -1.0) idle
+OK walk (388.667, -0.074725) walk
+OK run (902.0015, -0.074725) run
+OK reverse (622.0006, -0.074725) run
+OK jump (512.4186, -106.0758) jump_rise
+OK land (512.4186, -0.025508) idle
+OK C (192.0, -1.0) idle
+window (1280, 720) viewport (1280, 720) mode 0
+window_0_0 fps 60.00 p95ms 17.74 static 87047898 texture 257572864 video 302137344
+window_0_1 fps 59.99 p95ms 17.55 static 87050242 texture 257572864 video 302137344
+window_1_0 fps 60.01 p95ms 17.46 static 87050238 texture 257572864 video 302137344
+window_1_1 fps 60.04 p95ms 17.64 static 87050242 texture 257572864 video 302137344
+full (1920, 1080) viewport (1920, 1080) mode 3
+full_0_0 fps 59.96 p95ms 17.36 static 86906962 texture 262029312 video 306462720
+full_0_1 fps 60.01 p95ms 17.70 static 86906966 texture 262029312 video 306462720
+full_1_0 fps 59.99 p95ms 17.31 static 86906962 texture 262029312 video 306462720
+full_1_1 fps 60.00 p95ms 17.44 static 86906966 texture 262029312 video 306462720
+failures 0
