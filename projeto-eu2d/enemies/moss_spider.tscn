@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/moss_spider.gd" id="spider"]
+[ext_resource type="SpriteFrames" path="res://sprites/moss_spider/moss_spider_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://combat/combat_health.gd" id="health"]
+[ext_resource type="Script" path="res://combat/combat_hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(108, 88)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(136, 74)
+
+[sub_resource type="CircleShape2D" id="head_shape"]
+radius = 25.0
+
+[sub_resource type="RectangleShape2D" id="bite_shape"]
+size = Vector2(36, 34)
+
+[sub_resource type="CircleShape2D" id="detection"]
+resource_local_to_scene = true
+radius = 480.0
+
+[node name="MossSpider" type="CharacterBody2D"]
+collision_layer = 1
+floor_snap_length = 8.0
+script = ExtResource("spider")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+offset = Vector2(0, -88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+health = NodePath("../Health")
+
+[node name="Torso" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-15, -79)
+shape = SubResource("hurt_shape")
+
+[node name="Head" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(60, -68)
+shape = SubResource("head_shape")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("bite_shape")
+disabled = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("detection")
+
+[node name="GroundCheck" type="RayCast2D" parent="."]
+position = Vector2(60, -18)
+target_position = Vector2(0, 34)

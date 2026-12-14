@@ -1,0 +1,6466 @@
+{
+  "canvas": [
+    288,
+    224
+  ],
+  "pivot": [
+    144,
+    200
+  ],
+  "halo": 2,
+  "extrusion": 1,
+  "sources": {
+    "moss_spider_master": {
+      "file": "Aranha de Musgo e Madeira.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "e983b30a8777ea69df0151a62648fb5091449d4cb8fd4a1d314f3b749bdb402b",
+      "bytes": 1735708,
+      "mean_rgb": [
+        86.8,
+        76.27,
+        37.56
+      ],
+      "std_rgb": [
+        48.92,
+        44.74,
+        32.71
+      ],
+      "scale": 0.15954415954415954,
+      "bounds": [
+        30,
+        132,
+        1434,
+        922
+      ],
+      "anchor": [
+        732.0,
+        922
+      ]
+    },
+    "idle": {
+      "file": "moss_spider_idle.png",
+      "size": [
+        1774,
+        887
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "bdccde3c0434ed0004f87a5c28d413268888f7419722c543102d5de477452c9d",
+      "bytes": 1884600,
+      "mean_rgb": [
+        84.62,
+        75.41,
+        40.64
+      ],
+      "std_rgb": [
+        39.39,
+        36.98,
+        29.07
+      ],
+      "scale": 0.5308056872037915
+    },
+    "walk_start": {
+      "file": "moss_spider_walk_start.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "8fc85675eeb7fcc356e2e855edbd84f081a8241991bd70d2707ea31415e87dbd",
+      "bytes": 2299145,
+      "mean_rgb": [
+        92.59,
+        82.14,
+        48.5
+      ],
+      "std_rgb": [
+        42.92,
+        39.65,
+        31.83
+      ],
+      "scale": 0.45714285714285713
+    },
+    "walk": {
+      "file": "moss_spider_walk.png",
+      "size": [
+        1760,
+        880
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "5ef21518b7ba13509209e655fae8955d1c423d0763827c1616ccbfd488bcee43",
+      "bytes": 3093013,
+      "mean_rgb": [
+        91.55,
+        79.26,
+        42.48
+      ],
+      "std_rgb": [
+        41.89,
+        36.98,
+        28.51
+      ],
+      "scale": 0.5586034912718204
+    },
+    "walk_stop": {
+      "file": "moss_spider_walk_stop_v2.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "c9bfa7a2e0cdb8ab92ccb6e4e127abcad73a6e6642ff41fd3eed4ebf3cb67c27",
+      "bytes": 2225924,
+      "mean_rgb": [
+        91.95,
+        77.63,
+        42.08
+      ],
+      "std_rgb": [
+        50.33,
+        45.92,
+        37.86
+      ],
+      "scale": 0.47157894736842104
+    },
+    "run_start": {
+      "file": "moss_spider_run_start.png",
+      "size": [
+        1408,
+        1056
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "7a50c6f64b64f68afccbc50e13ce93d3f71e6cc73a7036b7438385609cfe2d94",
+      "bytes": 2216497,
+      "mean_rgb": [
+        87.11,
+        77.27,
+        41.45
+      ],
+      "std_rgb": [
+        40.89,
+        37.52,
+        28.95
+      ],
+      "scale": 0.5114155251141552
+    },
+    "run": {
+      "file": "moss_spider_run.png",
+      "size": [
+        1672,
+        941
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "d3637d4d001194ae480d2553649cc73a4ff26ef5c395475ebdbccff5b8dcc72d",
+      "bytes": 2635935,
+      "mean_rgb": [
+        102.51,
+        90.06,
+        53.84
+      ],
+      "std_rgb": [
+        47.55,
+        43.72,
+        35.82
+      ],
+      "scale": 0.6204986149584487
+    },
+    "run_stop": {
+      "file": "moss_spider_run_stop.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "fc396ef197e4a3f47ed5a54133b5c310fe37df4f010287224027f639d7d1c3b5",
+      "bytes": 2165617,
+      "mean_rgb": [
+        88.44,
+        77.86,
+        44.23
+      ],
+      "std_rgb": [
+        39.58,
+        36.19,
+        28.19
+      ],
+      "scale": 0.47357293868921774
+    },
+    "turn": {
+      "file": "moss_spider_turn.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "7a080a29fda2b20c73de66646a227aae9c7a81bc159bde294e3d9c5c65742a6d",
+      "bytes": 2004582,
+      "mean_rgb": [
+        102.11,
+        88.45,
+        49.46
+      ],
+      "std_rgb": [
+        42.45,
+        38.6,
+        32.27
+      ],
+      "scale": 0.7777777777777778
+    },
+    "alert": {
+      "file": "moss_spider_alert.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "d2bbb808512e293c0856d95f14b9c74306b7e6676815ddef745ed73276a4d69a",
+      "bytes": 2283087,
+      "mean_rgb": [
+        110.59,
+        95.0,
+        46.77
+      ],
+      "std_rgb": [
+        54.36,
+        50.24,
+        45.3
+      ],
+      "scale": 0.4745762711864407
+    },
+    "alert_idle": {
+      "file": "moss_spider_alert_idle.png",
+      "size": [
+        1774,
+        887
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "d87bcdcbfffea893fc64f7bbf06dfd1e5f879af741489d443374f0bfc7985fbc",
+      "bytes": 1781141,
+      "mean_rgb": [
+        87.58,
+        75.81,
+        38.52
+      ],
+      "std_rgb": [
+        43.93,
+        40.79,
+        32.02
+      ],
+      "scale": 0.5333333333333333
+    },
+    "attack_prepare": {
+      "file": "moss_spider_attack_prepare.png",
+      "size": [
+        1774,
+        887
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "010a29c3033a6e4f9bf50b1119648a4b388854bd595902219af0bd3aad175017",
+      "bytes": 1722942,
+      "mean_rgb": [
+        91.11,
+        79.2,
+        42.82
+      ],
+      "std_rgb": [
+        47.23,
+        43.27,
+        34.35
+      ],
+      "scale": 0.5283018867924528
+    },
+    "attack_bite": {
+      "file": "moss_spider_bite.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "sha256": "05cdc350cfc160cb924cb0e10975869d6e13e4198ae107e99c2d94821a3eb855",
+      "bytes": 1856094,
+      "mean_rgb": [
+        85.14,
+        73.65,
+        38.07
+      ],
+      "std_rgb": [
+        44.22,
+        40.26,
+        31.84
+      ],
+      "scale": 0.676737160120846
+    },
+    "attack_recovery": {
+      "file": "moss_spider_attack_recovery.png",
+      "size": [
+        1760,
+        880
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sha256": "22f17f844a68337bea05580e02ab4cb8a7d9a89ed033d267793a55479bb99da7",
+      "bytes": 2234540,
+      "mean_rgb": [
+        88.23,
+        76.68,
+        38.62
+      ],
+      "std_rgb": [
+        49.02,
+        45.14,
+        35.37
+      ],
+      "scale": 0.5397590361445783
+    },
+    "hurt": {
+      "file": "moss_spider_hurt.png",
+      "size": [
+        1760,
+        880
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sha256": "6ba49b5eafc704841e258e5fca4122e445d2b1236328e3c0fd8650214a683adc",
+      "bytes": 2583864,
+      "mean_rgb": [
+        93.17,
+        80.51,
+        42.58
+      ],
+      "std_rgb": [
+        47.06,
+        42.46,
+        34.22
+      ],
+      "scale": 0.4266666666666667
+    },
+    "death": {
+      "file": "Aranha Musgosa em Colapso.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "171a28562eda74d31e30be40e5d5463cb603bd2d59b5108e43ef33d985875729",
+      "bytes": 2043896,
+      "mean_rgb": [
+        93.01,
+        79.98,
+        43.95
+      ],
+      "std_rgb": [
+        47.39,
+        42.97,
+        35.21
+      ],
+      "scale": 0.6746987951807228
+    },
+    "dead_idle": {
+      "file": "moss_spider_dead_idle.png",
+      "size": [
+        362,
+        272
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "sha256": "3177f284026853d1e47e304d48ceafc62970e4f4d0fc233966cbccd9e29a4be1",
+      "bytes": 98923,
+      "mean_rgb": [
+        92.74,
+        79.93,
+        43.85
+      ],
+      "std_rgb": [
+        46.7,
+        42.48,
+        34.84
+      ],
+      "scale": 0.6746987951807228
+    }
+  },
+  "frames": {
+    "moss_spider_idle_001": {
+      "source": "idle",
+      "box": [
+        12,
+        103,
+        448,
+        368
+      ],
+      "bounds": [
+        19,
+        111,
+        441,
+        361
+      ],
+      "anchor": [
+        230.0,
+        361
+      ],
+      "physical_size": [
+        233,
+        142
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        63
+      ],
+      "sha256": "770e4f3cc728a61c4da659f5eb9979acf5353b7093fd73d18b41610b79fcd9d2",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        239,
+        741
+      ]
+    },
+    "moss_spider_idle_002": {
+      "source": "idle",
+      "box": [
+        456,
+        97,
+        892,
+        368
+      ],
+      "bounds": [
+        464,
+        104,
+        885,
+        360
+      ],
+      "anchor": [
+        674.5,
+        360
+      ],
+      "physical_size": [
+        233,
+        145
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        60
+      ],
+      "sha256": "e9cec97c1046d4624f198b7547ee45cdb9f79344a40d48bbfde6cbba58b86c25",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        230,
+        448
+      ]
+    },
+    "moss_spider_idle_003": {
+      "source": "idle",
+      "box": [
+        900,
+        90,
+        1336,
+        367
+      ],
+      "bounds": [
+        906,
+        97,
+        1329,
+        360
+      ],
+      "anchor": [
+        1117.5,
+        360
+      ],
+      "physical_size": [
+        233,
+        149
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        56
+      ],
+      "sha256": "f613be77bb6347590e33d49d4022defadd1eeea1121844f467415e2ad35c6f79",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        472,
+        1303
+      ]
+    },
+    "moss_spider_idle_004": {
+      "source": "idle",
+      "box": [
+        1343,
+        87,
+        1774,
+        368
+      ],
+      "bounds": [
+        1350,
+        94,
+        1771,
+        361
+      ],
+      "anchor": [
+        1560.5,
+        361
+      ],
+      "physical_size": [
+        231,
+        152
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        53
+      ],
+      "sha256": "0fa81161d4efe0dced7a649139e0a71a5d0599b807266f18f007c90e6401f9eb",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1195,
+        841
+      ]
+    },
+    "moss_spider_idle_005": {
+      "source": "idle",
+      "box": [
+        11,
+        515,
+        448,
+        811
+      ],
+      "bounds": [
+        18,
+        522,
+        441,
+        804
+      ],
+      "anchor": [
+        229.5,
+        804
+      ],
+      "physical_size": [
+        234,
+        158
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        46
+      ],
+      "sha256": "947b8bdfee181d94956af052c3f8de7b7601794e4d7df26919b38374c2a99b66",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        942,
+        363
+      ]
+    },
+    "moss_spider_idle_006": {
+      "source": "idle",
+      "box": [
+        456,
+        523,
+        892,
+        811
+      ],
+      "bounds": [
+        463,
+        531,
+        885,
+        804
+      ],
+      "anchor": [
+        674.0,
+        804
+      ],
+      "physical_size": [
+        232,
+        154
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        50
+      ],
+      "sha256": "f407d2c961b862ed80e0fc4e4cc50d88baa982c1b800c7215c89875f6e027319",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        713,
+        685
+      ]
+    },
+    "moss_spider_idle_007": {
+      "source": "idle",
+      "box": [
+        901,
+        530,
+        1335,
+        811
+      ],
+      "bounds": [
+        907,
+        537,
+        1328,
+        804
+      ],
+      "anchor": [
+        1117.5,
+        804
+      ],
+      "physical_size": [
+        233,
+        149
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        55
+      ],
+      "sha256": "1edbd7e556accdec536694df609ebed9d9f2b153367ab4b550230449e84ede9d",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        237,
+        1303
+      ]
+    },
+    "moss_spider_idle_008": {
+      "source": "idle",
+      "box": [
+        1344,
+        537,
+        1774,
+        811
+      ],
+      "bounds": [
+        1351,
+        545,
+        1771,
+        804
+      ],
+      "anchor": [
+        1561.0,
+        804
+      ],
+      "physical_size": [
+        231,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        58
+      ],
+      "sha256": "d2c6f6f067afa57910fc5e6b6a8673b6dcb7d2116ef7ef8426c02512fd20475c",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1175,
+        300
+      ]
+    },
+    "moss_spider_walk_start_001": {
+      "source": "walk_start",
+      "box": [
+        4,
+        106,
+        510,
+        426
+      ],
+      "bounds": [
+        11,
+        113,
+        503,
+        419
+      ],
+      "anchor": [
+        257.0,
+        419
+      ],
+      "physical_size": [
+        234,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        57
+      ],
+      "sha256": "a6f54ee2efa4592fc5c3c79818caf8e063e5f0165830bde748e9b6a09f7a722f",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        705,
+        1
+      ]
+    },
+    "moss_spider_walk_start_002": {
+      "source": "walk_start",
+      "box": [
+        521,
+        101,
+        1024,
+        426
+      ],
+      "bounds": [
+        528,
+        108,
+        1016,
+        419
+      ],
+      "anchor": [
+        772.0,
+        419
+      ],
+      "physical_size": [
+        232,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        54
+      ],
+      "sha256": "ea007333ed48077c9a004b1f00006fa0f536e8c41fa97f486a80b2d1b6474686",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        1150
+      ]
+    },
+    "moss_spider_walk_start_003": {
+      "source": "walk_start",
+      "box": [
+        1033,
+        101,
+        1534,
+        424
+      ],
+      "bounds": [
+        1040,
+        109,
+        1527,
+        418
+      ],
+      "anchor": [
+        1283.5,
+        418
+      ],
+      "physical_size": [
+        231,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        56
+      ],
+      "sha256": "b5fb06ad6e1bc2489aeaf7eb4d463a33cd2097f767339faed3aafe027c7166d1",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        151
+      ]
+    },
+    "moss_spider_walk_start_004": {
+      "source": "walk_start",
+      "box": [
+        8,
+        613,
+        510,
+        938
+      ],
+      "bounds": [
+        15,
+        620,
+        503,
+        931
+      ],
+      "anchor": [
+        259.0,
+        931
+      ],
+      "physical_size": [
+        231,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        55
+      ],
+      "sha256": "cb4cdf42bef2896060dac30876198d898b974108b85b5f908596092cc6a1ab78",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        234,
+        151
+      ]
+    },
+    "moss_spider_walk_start_005": {
+      "source": "walk_start",
+      "box": [
+        521,
+        617,
+        1023,
+        937
+      ],
+      "bounds": [
+        528,
+        624,
+        1016,
+        930
+      ],
+      "anchor": [
+        772.0,
+        930
+      ],
+      "physical_size": [
+        232,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        57
+      ],
+      "sha256": "d6e2521be794714e06019fb2f5ab9b4bf32be6dd97a9a095dc4dab7331e5b443",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        707,
+        300
+      ]
+    },
+    "moss_spider_walk_start_006": {
+      "source": "walk_start",
+      "box": [
+        1034,
+        624,
+        1535,
+        933
+      ],
+      "bounds": [
+        1041,
+        631,
+        1528,
+        926
+      ],
+      "anchor": [
+        1284.5,
+        926
+      ],
+      "physical_size": [
+        231,
+        142
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        61
+      ],
+      "sha256": "4769e8b0b58eec765519bcce5884a31f3b8e04a1465f14c9fcc7193db4d51c83",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        474,
+        741
+      ]
+    },
+    "moss_spider_walk_001": {
+      "source": "walk",
+      "box": [
+        11,
+        4,
+        440,
+        224
+      ],
+      "bounds": [
+        17,
+        13,
+        433,
+        216
+      ],
+      "anchor": [
+        225.0,
+        216
+      ],
+      "physical_size": [
+        240,
+        123
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        82
+      ],
+      "sha256": "b3ec028bfa1642a55b7c80e5c7b831197a8d1f33a1c4ac535a194b4ed787f5d1",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        713,
+        135
+      ]
+    },
+    "moss_spider_walk_002": {
+      "source": "walk",
+      "box": [
+        453,
+        3,
+        873,
+        223
+      ],
+      "bounds": [
+        460,
+        12,
+        866,
+        216
+      ],
+      "anchor": [
+        663.0,
+        216
+      ],
+      "physical_size": [
+        236,
+        125
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        80
+      ],
+      "sha256": "f19a92f95abbbce307c7055ec6fd2c2dc5d42c4f6af0fd23e3e74168693e5e95",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1,
+        135
+      ]
+    },
+    "moss_spider_walk_003": {
+      "source": "walk",
+      "box": [
+        896,
+        2,
+        1313,
+        224
+      ],
+      "bounds": [
+        903,
+        11,
+        1305,
+        216
+      ],
+      "anchor": [
+        1104.0,
+        216
+      ],
+      "physical_size": [
+        235,
+        124
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        81
+      ],
+      "sha256": "54777f47ed4033aa91e5b02f6b6eeec0fdaf2cec55d20a1fac8bcf8fc71494d9",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        476,
+        135
+      ]
+    },
+    "moss_spider_walk_004": {
+      "source": "walk",
+      "box": [
+        1334,
+        0,
+        1751,
+        223
+      ],
+      "bounds": [
+        1344,
+        8,
+        1744,
+        216
+      ],
+      "anchor": [
+        1544.0,
+        216
+      ],
+      "physical_size": [
+        235,
+        127
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        78
+      ],
+      "sha256": "f3d6480917a5e4c8df026fd9ef8b1fa6239b7e12f4df40c88fcc150d2eb2328f",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        739,
+        1
+      ]
+    },
+    "moss_spider_walk_005": {
+      "source": "walk",
+      "box": [
+        15,
+        222,
+        433,
+        444
+      ],
+      "bounds": [
+        26,
+        230,
+        426,
+        437
+      ],
+      "anchor": [
+        226.0,
+        437
+      ],
+      "physical_size": [
+        236,
+        126
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        79
+      ],
+      "sha256": "3d6e1cd9ccc574aaf4ac9f5672d52acbde197c0265a0951ef11e1de2577cd351",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        976,
+        1
+      ]
+    },
+    "moss_spider_walk_006": {
+      "source": "walk",
+      "box": [
+        454,
+        223,
+        872,
+        445
+      ],
+      "bounds": [
+        464,
+        231,
+        864,
+        438
+      ],
+      "anchor": [
+        664.0,
+        438
+      ],
+      "physical_size": [
+        236,
+        126
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        79
+      ],
+      "sha256": "b24e547f30c207b70300617345dff3c3d51ed8bfd4b3932bf7b56e2f2d7aa9dd",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1214,
+        1
+      ]
+    },
+    "moss_spider_walk_007": {
+      "source": "walk",
+      "box": [
+        895,
+        223,
+        1314,
+        444
+      ],
+      "bounds": [
+        902,
+        231,
+        1306,
+        437
+      ],
+      "anchor": [
+        1104.0,
+        437
+      ],
+      "physical_size": [
+        235,
+        125
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        80
+      ],
+      "sha256": "081005690f32b42356edcbf71b5f80bc4db668681da8091358035dd6cc792fc3",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        239,
+        135
+      ]
+    },
+    "moss_spider_walk_008": {
+      "source": "walk",
+      "box": [
+        1334,
+        225,
+        1757,
+        444
+      ],
+      "bounds": [
+        1343,
+        233,
+        1750,
+        436
+      ],
+      "anchor": [
+        1546.5,
+        436
+      ],
+      "physical_size": [
+        238,
+        123
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        81
+      ],
+      "sha256": "42049d0fd693995ef8dfb9b573f878a90616c0a183db668cdf9bf4b06a7be096",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        955,
+        135
+      ]
+    },
+    "moss_spider_walk_009": {
+      "source": "walk",
+      "box": [
+        15,
+        445,
+        434,
+        660
+      ],
+      "bounds": [
+        24,
+        455,
+        427,
+        653
+      ],
+      "anchor": [
+        225.5,
+        653
+      ],
+      "physical_size": [
+        235,
+        120
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        84
+      ],
+      "sha256": "6197ceb92814f2be7d7bb11477784c6e68eac4cbeef34310a68673bcc7eb41cc",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        240,
+        262
+      ]
+    },
+    "moss_spider_walk_010": {
+      "source": "walk",
+      "box": [
+        455,
+        446,
+        875,
+        658
+      ],
+      "bounds": [
+        462,
+        454,
+        868,
+        650
+      ],
+      "anchor": [
+        665.0,
+        650
+      ],
+      "physical_size": [
+        237,
+        120
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        86
+      ],
+      "sha256": "bcae1af2fb034399445bdb6e6f6e030c469a3e1359be2315b9123b621c1d35e0",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1,
+        262
+      ]
+    },
+    "moss_spider_walk_011": {
+      "source": "walk",
+      "box": [
+        893,
+        450,
+        1313,
+        658
+      ],
+      "bounds": [
+        901,
+        458,
+        1305,
+        651
+      ],
+      "anchor": [
+        1103.0,
+        651
+      ],
+      "physical_size": [
+        237,
+        117
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        88
+      ],
+      "sha256": "92b4b5b199eb63969f285ac160a32c7f06ed462a746d3a931d3a5d63a722b601",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        709,
+        384
+      ]
+    },
+    "moss_spider_walk_012": {
+      "source": "walk",
+      "box": [
+        1333,
+        452,
+        1751,
+        657
+      ],
+      "bounds": [
+        1340,
+        460,
+        1744,
+        650
+      ],
+      "anchor": [
+        1542.0,
+        650
+      ],
+      "physical_size": [
+        235,
+        115
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        90
+      ],
+      "sha256": "aed21a2d641ff30820f192154d22d9bddc6f9e290b14c6e86158764e9f86da95",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        242,
+        505
+      ]
+    },
+    "moss_spider_walk_013": {
+      "source": "walk",
+      "box": [
+        12,
+        672,
+        433,
+        878
+      ],
+      "bounds": [
+        19,
+        680,
+        425,
+        871
+      ],
+      "anchor": [
+        222.0,
+        871
+      ],
+      "physical_size": [
+        236,
+        116
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        89
+      ],
+      "sha256": "3539f5f99266682e58f5b6467df2bff886e6772d20046a08df997d9e262b8e4c",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1178,
+        384
+      ]
+    },
+    "moss_spider_walk_014": {
+      "source": "walk",
+      "box": [
+        452,
+        674,
+        875,
+        879
+      ],
+      "bounds": [
+        459,
+        683,
+        867,
+        872
+      ],
+      "anchor": [
+        663.0,
+        872
+      ],
+      "physical_size": [
+        238,
+        117
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        89
+      ],
+      "sha256": "fa9f0677e385a870e0e0821a95de8bda16c1eb258ed87a6f992d460b7212ad58",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        469,
+        384
+      ]
+    },
+    "moss_spider_walk_015": {
+      "source": "walk",
+      "box": [
+        891,
+        678,
+        1319,
+        880
+      ],
+      "bounds": [
+        898,
+        687,
+        1311,
+        876
+      ],
+      "anchor": [
+        1104.5,
+        876
+      ],
+      "physical_size": [
+        239,
+        115
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        89
+      ],
+      "sha256": "898a78508848406cba871b5caf51459ca27841804bad9a39fb7febbd8d9d5f53",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1,
+        505
+      ]
+    },
+    "moss_spider_walk_016": {
+      "source": "walk",
+      "box": [
+        1330,
+        680,
+        1756,
+        880
+      ],
+      "bounds": [
+        1337,
+        688,
+        1749,
+        875
+      ],
+      "anchor": [
+        1543.0,
+        875
+      ],
+      "physical_size": [
+        242,
+        114
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        91
+      ],
+      "sha256": "85f07d4d39765edc3ab558e760d568e45b09d87ab10695aa1d40bf810a07b980",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        479,
+        505
+      ]
+    },
+    "moss_spider_walk_stop_001": {
+      "source": "walk_stop",
+      "box": [
+        11,
+        113,
+        504,
+        434
+      ],
+      "bounds": [
+        19,
+        125,
+        497,
+        427
+      ],
+      "anchor": [
+        258.0,
+        427
+      ],
+      "physical_size": [
+        234,
+        154
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        51
+      ],
+      "sha256": "352d302c820a3c0491bd11a8680f53294c90659c5532302996e07b9295dc6c58",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        242,
+        685
+      ]
+    },
+    "moss_spider_walk_stop_002": {
+      "source": "walk_stop",
+      "box": [
+        525,
+        112,
+        1021,
+        432
+      ],
+      "bounds": [
+        538,
+        124,
+        1014,
+        425
+      ],
+      "anchor": [
+        776.0,
+        425
+      ],
+      "physical_size": [
+        236,
+        153
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        52
+      ],
+      "sha256": "65b5debb316e044fbae74dbde66c4cd457c46c2e84ce78bdaf05312b43d5a7f8",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        240,
+        841
+      ]
+    },
+    "moss_spider_walk_stop_003": {
+      "source": "walk_stop",
+      "box": [
+        1042,
+        113,
+        1536,
+        427
+      ],
+      "bounds": [
+        1056,
+        123,
+        1531,
+        420
+      ],
+      "anchor": [
+        1293.5,
+        420
+      ],
+      "physical_size": [
+        236,
+        150
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        54
+      ],
+      "sha256": "06d142f69e4e554894bb075d6b1cbdc1ba96e460d6ee63c0c9dcc52980f610d5",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        480,
+        1150
+      ]
+    },
+    "moss_spider_walk_stop_004": {
+      "source": "walk_stop",
+      "box": [
+        11,
+        617,
+        500,
+        942
+      ],
+      "bounds": [
+        21,
+        628,
+        493,
+        935
+      ],
+      "anchor": [
+        257.0,
+        935
+      ],
+      "physical_size": [
+        232,
+        155
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        50
+      ],
+      "sha256": "c162642ab63dba0d280162e69156460a6692bb035160e9f59f96311e323f500f",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1192,
+        526
+      ]
+    },
+    "moss_spider_walk_stop_005": {
+      "source": "walk_stop",
+      "box": [
+        520,
+        620,
+        1016,
+        939
+      ],
+      "bounds": [
+        532,
+        631,
+        1009,
+        932
+      ],
+      "anchor": [
+        770.5,
+        932
+      ],
+      "physical_size": [
+        236,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        53
+      ],
+      "sha256": "826535cf6700f02a0a4f6e17b2e2b7136017df8a953196d067e4a5f880c0571f",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        968,
+        996
+      ]
+    },
+    "moss_spider_walk_stop_006": {
+      "source": "walk_stop",
+      "box": [
+        1037,
+        621,
+        1534,
+        941
+      ],
+      "bounds": [
+        1050,
+        631,
+        1526,
+        934
+      ],
+      "anchor": [
+        1288.0,
+        934
+      ],
+      "physical_size": [
+        237,
+        153
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        52
+      ],
+      "sha256": "1c39c0d12e7490c7a31b9a415da2d543b42e85ac75c387551ad53b4ff02cab01",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        841
+      ]
+    },
+    "moss_spider_run_start_001": {
+      "source": "run_start",
+      "box": [
+        12,
+        136,
+        464,
+        428
+      ],
+      "bounds": [
+        19,
+        144,
+        457,
+        421
+      ],
+      "anchor": [
+        238.0,
+        421
+      ],
+      "physical_size": [
+        233,
+        150
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        54
+      ],
+      "sha256": "8ed70acf181c75c918df42131853f61d67e64751361e6be89efaf1f4ccc12dfb",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        954,
+        1150
+      ]
+    },
+    "moss_spider_run_start_002": {
+      "source": "run_start",
+      "box": [
+        475,
+        151,
+        939,
+        427
+      ],
+      "bounds": [
+        481,
+        159,
+        932,
+        420
+      ],
+      "anchor": [
+        706.5,
+        420
+      ],
+      "physical_size": [
+        239,
+        142
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        62
+      ],
+      "sha256": "cbfc0159ff68abbe736d91a6d82316d68cb6c7b80ccde3df1eeae2ba66213d56",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1178,
+        596
+      ]
+    },
+    "moss_spider_run_start_003": {
+      "source": "run_start",
+      "box": [
+        945,
+        162,
+        1403,
+        428
+      ],
+      "bounds": [
+        952,
+        171,
+        1395,
+        421
+      ],
+      "anchor": [
+        1173.5,
+        421
+      ],
+      "physical_size": [
+        237,
+        139
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        66
+      ],
+      "sha256": "cacaf25f23733e6871c9c8a72755a118f178a4018ab95049f2191ed5b4658952",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        709,
+        1028
+      ]
+    },
+    "moss_spider_run_start_004": {
+      "source": "run_start",
+      "box": [
+        6,
+        675,
+        466,
+        949
+      ],
+      "bounds": [
+        13,
+        685,
+        458,
+        943
+      ],
+      "anchor": [
+        235.5,
+        943
+      ],
+      "physical_size": [
+        238,
+        141
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        62
+      ],
+      "sha256": "bd39a9b62576926c685c79a28774f11821e3d305247896b59f520f8a0df02f4d",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1200,
+        741
+      ]
+    },
+    "moss_spider_run_start_005": {
+      "source": "run_start",
+      "box": [
+        474,
+        678,
+        931,
+        939
+      ],
+      "bounds": [
+        481,
+        686,
+        922,
+        933
+      ],
+      "anchor": [
+        701.5,
+        933
+      ],
+      "physical_size": [
+        236,
+        136
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        68
+      ],
+      "sha256": "7b98401d79fbea67c8c0d6028e5c11b232034913b634e86b9013f1548d3b47fd",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        981,
+        1170
+      ]
+    },
+    "moss_spider_run_start_006": {
+      "source": "run_start",
+      "box": [
+        943,
+        678,
+        1404,
+        929
+      ],
+      "bounds": [
+        950,
+        689,
+        1397,
+        922
+      ],
+      "anchor": [
+        1173.5,
+        922
+      ],
+      "physical_size": [
+        238,
+        129
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        75
+      ],
+      "sha256": "4ca1fafbda741e5e6b477b6a693013cf6e3702078f1f95193aa73f157facdfc4",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        259,
+        1
+      ]
+    },
+    "moss_spider_run_001": {
+      "source": "run",
+      "box": [
+        31,
+        5,
+        406,
+        228
+      ],
+      "bounds": [
+        41,
+        15,
+        399,
+        221
+      ],
+      "anchor": [
+        220.0,
+        221
+      ],
+      "physical_size": [
+        233,
+        139
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        67
+      ],
+      "sha256": "2078f5d5fab68cb244f919375caea1ca7fb9060ca5dd7419a41abfb438873a06",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        948,
+        1028
+      ]
+    },
+    "moss_spider_run_002": {
+      "source": "run",
+      "box": [
+        447,
+        4,
+        827,
+        226
+      ],
+      "bounds": [
+        458,
+        12,
+        820,
+        219
+      ],
+      "anchor": [
+        639.0,
+        219
+      ],
+      "physical_size": [
+        237,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        66
+      ],
+      "sha256": "c0f0ff0a4522e97b9decff0cb2f0ee36656efc099c3c1a8fe20fba307452371a",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        1028
+      ]
+    },
+    "moss_spider_run_003": {
+      "source": "run",
+      "box": [
+        861,
+        4,
+        1244,
+        225
+      ],
+      "bounds": [
+        868,
+        11,
+        1237,
+        217
+      ],
+      "anchor": [
+        1052.5,
+        217
+      ],
+      "physical_size": [
+        237,
+        139
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        67
+      ],
+      "sha256": "ae5b37d3b3bcdafbaf2b2305e31db5a7d3549c9aff35c7f8137481a12b6d685f",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        470,
+        1028
+      ]
+    },
+    "moss_spider_run_004": {
+      "source": "run",
+      "box": [
+        1277,
+        5,
+        1666,
+        223
+      ],
+      "bounds": [
+        1284,
+        12,
+        1658,
+        216
+      ],
+      "anchor": [
+        1471.0,
+        216
+      ],
+      "physical_size": [
+        242,
+        136
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        68
+      ],
+      "sha256": "0d6482280d2a0ecec5761dc3c94f7df2862b6af0fd68d815a136aef224de908f",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        737,
+        1170
+      ]
+    },
+    "moss_spider_run_005": {
+      "source": "run",
+      "box": [
+        14,
+        238,
+        418,
+        460
+      ],
+      "bounds": [
+        21,
+        246,
+        411,
+        452
+      ],
+      "anchor": [
+        216.0,
+        452
+      ],
+      "physical_size": [
+        251,
+        137
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        19,
+        68
+      ],
+      "sha256": "cffa38d4a3e23d1be97f4614a40f8d2dae5017721bb2080658fdb559f2a18727",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        1170
+      ]
+    },
+    "moss_spider_run_006": {
+      "source": "run",
+      "box": [
+        433,
+        237,
+        843,
+        450
+      ],
+      "bounds": [
+        440,
+        245,
+        836,
+        442
+      ],
+      "anchor": [
+        638.0,
+        442
+      ],
+      "physical_size": [
+        256,
+        132
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        16,
+        73
+      ],
+      "sha256": "876b1bfe4996f46a2a32d539c053cfb1bafb78be7bd76c6ff996e61b3905dbc9",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1,
+        1
+      ]
+    },
+    "moss_spider_run_007": {
+      "source": "run",
+      "box": [
+        850,
+        238,
+        1260,
+        453
+      ],
+      "bounds": [
+        857,
+        245,
+        1253,
+        445
+      ],
+      "anchor": [
+        1055.0,
+        445
+      ],
+      "physical_size": [
+        255,
+        134
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        16,
+        71
+      ],
+      "sha256": "53cbe795ce57540a0db9db34675cb446e57ccbd5538d4cd7d1a2f6f81adade3f",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        240,
+        1309
+      ]
+    },
+    "moss_spider_run_008": {
+      "source": "run",
+      "box": [
+        1273,
+        237,
+        1672,
+        460
+      ],
+      "bounds": [
+        1280,
+        246,
+        1666,
+        452
+      ],
+      "anchor": [
+        1473.0,
+        452
+      ],
+      "physical_size": [
+        250,
+        137
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        19,
+        67
+      ],
+      "sha256": "71a8cfe07f4c28bb3b80866c5d2cddc84cae387d8d26314eb545787c20fa8c33",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        254,
+        1170
+      ]
+    },
+    "moss_spider_run_009": {
+      "source": "run",
+      "box": [
+        24,
+        471,
+        424,
+        696
+      ],
+      "bounds": [
+        31,
+        481,
+        417,
+        689
+      ],
+      "anchor": [
+        224.0,
+        689
+      ],
+      "physical_size": [
+        248,
+        141
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        20,
+        65
+      ],
+      "sha256": "c5d1a53b462916c5745dcebe41f9af2a8c3e68f991c34dad8d539fa0f26606c1",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        707,
+        741
+      ]
+    },
+    "moss_spider_run_010": {
+      "source": "run",
+      "box": [
+        445,
+        474,
+        839,
+        690
+      ],
+      "bounds": [
+        452,
+        483,
+        832,
+        683
+      ],
+      "anchor": [
+        642.0,
+        683
+      ],
+      "physical_size": [
+        244,
+        135
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        22,
+        70
+      ],
+      "sha256": "b2363baed9a56754cb6bcd8546c4499fbe57a061ed7be9aecc8417e841ea04d3",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1219,
+        1170
+      ]
+    },
+    "moss_spider_run_011": {
+      "source": "run",
+      "box": [
+        852,
+        475,
+        1255,
+        698
+      ],
+      "bounds": [
+        859,
+        484,
+        1247,
+        691
+      ],
+      "anchor": [
+        1053.0,
+        691
+      ],
+      "physical_size": [
+        251,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        19,
+        65
+      ],
+      "sha256": "75652e6ebf782130716203547bd594e11129d9f1144e30aa758a36be13c1cd7d",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        470,
+        885
+      ]
+    },
+    "moss_spider_run_012": {
+      "source": "run",
+      "box": [
+        1266,
+        476,
+        1662,
+        688
+      ],
+      "bounds": [
+        1273,
+        486,
+        1654,
+        680
+      ],
+      "anchor": [
+        1463.5,
+        680
+      ],
+      "physical_size": [
+        245,
+        133
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        22,
+        72
+      ],
+      "sha256": "f1c9a88291168673d1a4276471b96fc3e82c08937cac3416b1989dbfdc0b9347",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1216,
+        1309
+      ]
+    },
+    "moss_spider_run_013": {
+      "source": "run",
+      "box": [
+        19,
+        709,
+        410,
+        927
+      ],
+      "bounds": [
+        26,
+        716,
+        403,
+        920
+      ],
+      "anchor": [
+        214.5,
+        920
+      ],
+      "physical_size": [
+        243,
+        134
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        70
+      ],
+      "sha256": "14ac6c0ed2290481a8c37afbeccffbd6d7df05fb3ae26fb783aeee369c6e4f1e",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        497,
+        1309
+      ]
+    },
+    "moss_spider_run_014": {
+      "source": "run",
+      "box": [
+        441,
+        708,
+        826,
+        927
+      ],
+      "bounds": [
+        449,
+        716,
+        819,
+        920
+      ],
+      "anchor": [
+        634.0,
+        920
+      ],
+      "physical_size": [
+        239,
+        134
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        70
+      ],
+      "sha256": "03cf6a96d81d1e087018a69043056a1fbce2ddf2f0abb1101eec7d39f64ebd67",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        742,
+        1309
+      ]
+    },
+    "moss_spider_run_015": {
+      "source": "run",
+      "box": [
+        862,
+        708,
+        1247,
+        936
+      ],
+      "bounds": [
+        869,
+        715,
+        1239,
+        929
+      ],
+      "anchor": [
+        1054.0,
+        929
+      ],
+      "physical_size": [
+        241,
+        141
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        63
+      ],
+      "sha256": "f72c05712f4162e77ff093ce1b943d6967e59eda7ab9419c4528ad63bdc4eeb0",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        957,
+        741
+      ]
+    },
+    "moss_spider_run_016": {
+      "source": "run",
+      "box": [
+        1280,
+        709,
+        1661,
+        936
+      ],
+      "bounds": [
+        1293,
+        716,
+        1654,
+        928
+      ],
+      "anchor": [
+        1473.5,
+        928
+      ],
+      "physical_size": [
+        237,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        65
+      ],
+      "sha256": "724b279485846b753fcab9c41f38430e12b8cbc5a8432c1181277dbbd88369ef",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1203,
+        885
+      ]
+    },
+    "moss_spider_run_stop_001": {
+      "source": "run_stop",
+      "box": [
+        8,
+        124,
+        504,
+        419
+      ],
+      "bounds": [
+        14,
+        131,
+        498,
+        411
+      ],
+      "anchor": [
+        256.0,
+        411
+      ],
+      "physical_size": [
+        238,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        64
+      ],
+      "sha256": "611fe9866813fe143d998c6917c9feb7dd2265580054bb088a2193aa738893de",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        723,
+        885
+      ]
+    },
+    "moss_spider_run_stop_002": {
+      "source": "run_stop",
+      "box": [
+        519,
+        124,
+        1020,
+        429
+      ],
+      "bounds": [
+        526,
+        131,
+        1013,
+        422
+      ],
+      "anchor": [
+        769.5,
+        422
+      ],
+      "physical_size": [
+        240,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        58
+      ],
+      "sha256": "25fa55b88ba6202b9611e1f38f974cfba693ecf7990345b2e7e65b5003f43343",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        968,
+        151
+      ]
+    },
+    "moss_spider_run_stop_003": {
+      "source": "run_stop",
+      "box": [
+        1037,
+        140,
+        1532,
+        437
+      ],
+      "bounds": [
+        1044,
+        149,
+        1525,
+        430
+      ],
+      "anchor": [
+        1284.5,
+        430
+      ],
+      "physical_size": [
+        236,
+        142
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        62
+      ],
+      "sha256": "15d272cf0b3113ada80798bd3d7aee57401eab4fd994472c0c9e40e9aae58d6e",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        741
+      ]
+    },
+    "moss_spider_run_stop_004": {
+      "source": "run_stop",
+      "box": [
+        16,
+        640,
+        502,
+        945
+      ],
+      "bounds": [
+        25,
+        648,
+        495,
+        937
+      ],
+      "anchor": [
+        260.0,
+        937
+      ],
+      "physical_size": [
+        232,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        58
+      ],
+      "sha256": "5589c537d3e80bf32bac64308d2a931afdaaea0c32bcfef3bbceef0217bf7372",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        941,
+        1
+      ]
+    },
+    "moss_spider_run_stop_005": {
+      "source": "run_stop",
+      "box": [
+        519,
+        642,
+        1017,
+        958
+      ],
+      "bounds": [
+        526,
+        650,
+        1011,
+        952
+      ],
+      "anchor": [
+        768.5,
+        952
+      ],
+      "physical_size": [
+        239,
+        152
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        52
+      ],
+      "sha256": "9497ded72296154b575fd13efc4fa4e6c93b6f7fb9b74d7bd6e84546197ede3d",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        715,
+        841
+      ]
+    },
+    "moss_spider_run_stop_006": {
+      "source": "run_stop",
+      "box": [
+        1036,
+        643,
+        1535,
+        959
+      ],
+      "bounds": [
+        1043,
+        651,
+        1528,
+        952
+      ],
+      "anchor": [
+        1285.5,
+        952
+      ],
+      "physical_size": [
+        239,
+        153
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        52
+      ],
+      "sha256": "d26366282f7774563eb170eeb414743e3c9acc7de9f0b0433b2381cb3d08b6e5",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1178,
+        685
+      ]
+    },
+    "moss_spider_turn_001": {
+      "source": "turn",
+      "box": [
+        10,
+        68,
+        312,
+        267
+      ],
+      "bounds": [
+        17,
+        76,
+        305,
+        260
+      ],
+      "anchor": [
+        161.0,
+        260
+      ],
+      "physical_size": [
+        237,
+        155
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        51
+      ],
+      "sha256": "e3f6835102ef0e3e2defdbdf3d5231e2a7cfdecc3695d7a8be70ccb51c8c639b",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        953,
+        526
+      ]
+    },
+    "moss_spider_turn_002": {
+      "source": "turn",
+      "box": [
+        324,
+        69,
+        626,
+        267
+      ],
+      "bounds": [
+        331,
+        77,
+        619,
+        260
+      ],
+      "anchor": [
+        475.0,
+        260
+      ],
+      "physical_size": [
+        238,
+        156
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        50
+      ],
+      "sha256": "77a974c9827d8845e1e0ab1e5f3c5856a7a147bff9a61e78c9e0cd8185ba6f35",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        480,
+        526
+      ]
+    },
+    "moss_spider_turn_003": {
+      "source": "turn",
+      "box": [
+        636,
+        67,
+        937,
+        271
+      ],
+      "bounds": [
+        643,
+        75,
+        930,
+        264
+      ],
+      "anchor": [
+        786.5,
+        264
+      ],
+      "physical_size": [
+        235,
+        160
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        46
+      ],
+      "sha256": "95cfea86e1d15a35ba24f5984a2f4368396af4df7d8d936574d8428157cad9c0",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        705,
+        363
+      ]
+    },
+    "moss_spider_turn_004": {
+      "source": "turn",
+      "box": [
+        951,
+        67,
+        1243,
+        273
+      ],
+      "bounds": [
+        959,
+        75,
+        1236,
+        266
+      ],
+      "anchor": [
+        1097.5,
+        266
+      ],
+      "physical_size": [
+        229,
+        161
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        45
+      ],
+      "sha256": "487f89c393f48bdb5995e91c22eb537b69e801d1c0035676556d519b507e4afb",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        236,
+        363
+      ]
+    },
+    "moss_spider_turn_005": {
+      "source": "turn",
+      "box": [
+        12,
+        377,
+        304,
+        588
+      ],
+      "bounds": [
+        19,
+        385,
+        297,
+        581
+      ],
+      "anchor": [
+        158.0,
+        581
+      ],
+      "physical_size": [
+        229,
+        164
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        30,
+        41
+      ],
+      "sha256": "2bea1132797b2915376d74138b865e6d191e0021d65f598a0fc8f362d674c6ea",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        682,
+        188
+      ]
+    },
+    "moss_spider_turn_006": {
+      "source": "turn",
+      "box": [
+        333,
+        373,
+        615,
+        592
+      ],
+      "bounds": [
+        340,
+        381,
+        608,
+        585
+      ],
+      "anchor": [
+        474.0,
+        585
+      ],
+      "physical_size": [
+        219,
+        172
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        34,
+        35
+      ],
+      "sha256": "e0cb2df9f84a3a85c57c7cacb8b596fcba07bd8cdea5b4d4c6320a9cc6aceac5",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        222,
+        188
+      ]
+    },
+    "moss_spider_turn_007": {
+      "source": "turn",
+      "box": [
+        653,
+        369,
+        915,
+        592
+      ],
+      "bounds": [
+        661,
+        376,
+        908,
+        585
+      ],
+      "anchor": [
+        784.5,
+        585
+      ],
+      "physical_size": [
+        206,
+        176
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        41,
+        31
+      ],
+      "sha256": "75033cb5045be1520c4701d0f3d208d71009b6bffb98bdb9906a3876d183168b",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1010,
+        1
+      ]
+    },
+    "moss_spider_turn_008": {
+      "source": "turn",
+      "box": [
+        980,
+        362,
+        1226,
+        589
+      ],
+      "bounds": [
+        988,
+        369,
+        1219,
+        582
+      ],
+      "anchor": [
+        1103.5,
+        582
+      ],
+      "physical_size": [
+        191,
+        177
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        47,
+        29
+      ],
+      "sha256": "be64563354ec5258d6a300cbac750d70dee8bf088c3651f46622a8daefd73fae",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        817,
+        1
+      ]
+    },
+    "moss_spider_turn_009": {
+      "source": "turn",
+      "box": [
+        36,
+        673,
+        281,
+        898
+      ],
+      "bounds": [
+        43,
+        680,
+        273,
+        891
+      ],
+      "anchor": [
+        158.0,
+        891
+      ],
+      "physical_size": [
+        192,
+        176
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        48,
+        30
+      ],
+      "sha256": "27f860a6faa38e8bb0efe8d38b376c1c93857cb02db84f3e368793979c7cf5ce",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1218,
+        1
+      ]
+    },
+    "moss_spider_turn_010": {
+      "source": "turn",
+      "box": [
+        343,
+        669,
+        582,
+        897
+      ],
+      "bounds": [
+        351,
+        677,
+        575,
+        890
+      ],
+      "anchor": [
+        463.0,
+        890
+      ],
+      "physical_size": [
+        189,
+        178
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        49,
+        28
+      ],
+      "sha256": "b305b7dfe9f7a69f758b59e140a38c5d7a39a36f7a4125ed9bf8cd635fac8529",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        626,
+        1
+      ]
+    },
+    "moss_spider_turn_011": {
+      "source": "turn",
+      "box": [
+        657,
+        666,
+        907,
+        899
+      ],
+      "bounds": [
+        666,
+        674,
+        900,
+        891
+      ],
+      "anchor": [
+        783.0,
+        891
+      ],
+      "physical_size": [
+        195,
+        182
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        46,
+        24
+      ],
+      "sha256": "8742ffecdab65ae7d154d1b4823c01b434cfbc242b3740770ef91cee3e7c5b63",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        210,
+        1
+      ]
+    },
+    "moss_spider_turn_012": {
+      "source": "turn",
+      "box": [
+        967,
+        665,
+        1231,
+        899
+      ],
+      "bounds": [
+        975,
+        672,
+        1223,
+        892
+      ],
+      "anchor": [
+        1099.0,
+        892
+      ],
+      "physical_size": [
+        207,
+        185
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        40,
+        22
+      ],
+      "sha256": "28a95df5408a40a396e9c8931a1faff74b30aea3275384af3c6638b1d5396bed",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        1
+      ]
+    },
+    "moss_spider_turn_013": {
+      "source": "turn",
+      "box": [
+        16,
+        983,
+        295,
+        1213
+      ],
+      "bounds": [
+        23,
+        990,
+        287,
+        1206
+      ],
+      "anchor": [
+        155.0,
+        1206
+      ],
+      "physical_size": [
+        217,
+        178
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        35,
+        26
+      ],
+      "sha256": "d6ab30be72b4eb5dcc313085e6784832adb15864f674403e52f168d6d48b875e",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        407,
+        1
+      ]
+    },
+    "moss_spider_turn_014": {
+      "source": "turn",
+      "box": [
+        330,
+        985,
+        608,
+        1205
+      ],
+      "bounds": [
+        337,
+        992,
+        600,
+        1198
+      ],
+      "anchor": [
+        468.5,
+        1198
+      ],
+      "physical_size": [
+        219,
+        173
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        35,
+        34
+      ],
+      "sha256": "d6a002f5469868556bb843c267ee86e4dd1cc9062112dc4ae018b8da00c0e7f9",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        188
+      ]
+    },
+    "moss_spider_turn_015": {
+      "source": "turn",
+      "box": [
+        635,
+        990,
+        926,
+        1199
+      ],
+      "bounds": [
+        642,
+        998,
+        918,
+        1192
+      ],
+      "anchor": [
+        780.0,
+        1192
+      ],
+      "physical_size": [
+        229,
+        163
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        30,
+        43
+      ],
+      "sha256": "34a60d726209eba4794f92a60f6adeeb8602b58df331f7f9d0e3012423e7315c",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        913,
+        188
+      ]
+    },
+    "moss_spider_turn_016": {
+      "source": "turn",
+      "box": [
+        948,
+        990,
+        1245,
+        1198
+      ],
+      "bounds": [
+        956,
+        997,
+        1238,
+        1192
+      ],
+      "anchor": [
+        1097.0,
+        1192
+      ],
+      "physical_size": [
+        233,
+        161
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        44
+      ],
+      "sha256": "2eb190fc01f2fc59bb455e6eadfc8a1bf16a1b994a9881206de95d2ebee37312",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        363
+      ]
+    },
+    "moss_spider_alert_001": {
+      "source": "alert",
+      "box": [
+        25,
+        114,
+        512,
+        416
+      ],
+      "bounds": [
+        32,
+        121,
+        506,
+        409
+      ],
+      "anchor": [
+        269.0,
+        409
+      ],
+      "physical_size": [
+        232,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        59
+      ],
+      "sha256": "5ce40ba7ac4268fb271fad2bede88cda706bb0cd3595f981d3b80c9b9e3431c2",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        473,
+        300
+      ]
+    },
+    "moss_spider_alert_002": {
+      "source": "alert",
+      "box": [
+        518,
+        115,
+        1000,
+        415
+      ],
+      "bounds": [
+        524,
+        122,
+        994,
+        408
+      ],
+      "anchor": [
+        759.0,
+        408
+      ],
+      "physical_size": [
+        232,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        59
+      ],
+      "sha256": "ddfd800f848a09b69d1cd463f7ec78b52dbbfd4c57a525d006ffef71a15b5d96",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        941,
+        300
+      ]
+    },
+    "moss_spider_alert_003": {
+      "source": "alert",
+      "box": [
+        1030,
+        115,
+        1512,
+        413
+      ],
+      "bounds": [
+        1037,
+        122,
+        1504,
+        406
+      ],
+      "anchor": [
+        1270.5,
+        406
+      ],
+      "physical_size": [
+        231,
+        145
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        60
+      ],
+      "sha256": "203747be5100f2c0183b22a2a889d67d640b4a773b3f344a0ae0b567c5aa4268",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        465,
+        448
+      ]
+    },
+    "moss_spider_alert_004": {
+      "source": "alert",
+      "box": [
+        26,
+        619,
+        511,
+        915
+      ],
+      "bounds": [
+        32,
+        626,
+        504,
+        908
+      ],
+      "anchor": [
+        268.0,
+        908
+      ],
+      "physical_size": [
+        232,
+        141
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        29,
+        63
+      ],
+      "sha256": "bf38912cedbed926c214d6a0749b120ffd324ad927ced7d34e496be2db655d4f",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        236,
+        885
+      ]
+    },
+    "moss_spider_alert_005": {
+      "source": "alert",
+      "box": [
+        518,
+        616,
+        1005,
+        912
+      ],
+      "bounds": [
+        525,
+        624,
+        998,
+        905
+      ],
+      "anchor": [
+        761.5,
+        905
+      ],
+      "physical_size": [
+        234,
+        143
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        62
+      ],
+      "sha256": "dc86b5dfd79ea7283948695dc49669ca2f675699e7aa800f1e89dd1b5f54cd66",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        479,
+        596
+      ]
+    },
+    "moss_spider_alert_006": {
+      "source": "alert",
+      "box": [
+        1030,
+        606,
+        1517,
+        910
+      ],
+      "bounds": [
+        1036,
+        613,
+        1510,
+        904
+      ],
+      "anchor": [
+        1273.0,
+        904
+      ],
+      "physical_size": [
+        234,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        58
+      ],
+      "sha256": "8453d98b77c80c79735b34bd7beec96aef818d16b1595b73717e40e619ef9470",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        300
+      ]
+    },
+    "moss_spider_alert_idle_001": {
+      "source": "alert_idle",
+      "box": [
+        7,
+        93,
+        442,
+        366
+      ],
+      "bounds": [
+        14,
+        104,
+        434,
+        359
+      ],
+      "anchor": [
+        224.0,
+        359
+      ],
+      "physical_size": [
+        234,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        58
+      ],
+      "sha256": "f5385392862aa8a0046c6e9cae7bfdef4b877409526edf82956a56a9f45a3830",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        237,
+        300
+      ]
+    },
+    "moss_spider_alert_idle_002": {
+      "source": "alert_idle",
+      "box": [
+        451,
+        92,
+        886,
+        366
+      ],
+      "bounds": [
+        458,
+        103,
+        878,
+        359
+      ],
+      "anchor": [
+        668.0,
+        359
+      ],
+      "physical_size": [
+        235,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        58
+      ],
+      "sha256": "9b5e95cbdfef80fa057cc4856601541bcd0e22ffa86742d5bef72c0b4c7c13e2",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        468,
+        1
+      ]
+    },
+    "moss_spider_alert_idle_003": {
+      "source": "alert_idle",
+      "box": [
+        895,
+        89,
+        1329,
+        366
+      ],
+      "bounds": [
+        902,
+        97,
+        1321,
+        359
+      ],
+      "anchor": [
+        1111.5,
+        359
+      ],
+      "physical_size": [
+        234,
+        150
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        55
+      ],
+      "sha256": "51ec67f050aeb6ec787ec8cc7328f576b38a6436cf5d66346327d8239aba5bde",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        718,
+        1150
+      ]
+    },
+    "moss_spider_alert_idle_004": {
+      "source": "alert_idle",
+      "box": [
+        1338,
+        82,
+        1770,
+        366
+      ],
+      "bounds": [
+        1345,
+        91,
+        1763,
+        359
+      ],
+      "anchor": [
+        1554.0,
+        359
+      ],
+      "physical_size": [
+        233,
+        154
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        51
+      ],
+      "sha256": "a4825c0199f0613c7393a1d4c6d06ebf3829566f4e3ba00b1ff96b1cbf9dd443",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        478,
+        685
+      ]
+    },
+    "moss_spider_alert_idle_005": {
+      "source": "alert_idle",
+      "box": [
+        9,
+        519,
+        441,
+        812
+      ],
+      "bounds": [
+        16,
+        531,
+        434,
+        805
+      ],
+      "anchor": [
+        225.0,
+        805
+      ],
+      "physical_size": [
+        231,
+        157
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        46
+      ],
+      "sha256": "5606f4174db4103a7792615bf366a32ce029a10c6182f9937bac4138d49013af",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        526
+      ]
+    },
+    "moss_spider_alert_idle_006": {
+      "source": "alert_idle",
+      "box": [
+        451,
+        529,
+        886,
+        812
+      ],
+      "bounds": [
+        458,
+        537,
+        878,
+        805
+      ],
+      "anchor": [
+        668.0,
+        805
+      ],
+      "physical_size": [
+        235,
+        153
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        52
+      ],
+      "sha256": "42bae95559e15b5fba494df866000c3ad1e61e2b7f75c2b045efd1b63d6a91f1",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        478,
+        841
+      ]
+    },
+    "moss_spider_alert_idle_007": {
+      "source": "alert_idle",
+      "box": [
+        895,
+        536,
+        1329,
+        811
+      ],
+      "bounds": [
+        902,
+        546,
+        1321,
+        804
+      ],
+      "anchor": [
+        1111.5,
+        804
+      ],
+      "physical_size": [
+        234,
+        148
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        56
+      ],
+      "sha256": "e4c5feebd1486723bad3297cc6752e48d8db9da6198b2ea83a1e3da662fb81c3",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1190,
+        1303
+      ]
+    },
+    "moss_spider_alert_idle_008": {
+      "source": "alert_idle",
+      "box": [
+        1338,
+        536,
+        1773,
+        811
+      ],
+      "bounds": [
+        1345,
+        545,
+        1765,
+        804
+      ],
+      "anchor": [
+        1555.0,
+        804
+      ],
+      "physical_size": [
+        235,
+        148
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        56
+      ],
+      "sha256": "cabf9e38b1794e63e921069c95318fbfd4bdf29e700814dd645cd7d89bc6ae68",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        953,
+        1303
+      ]
+    },
+    "moss_spider_attack_prepare_001": {
+      "source": "attack_prepare",
+      "box": [
+        6,
+        93,
+        444,
+        367
+      ],
+      "bounds": [
+        13,
+        102,
+        437,
+        360
+      ],
+      "anchor": [
+        225.0,
+        360
+      ],
+      "physical_size": [
+        234,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        59
+      ],
+      "sha256": "813f30c0cafa3014d6a746f23fb26f2fc87a4ee8667ed5d7a80b058ef8e875b7",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1210,
+        151
+      ]
+    },
+    "moss_spider_attack_prepare_002": {
+      "source": "attack_prepare",
+      "box": [
+        451,
+        99,
+        887,
+        367
+      ],
+      "bounds": [
+        458,
+        106,
+        879,
+        360
+      ],
+      "anchor": [
+        670.0,
+        360
+      ],
+      "physical_size": [
+        233,
+        144
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        61
+      ],
+      "sha256": "c7ab9f73f77d10b048a31bc12370a861d6dd1caceefe5bcb101ff9d954f9c6a2",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1171,
+        448
+      ]
+    },
+    "moss_spider_attack_prepare_003": {
+      "source": "attack_prepare",
+      "box": [
+        897,
+        101,
+        1328,
+        365
+      ],
+      "bounds": [
+        906,
+        108,
+        1320,
+        359
+      ],
+      "anchor": [
+        1118.0,
+        359
+      ],
+      "physical_size": [
+        228,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        65
+      ],
+      "sha256": "8cd15bfe5bf0d5ba5b4b25ce04bb3a468e35e8118100867f3005b9e4e5924ec8",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        240,
+        1028
+      ]
+    },
+    "moss_spider_attack_prepare_004": {
+      "source": "attack_prepare",
+      "box": [
+        1339,
+        104,
+        1769,
+        364
+      ],
+      "bounds": [
+        1349,
+        113,
+        1762,
+        357
+      ],
+      "anchor": [
+        1561.0,
+        357
+      ],
+      "physical_size": [
+        229,
+        137
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        67
+      ],
+      "sha256": "5377a8e33511f5381a12d2cf10da9590b51872cfa447902de5110736d61a2a17",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        506,
+        1170
+      ]
+    },
+    "moss_spider_attack_prepare_005": {
+      "source": "attack_prepare",
+      "box": [
+        9,
+        543,
+        440,
+        806
+      ],
+      "bounds": [
+        17,
+        552,
+        434,
+        799
+      ],
+      "anchor": [
+        229.0,
+        799
+      ],
+      "physical_size": [
+        229,
+        139
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        66
+      ],
+      "sha256": "db49efc3e6d1782d399ae3a182c5e62fd88ea6c19d609dbfe9817ec672268a4c",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1183,
+        1028
+      ]
+    },
+    "moss_spider_attack_prepare_006": {
+      "source": "attack_prepare",
+      "box": [
+        453,
+        535,
+        878,
+        801
+      ],
+      "bounds": [
+        461,
+        543,
+        871,
+        795
+      ],
+      "anchor": [
+        673.0,
+        795
+      ],
+      "physical_size": [
+        228,
+        143
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        61
+      ],
+      "sha256": "bf2d05338a794bcaaa1277c86d1cc395689a638481c4eaad0bdaf6ba432ade13",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        948,
+        596
+      ]
+    },
+    "moss_spider_attack_prepare_007": {
+      "source": "attack_prepare",
+      "box": [
+        892,
+        525,
+        1326,
+        802
+      ],
+      "bounds": [
+        900,
+        534,
+        1319,
+        795
+      ],
+      "anchor": [
+        1112.0,
+        795
+      ],
+      "physical_size": [
+        230,
+        148
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        57
+      ],
+      "sha256": "49a20dcf498dc811fb567dfbc6543f3d1a888ec555351f3e15d481530c4a04ee",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        236,
+        1
+      ]
+    },
+    "moss_spider_attack_prepare_008": {
+      "source": "attack_prepare",
+      "box": [
+        1335,
+        514,
+        1768,
+        802
+      ],
+      "bounds": [
+        1344,
+        524,
+        1760,
+        795
+      ],
+      "anchor": [
+        1556.0,
+        795
+      ],
+      "physical_size": [
+        229,
+        154
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        51
+      ],
+      "sha256": "6709e74817c2d77f10806f0d36849354ab6a986dcbc77aca0218edf79ba7d7d6",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        947,
+        685
+      ]
+    },
+    "moss_spider_attack_bite_001": {
+      "source": "attack_bite",
+      "box": [
+        9,
+        57,
+        359,
+        304
+      ],
+      "bounds": [
+        20,
+        65,
+        351,
+        297
+      ],
+      "anchor": [
+        185.5,
+        297
+      ],
+      "physical_size": [
+        237,
+        168
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        38
+      ],
+      "sha256": "ded9e5639a36e99320fb5c6d3c481dddf7a8858d87f3ef1899b8e764e5701b20",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        443,
+        188
+      ]
+    },
+    "moss_spider_attack_bite_002": {
+      "source": "attack_bite",
+      "box": [
+        372,
+        68,
+        722,
+        303
+      ],
+      "bounds": [
+        381,
+        79,
+        715,
+        296
+      ],
+      "anchor": [
+        546.5,
+        296
+      ],
+      "physical_size": [
+        240,
+        161
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        45
+      ],
+      "sha256": "cd167748888c2a8bde9eb6ea3b94c12ba2ae4ba49d512bac6a0e65f17dc0efd2",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1144,
+        188
+      ]
+    },
+    "moss_spider_attack_bite_003": {
+      "source": "attack_bite",
+      "box": [
+        735,
+        76,
+        1086,
+        303
+      ],
+      "bounds": [
+        743,
+        87,
+        1079,
+        296
+      ],
+      "anchor": [
+        908.5,
+        296
+      ],
+      "physical_size": [
+        239,
+        154
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        52
+      ],
+      "sha256": "16bd9def2c3a12ea94670281b11b409438965532e3c91baa5004ec15c7bcc57e",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        685
+      ]
+    },
+    "moss_spider_attack_bite_004": {
+      "source": "attack_bite",
+      "box": [
+        1092,
+        87,
+        1448,
+        306
+      ],
+      "bounds": [
+        1099,
+        98,
+        1440,
+        299
+      ],
+      "anchor": [
+        1264.5,
+        299
+      ],
+      "physical_size": [
+        242,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        55
+      ],
+      "sha256": "fece1c5f53d51f00a2ff6706ee3f5b44df1a1989a4236967da8ae12e1c160a39",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        724,
+        996
+      ]
+    },
+    "moss_spider_attack_bite_005": {
+      "source": "attack_bite",
+      "box": [
+        6,
+        446,
+        364,
+        665
+      ],
+      "bounds": [
+        13,
+        456,
+        357,
+        658
+      ],
+      "anchor": [
+        178.5,
+        658
+      ],
+      "physical_size": [
+        243,
+        150
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        56
+      ],
+      "sha256": "9839eaa69ea10b20932c77f042aeacdd90f7bc92f75381285bc4a79a71e98a4a",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        235,
+        1150
+      ]
+    },
+    "moss_spider_attack_bite_006": {
+      "source": "attack_bite",
+      "box": [
+        367,
+        448,
+        725,
+        665
+      ],
+      "bounds": [
+        374,
+        456,
+        718,
+        657
+      ],
+      "anchor": [
+        539.5,
+        657
+      ],
+      "physical_size": [
+        244,
+        148
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        59
+      ],
+      "sha256": "e38d2a15e60b7c9d56a8377138d257fb58f12d961c75837280f6a2985eb8d757",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        707,
+        1303
+      ]
+    },
+    "moss_spider_attack_bite_007": {
+      "source": "attack_bite",
+      "box": [
+        724,
+        451,
+        1088,
+        666
+      ],
+      "bounds": [
+        734,
+        459,
+        1081,
+        659
+      ],
+      "anchor": [
+        899.5,
+        659
+      ],
+      "physical_size": [
+        249,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        60
+      ],
+      "sha256": "fff18e35a7dbf5db16b43bd61ba70be4d32e5cc9723507cfe2363fb039a6d651",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        467,
+        151
+      ]
+    },
+    "moss_spider_attack_bite_008": {
+      "source": "attack_bite",
+      "box": [
+        1086,
+        454,
+        1448,
+        668
+      ],
+      "bounds": [
+        1097,
+        463,
+        1441,
+        661
+      ],
+      "anchor": [
+        1262.5,
+        661
+      ],
+      "physical_size": [
+        248,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        60
+      ],
+      "sha256": "d02f37d72a572716624c6be993eaed4133e3f683711344e35f002126784b0391",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        718,
+        151
+      ]
+    },
+    "moss_spider_attack_bite_009": {
+      "source": "attack_bite",
+      "box": [
+        2,
+        814,
+        360,
+        1035
+      ],
+      "bounds": [
+        12,
+        823,
+        353,
+        1028
+      ],
+      "anchor": [
+        177.5,
+        1028
+      ],
+      "physical_size": [
+        244,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        55
+      ],
+      "sha256": "0e5f2a285922f34c59987a5647c504b36dc7010716f005dda1599ccb8996b9fb",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        233,
+        996
+      ]
+    },
+    "moss_spider_attack_bite_010": {
+      "source": "attack_bite",
+      "box": [
+        367,
+        818,
+        724,
+        1039
+      ],
+      "bounds": [
+        376,
+        825,
+        717,
+        1032
+      ],
+      "anchor": [
+        541.5,
+        1032
+      ],
+      "physical_size": [
+        243,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        54
+      ],
+      "sha256": "a58556c8b513afa73d7d1a7fc92399f69358e89817169c683e3dfec87af8ebf2",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        479,
+        996
+      ]
+    },
+    "moss_spider_attack_bite_011": {
+      "source": "attack_bite",
+      "box": [
+        730,
+        818,
+        1087,
+        1047
+      ],
+      "bounds": [
+        740,
+        826,
+        1080,
+        1040
+      ],
+      "anchor": [
+        905.5,
+        1040
+      ],
+      "physical_size": [
+        244,
+        157
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        49
+      ],
+      "sha256": "fffc6dad8d0f6ef9529009ba7d91bc1eb0e2171b1a6590d8beab6af7007f47b8",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1178,
+        363
+      ]
+    },
+    "moss_spider_attack_bite_012": {
+      "source": "attack_bite",
+      "box": [
+        1093,
+        818,
+        1448,
+        1047
+      ],
+      "bounds": [
+        1104,
+        826,
+        1443,
+        1040
+      ],
+      "anchor": [
+        1269.5,
+        1040
+      ],
+      "physical_size": [
+        244,
+        156
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        50
+      ],
+      "sha256": "a634b5d9b4ee2a547b25b6bac12810df061b56b8c9db911546c152612a5e0db7",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        234,
+        526
+      ]
+    },
+    "moss_spider_attack_recovery_001": {
+      "source": "attack_recovery",
+      "box": [
+        6,
+        112,
+        441,
+        370
+      ],
+      "bounds": [
+        16,
+        121,
+        433,
+        362
+      ],
+      "anchor": [
+        223.5,
+        362
+      ],
+      "physical_size": [
+        238,
+        140
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        65
+      ],
+      "sha256": "a3f42306b45268697d96d35652166f8d51810d5439e0f78818c5dd3bb51a7dd6",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        963,
+        885
+      ]
+    },
+    "moss_spider_attack_recovery_002": {
+      "source": "attack_recovery",
+      "box": [
+        451,
+        112,
+        877,
+        374
+      ],
+      "bounds": [
+        458,
+        121,
+        870,
+        367
+      ],
+      "anchor": [
+        665.5,
+        367
+      ],
+      "physical_size": [
+        233,
+        144
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        61
+      ],
+      "sha256": "57d2670495987c442853151d70911ff761b20515ce0fede074b159f4d94e3ec5",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        936,
+        448
+      ]
+    },
+    "moss_spider_attack_recovery_003": {
+      "source": "attack_recovery",
+      "box": [
+        890,
+        109,
+        1315,
+        374
+      ],
+      "bounds": [
+        900,
+        119,
+        1308,
+        367
+      ],
+      "anchor": [
+        1107.5,
+        367
+      ],
+      "physical_size": [
+        231,
+        143
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        61
+      ],
+      "sha256": "a7fabbbe85a64f08b97b7cd488af272b803a9c3915e004e7d2ad0e02253f91e3",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        715,
+        596
+      ]
+    },
+    "moss_spider_attack_recovery_004": {
+      "source": "attack_recovery",
+      "box": [
+        1328,
+        108,
+        1759,
+        376
+      ],
+      "bounds": [
+        1340,
+        117,
+        1752,
+        369
+      ],
+      "anchor": [
+        1547.5,
+        369
+      ],
+      "physical_size": [
+        236,
+        144
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        59
+      ],
+      "sha256": "61a22d550f5be52625d5595ed94eb0fffd48c6f9b1536cdd9a14b28c5a0a7fda",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        698,
+        448
+      ]
+    },
+    "moss_spider_attack_recovery_005": {
+      "source": "attack_recovery",
+      "box": [
+        8,
+        535,
+        435,
+        812
+      ],
+      "bounds": [
+        19,
+        543,
+        428,
+        805
+      ],
+      "anchor": [
+        226.5,
+        805
+      ],
+      "physical_size": [
+        232,
+        151
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        54
+      ],
+      "sha256": "06ea799451499d5807bd15d4b4c06fcfc2db7d7ae30ad810a25279264ea71a0c",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1206,
+        996
+      ]
+    },
+    "moss_spider_attack_recovery_006": {
+      "source": "attack_recovery",
+      "box": [
+        452,
+        533,
+        874,
+        812
+      ],
+      "bounds": [
+        462,
+        544,
+        867,
+        805
+      ],
+      "anchor": [
+        669.5,
+        805
+      ],
+      "physical_size": [
+        230,
+        152
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        53
+      ],
+      "sha256": "8d6cbb136473ccbe67af85b5e836a6e488153d68ee969619e3e1af9111607a77",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        996
+      ]
+    },
+    "moss_spider_attack_recovery_007": {
+      "source": "attack_recovery",
+      "box": [
+        890,
+        535,
+        1316,
+        809
+      ],
+      "bounds": [
+        902,
+        544,
+        1309,
+        802
+      ],
+      "anchor": [
+        1109.5,
+        802
+      ],
+      "physical_size": [
+        231,
+        150
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        55
+      ],
+      "sha256": "c1824fa3b46ebb4e32765aab7dd6af11199f2163c81f055a7f3b6126a23a27e9",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1189,
+        1150
+      ]
+    },
+    "moss_spider_attack_recovery_008": {
+      "source": "attack_recovery",
+      "box": [
+        1330,
+        535,
+        1759,
+        808
+      ],
+      "bounds": [
+        1337,
+        544,
+        1752,
+        801
+      ],
+      "anchor": [
+        1544.5,
+        801
+      ],
+      "physical_size": [
+        234,
+        149
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        56
+      ],
+      "sha256": "3c3c85ab1b4ef2cb0b8adb05a7d8ce0b9b96b3a0c3e08e1024c4187887a46cc0",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        1,
+        1303
+      ]
+    },
+    "moss_spider_hurt_001": {
+      "source": "hurt",
+      "box": [
+        26,
+        45,
+        564,
+        384
+      ],
+      "bounds": [
+        32,
+        57,
+        557,
+        377
+      ],
+      "anchor": [
+        294.5,
+        377
+      ],
+      "physical_size": [
+        231,
+        147
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        57
+      ],
+      "sha256": "343364ec51b8f9ae74d1856970702a9072481a61bacae11813bfddededc15e48",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1175,
+        1
+      ]
+    },
+    "moss_spider_hurt_002": {
+      "source": "hurt",
+      "box": [
+        614,
+        46,
+        1140,
+        384
+      ],
+      "bounds": [
+        621,
+        55,
+        1133,
+        377
+      ],
+      "anchor": [
+        877.0,
+        377
+      ],
+      "physical_size": [
+        227,
+        146
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        30,
+        58
+      ],
+      "sha256": "531289080fa89e74e6e827166d2499bb9e74dccea2c399ebe90f78fb3d72119c",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        448
+      ]
+    },
+    "moss_spider_hurt_003": {
+      "source": "hurt",
+      "box": [
+        1198,
+        107,
+        1735,
+        384
+      ],
+      "bounds": [
+        1205,
+        117,
+        1728,
+        376
+      ],
+      "anchor": [
+        1466.5,
+        376
+      ],
+      "physical_size": [
+        231,
+        120
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        85
+      ],
+      "sha256": "5049609118cd356e8f8b878267b0788c6f7a5857cdf064b11944e13971c5c5dc",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        477,
+        262
+      ]
+    },
+    "moss_spider_hurt_004": {
+      "source": "hurt",
+      "box": [
+        33,
+        520,
+        567,
+        832
+      ],
+      "bounds": [
+        40,
+        528,
+        560,
+        825
+      ],
+      "anchor": [
+        300.0,
+        825
+      ],
+      "physical_size": [
+        231,
+        134
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        70
+      ],
+      "sha256": "63c844b0dbd28e76fdbf24d20701b0e5dc3fd5d7bd6bd1851721ee797c1f7fb5",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        983,
+        1309
+      ]
+    },
+    "moss_spider_hurt_005": {
+      "source": "hurt",
+      "box": [
+        612,
+        506,
+        1151,
+        834
+      ],
+      "bounds": [
+        620,
+        517,
+        1142,
+        826
+      ],
+      "anchor": [
+        881.0,
+        826
+      ],
+      "physical_size": [
+        233,
+        141
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        63
+      ],
+      "sha256": "22d1aba222805686c5fc6a612cdb009e0ed7a29fd3cc36eeba0289ff533593af",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        885
+      ]
+    },
+    "moss_spider_hurt_006": {
+      "source": "hurt",
+      "box": [
+        1198,
+        488,
+        1739,
+        833
+      ],
+      "bounds": [
+        1206,
+        497,
+        1729,
+        826
+      ],
+      "anchor": [
+        1467.5,
+        826
+      ],
+      "physical_size": [
+        233,
+        148
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        28,
+        56
+      ],
+      "sha256": "348c11b20d9aed9bbb8b037cb55eb88bb31f831cfd7025e4891ab62963a8f66b",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        1
+      ]
+    },
+    "moss_spider_death_001": {
+      "source": "death",
+      "box": [
+        8,
+        13,
+        354,
+        251
+      ],
+      "bounds": [
+        15,
+        25,
+        347,
+        245
+      ],
+      "anchor": [
+        181.0,
+        245
+      ],
+      "physical_size": [
+        236,
+        160
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        44
+      ],
+      "sha256": "658899b08435ee2fbcee057fe1dc07210b93d905605f0c4c6750102a72da0f46",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        467,
+        363
+      ]
+    },
+    "moss_spider_death_002": {
+      "source": "death",
+      "box": [
+        371,
+        18,
+        711,
+        251
+      ],
+      "bounds": [
+        379,
+        29,
+        702,
+        244
+      ],
+      "anchor": [
+        545.0,
+        244
+      ],
+      "physical_size": [
+        231,
+        156
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        48
+      ],
+      "sha256": "37bf3c507666a1496603bb6006e03dff7e4ec5aa80289388b190d30ec719c24a",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        720,
+        526
+      ]
+    },
+    "moss_spider_death_003": {
+      "source": "death",
+      "box": [
+        730,
+        30,
+        1080,
+        254
+      ],
+      "bounds": [
+        737,
+        43,
+        1073,
+        247
+      ],
+      "anchor": [
+        903.0,
+        247
+      ],
+      "physical_size": [
+        237,
+        152
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        54
+      ],
+      "sha256": "c5f82c7413f85a38b32b7a227664f5bd1fbf8199b937ce288ff5a573c5ee48c5",
+      "page": "moss_spider_atlas_01.png",
+      "origin": [
+        956,
+        841
+      ]
+    },
+    "moss_spider_death_004": {
+      "source": "death",
+      "box": [
+        1093,
+        40,
+        1444,
+        253
+      ],
+      "bounds": [
+        1100,
+        52,
+        1437,
+        246
+      ],
+      "anchor": [
+        1266.0,
+        246
+      ],
+      "physical_size": [
+        238,
+        143
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        27,
+        62
+      ],
+      "sha256": "ece5717366627f33968dacbe6fba6bfe102225f92de8643ee949cf71676f5feb",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        596
+      ]
+    },
+    "moss_spider_death_005": {
+      "source": "death",
+      "box": [
+        8,
+        315,
+        357,
+        527
+      ],
+      "bounds": [
+        15,
+        326,
+        350,
+        520
+      ],
+      "anchor": [
+        181.0,
+        520
+      ],
+      "physical_size": [
+        236,
+        143
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        26,
+        62
+      ],
+      "sha256": "731ce5e824acbec81cb10c2ba6f9ac610391fb7768ea3f04c42cc4ad5da888a0",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        241,
+        596
+      ]
+    },
+    "moss_spider_death_006": {
+      "source": "death",
+      "box": [
+        369,
+        328,
+        718,
+        528
+      ],
+      "bounds": [
+        379,
+        338,
+        712,
+        521
+      ],
+      "anchor": [
+        545.0,
+        521
+      ],
+      "physical_size": [
+        237,
+        135
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        70
+      ],
+      "sha256": "ca789e0b3ffcf2ce0a2807208afaa759b8e67686fddd9a7fd0688fc610f340be",
+      "page": "moss_spider_atlas_02.png",
+      "origin": [
+        1,
+        1309
+      ]
+    },
+    "moss_spider_death_007": {
+      "source": "death",
+      "box": [
+        729,
+        340,
+        1079,
+        527
+      ],
+      "bounds": [
+        738,
+        353,
+        1072,
+        520
+      ],
+      "anchor": [
+        904.0,
+        520
+      ],
+      "physical_size": [
+        238,
+        127
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        78
+      ],
+      "sha256": "7d80ba98b7db5cf34222a13209f90030ed261115aaf7eff38ebfa50075afcdf7",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        499,
+        1
+      ]
+    },
+    "moss_spider_death_008": {
+      "source": "death",
+      "box": [
+        1089,
+        353,
+        1434,
+        527
+      ],
+      "bounds": [
+        1101,
+        364,
+        1427,
+        520
+      ],
+      "anchor": [
+        1267.0,
+        520
+      ],
+      "physical_size": [
+        234,
+        119
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        87
+      ],
+      "sha256": "9359bbe131bac975dcae5deb6dda0ea24aa3f5bb7cf2ae537eb585161a19d4ec",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1169,
+        262
+      ]
+    },
+    "moss_spider_death_009": {
+      "source": "death",
+      "box": [
+        7,
+        625,
+        346,
+        801
+      ],
+      "bounds": [
+        18,
+        639,
+        339,
+        794
+      ],
+      "anchor": [
+        184.0,
+        794
+      ],
+      "physical_size": [
+        231,
+        119
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        87
+      ],
+      "sha256": "1bffc068bfc725a88bf75d3949eeefcb8696ed75529d807cca04aa18b8548ffd",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        236,
+        384
+      ]
+    },
+    "moss_spider_death_010": {
+      "source": "death",
+      "box": [
+        365,
+        621,
+        708,
+        800
+      ],
+      "bounds": [
+        377,
+        632,
+        702,
+        793
+      ],
+      "anchor": [
+        543.0,
+        793
+      ],
+      "physical_size": [
+        233,
+        119
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        85
+      ],
+      "sha256": "9484f9db01e327e747cc964b337b216a31d9742063f748752fa8841d949c9d5a",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1,
+        384
+      ]
+    },
+    "moss_spider_death_011": {
+      "source": "death",
+      "box": [
+        727,
+        621,
+        1067,
+        799
+      ],
+      "bounds": [
+        740,
+        631,
+        1060,
+        792
+      ],
+      "anchor": [
+        906.0,
+        792
+      ],
+      "physical_size": [
+        232,
+        122
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        22,
+        84
+      ],
+      "sha256": "f266b3eef83ac7af492319e78abf6aabdae92a8b20ad85a32af35ff075363050",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        1195,
+        135
+      ]
+    },
+    "moss_spider_death_012": {
+      "source": "death",
+      "box": [
+        1088,
+        623,
+        1426,
+        799
+      ],
+      "bounds": [
+        1102,
+        635,
+        1419,
+        792
+      ],
+      "anchor": [
+        1268.0,
+        792
+      ],
+      "physical_size": [
+        226,
+        120
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        86
+      ],
+      "sha256": "ed7504d7b7b13a826bb60f0e630bc434cae72c08021e15ecdc7d41840f881df1",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        941,
+        262
+      ]
+    },
+    "moss_spider_death_013": {
+      "source": "death",
+      "box": [
+        6,
+        895,
+        342,
+        1070
+      ],
+      "bounds": [
+        16,
+        909,
+        335,
+        1063
+      ],
+      "anchor": [
+        182.0,
+        1063
+      ],
+      "physical_size": [
+        229,
+        120
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        86
+      ],
+      "sha256": "58a228deb70c77edafde20fc542097a2af2f9816d71a3a8ecd50e4f1e4ef734a",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        710,
+        262
+      ]
+    },
+    "moss_spider_death_014": {
+      "source": "death",
+      "box": [
+        365,
+        898,
+        704,
+        1071
+      ],
+      "bounds": [
+        379,
+        911,
+        697,
+        1064
+      ],
+      "anchor": [
+        545.0,
+        1064
+      ],
+      "physical_size": [
+        228,
+        117
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        24,
+        89
+      ],
+      "sha256": "86c32366875b1b3284473e6270a798855523becbf13ca54001393a24cbb18807",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        948,
+        384
+      ]
+    },
+    "moss_spider_death_015": {
+      "source": "death",
+      "box": [
+        728,
+        905,
+        1066,
+        1071
+      ],
+      "bounds": [
+        741,
+        913,
+        1059,
+        1064
+      ],
+      "anchor": [
+        907.0,
+        1064
+      ],
+      "physical_size": [
+        228,
+        112
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        23,
+        93
+      ],
+      "sha256": "9f30e8025cc0790dee34cdef70b0d5675418663d8c19b5baa12d617128c16d3f",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        723,
+        505
+      ]
+    },
+    "moss_spider_death_016": {
+      "source": "death",
+      "box": [
+        1091,
+        910,
+        1436,
+        1070
+      ],
+      "bounds": [
+        1102,
+        919,
+        1430,
+        1063
+      ],
+      "anchor": [
+        1268.0,
+        1063
+      ],
+      "physical_size": [
+        234,
+        110
+      ],
+      "logical_size": [
+        288,
+        224
+      ],
+      "offset": [
+        25,
+        96
+      ],
+      "sha256": "9f8c0d1a23035d4cc5dc406d4a4571fafe8390ea8689eba64803c03a121d6304",
+      "page": "moss_spider_atlas_03.png",
+      "origin": [
+        953,
+        505
+      ]
+    }
+  },
+  "sequences": {
+    "idle": {
+      "slots": [
+        [
+          "moss_spider_idle_001",
+          1.0
+        ],
+        [
+          "moss_spider_idle_002",
+          1.0
+        ],
+        [
+          "moss_spider_idle_003",
+          1.0
+        ],
+        [
+          "moss_spider_idle_004",
+          1.0
+        ],
+        [
+          "moss_spider_idle_005",
+          1.0
+        ],
+        [
+          "moss_spider_idle_006",
+          1.0
+        ],
+        [
+          "moss_spider_idle_007",
+          1.0
+        ],
+        [
+          "moss_spider_idle_008",
+          1.0
+        ]
+      ],
+      "fps": 8,
+      "loop": 1
+    },
+    "walk_start": {
+      "slots": [
+        [
+          "moss_spider_walk_start_001",
+          1.0
+        ],
+        [
+          "moss_spider_walk_start_002",
+          1.0
+        ],
+        [
+          "moss_spider_walk_start_003",
+          1.0
+        ],
+        [
+          "moss_spider_walk_start_004",
+          1.0
+        ],
+        [
+          "moss_spider_walk_start_005",
+          1.0
+        ],
+        [
+          "moss_spider_walk_start_006",
+          1.0
+        ]
+      ],
+      "fps": 12,
+      "loop": 0
+    },
+    "walk": {
+      "slots": [
+        [
+          "moss_spider_walk_001",
+          1.0
+        ],
+        [
+          "moss_spider_walk_002",
+          1.0
+        ],
+        [
+          "moss_spider_walk_003",
+          1.0
+        ],
+        [
+          "moss_spider_walk_004",
+          1.0
+        ],
+        [
+          "moss_spider_walk_005",
+          1.0
+        ],
+        [
+          "moss_spider_walk_006",
+          1.0
+        ],
+        [
+          "moss_spider_walk_007",
+          1.0
+        ],
+        [
+          "moss_spider_walk_008",
+          1.0
+        ],
+        [
+          "moss_spider_walk_009",
+          1.0
+        ],
+        [
+          "moss_spider_walk_010",
+          1.0
+        ],
+        [
+          "moss_spider_walk_011",
+          1.0
+        ],
+        [
+          "moss_spider_walk_012",
+          1.0
+        ],
+        [
+          "moss_spider_walk_013",
+          1.0
+        ],
+        [
+          "moss_spider_walk_014",
+          1.0
+        ],
+        [
+          "moss_spider_walk_015",
+          1.0
+        ],
+        [
+          "moss_spider_walk_016",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 1
+    },
+    "walk_stop": {
+      "slots": [
+        [
+          "moss_spider_walk_stop_001",
+          1.0
+        ],
+        [
+          "moss_spider_walk_stop_002",
+          1.0
+        ],
+        [
+          "moss_spider_walk_stop_003",
+          1.0
+        ],
+        [
+          "moss_spider_walk_stop_004",
+          1.0
+        ],
+        [
+          "moss_spider_walk_stop_005",
+          1.0
+        ],
+        [
+          "moss_spider_walk_stop_006",
+          1.0
+        ]
+      ],
+      "fps": 12,
+      "loop": 0
+    },
+    "run_start": {
+      "slots": [
+        [
+          "moss_spider_run_start_001",
+          1.0
+        ],
+        [
+          "moss_spider_run_start_002",
+          1.0
+        ],
+        [
+          "moss_spider_run_start_003",
+          1.0
+        ],
+        [
+          "moss_spider_run_start_004",
+          1.0
+        ],
+        [
+          "moss_spider_run_start_005",
+          1.0
+        ],
+        [
+          "moss_spider_run_start_006",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "run": {
+      "slots": [
+        [
+          "moss_spider_run_001",
+          1.0
+        ],
+        [
+          "moss_spider_run_002",
+          1.0
+        ],
+        [
+          "moss_spider_run_003",
+          1.0
+        ],
+        [
+          "moss_spider_run_004",
+          1.0
+        ],
+        [
+          "moss_spider_run_005",
+          1.0
+        ],
+        [
+          "moss_spider_run_006",
+          1.0
+        ],
+        [
+          "moss_spider_run_007",
+          1.0
+        ],
+        [
+          "moss_spider_run_008",
+          1.0
+        ],
+        [
+          "moss_spider_run_009",
+          1.0
+        ],
+        [
+          "moss_spider_run_010",
+          1.0
+        ],
+        [
+          "moss_spider_run_011",
+          1.0
+        ],
+        [
+          "moss_spider_run_012",
+          1.0
+        ],
+        [
+          "moss_spider_run_013",
+          1.0
+        ],
+        [
+          "moss_spider_run_014",
+          1.0
+        ],
+        [
+          "moss_spider_run_015",
+          1.0
+        ],
+        [
+          "moss_spider_run_016",
+          1.0
+        ]
+      ],
+      "fps": 24,
+      "loop": 1
+    },
+    "run_stop": {
+      "slots": [
+        [
+          "moss_spider_run_stop_001",
+          1.0
+        ],
+        [
+          "moss_spider_run_stop_002",
+          1.0
+        ],
+        [
+          "moss_spider_run_stop_003",
+          1.0
+        ],
+        [
+          "moss_spider_run_stop_004",
+          1.0
+        ],
+        [
+          "moss_spider_run_stop_005",
+          1.0
+        ],
+        [
+          "moss_spider_run_stop_006",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "turn": {
+      "slots": [
+        [
+          "moss_spider_turn_001",
+          1.0
+        ],
+        [
+          "moss_spider_turn_002",
+          1.0
+        ],
+        [
+          "moss_spider_turn_003",
+          1.0
+        ],
+        [
+          "moss_spider_turn_004",
+          1.0
+        ],
+        [
+          "moss_spider_turn_005",
+          1.0
+        ],
+        [
+          "moss_spider_turn_006",
+          1.0
+        ],
+        [
+          "moss_spider_turn_007",
+          1.0
+        ],
+        [
+          "moss_spider_turn_008",
+          1.0
+        ],
+        [
+          "moss_spider_turn_009",
+          1.0
+        ],
+        [
+          "moss_spider_turn_010",
+          1.0
+        ],
+        [
+          "moss_spider_turn_011",
+          1.0
+        ],
+        [
+          "moss_spider_turn_012",
+          1.0
+        ],
+        [
+          "moss_spider_turn_013",
+          1.0
+        ],
+        [
+          "moss_spider_turn_014",
+          1.0
+        ],
+        [
+          "moss_spider_turn_015",
+          1.0
+        ],
+        [
+          "moss_spider_turn_016",
+          1.0
+        ]
+      ],
+      "fps": 24,
+      "loop": 0
+    },
+    "alert": {
+      "slots": [
+        [
+          "moss_spider_alert_001",
+          1.0
+        ],
+        [
+          "moss_spider_alert_002",
+          1.0
+        ],
+        [
+          "moss_spider_alert_003",
+          1.0
+        ],
+        [
+          "moss_spider_alert_004",
+          1.0
+        ],
+        [
+          "moss_spider_alert_005",
+          1.0
+        ],
+        [
+          "moss_spider_alert_006",
+          1.0
+        ]
+      ],
+      "fps": 12,
+      "loop": 0
+    },
+    "alert_idle": {
+      "slots": [
+        [
+          "moss_spider_alert_idle_001",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_002",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_003",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_004",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_005",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_006",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_007",
+          1.0
+        ],
+        [
+          "moss_spider_alert_idle_008",
+          1.0
+        ]
+      ],
+      "fps": 8,
+      "loop": 1
+    },
+    "attack_prepare": {
+      "slots": [
+        [
+          "moss_spider_attack_prepare_001",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_002",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_003",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_004",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_005",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_006",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_007",
+          1.0
+        ],
+        [
+          "moss_spider_attack_prepare_008",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "attack_bite": {
+      "slots": [
+        [
+          "moss_spider_attack_bite_001",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_002",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_003",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_004",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_005",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_006",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_007",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_008",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_009",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_010",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_011",
+          1.0
+        ],
+        [
+          "moss_spider_attack_bite_012",
+          1.0
+        ]
+      ],
+      "fps": 24,
+      "loop": 0
+    },
+    "attack_recovery": {
+      "slots": [
+        [
+          "moss_spider_attack_recovery_001",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_002",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_003",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_004",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_005",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_006",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_007",
+          1.0
+        ],
+        [
+          "moss_spider_attack_recovery_008",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "hurt": {
+      "slots": [
+        [
+          "moss_spider_hurt_001",
+          1.0
+        ],
+        [
+          "moss_spider_hurt_002",
+          1.0
+        ],
+        [
+          "moss_spider_hurt_003",
+          1.0
+        ],
+        [
+          "moss_spider_hurt_004",
+          1.0
+        ],
+        [
+          "moss_spider_hurt_005",
+          1.0
+        ],
+        [
+          "moss_spider_hurt_006",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "death": {
+      "slots": [
+        [
+          "moss_spider_death_001",
+          1.0
+        ],
+        [
+          "moss_spider_death_002",
+          1.0
+        ],
+        [
+          "moss_spider_death_003",
+          1.0
+        ],
+        [
+          "moss_spider_death_004",
+          1.0
+        ],
+        [
+          "moss_spider_death_005",
+          1.0
+        ],
+        [
+          "moss_spider_death_006",
+          1.0
+        ],
+        [
+          "moss_spider_death_007",
+          1.0
+        ],
+        [
+          "moss_spider_death_008",
+          1.0
+        ],
+        [
+          "moss_spider_death_009",
+          1.0
+        ],
+        [
+          "moss_spider_death_010",
+          1.0
+        ],
+        [
+          "moss_spider_death_011",
+          1.0
+        ],
+        [
+          "moss_spider_death_012",
+          1.0
+        ],
+        [
+          "moss_spider_death_013",
+          1.0
+        ],
+        [
+          "moss_spider_death_014",
+          1.0
+        ],
+        [
+          "moss_spider_death_015",
+          1.0
+        ],
+        [
+          "moss_spider_death_016",
+          1.0
+        ]
+      ],
+      "fps": 16,
+      "loop": 0
+    },
+    "dead_idle": {
+      "slots": [
+        [
+          "moss_spider_death_016",
+          1.0
+        ]
+      ],
+      "fps": 1,
+      "loop": 0
+    }
+  },
+  "pages": {
+    "moss_spider_atlas_01.png": {
+      "size": [
+        1440,
+        1472
+      ],
+      "bytes": 3680625,
+      "sha256": "a6cccc576f0057ea34effde8d242161dbf26ebc8ef080d587ae022ab30c455cd"
+    },
+    "moss_spider_atlas_02.png": {
+      "size": [
+        1472,
+        1472
+      ],
+      "bytes": 3764201,
+      "sha256": "764ad7a3898d36f8f397559059a6a273a7c404ec059b6b63910f1a7054bc51a1"
+    },
+    "moss_spider_atlas_03.png": {
+      "size": [
+        1472,
+        640
+      ],
+      "bytes": 1548180,
+      "sha256": "c2c1796468b5f2429a5e866ec5a9714e5215e78a167316c5e07d89a298c4cdac"
+    }
+  }
+}
