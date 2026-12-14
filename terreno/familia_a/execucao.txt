@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OK catálogo e padrão
+OK A001 SHA
+OK A001 geometria
+OK A001 256 RGBA8 núcleo+mips
+OK A001 512 RGBA8 núcleo+mips
+OK A001 1024 RGBA8 núcleo+mips
+OK A002 SHA
+OK A002 geometria
+OK A002 256 RGBA8 núcleo+mips
+OK A002 512 RGBA8 núcleo+mips
+OK A002 1024 RGBA8 núcleo+mips
+OK A003 SHA
+OK A003 geometria
+OK A003 256 RGBA8 núcleo+mips
+OK A003 512 RGBA8 núcleo+mips
+OK A003 1024 RGBA8 núcleo+mips
+OK A004 SHA
+OK A004 geometria
+OK A004 256 RGBA8 núcleo+mips
+OK A004 512 RGBA8 núcleo+mips
+OK A004 1024 RGBA8 núcleo+mips
+OK A005 SHA
+OK A005 geometria
+OK A005 256 RGBA8 núcleo+mips
+OK A005 512 RGBA8 núcleo+mips
+OK A005 1024 RGBA8 núcleo+mips
+OK A006 SHA
+OK A006 geometria
+OK A006 256 RGBA8 núcleo+mips
+OK A006 512 RGBA8 núcleo+mips
+OK A006 1024 RGBA8 núcleo+mips
+OK A007 SHA
+OK A007 geometria
+OK A007 256 RGBA8 núcleo+mips
+OK A007 512 RGBA8 núcleo+mips
+OK A007 1024 RGBA8 núcleo+mips
+OK A008 SHA
+OK A008 geometria
+OK A008 256 RGBA8 núcleo+mips
+OK A008 512 RGBA8 núcleo+mips
+OK A008 1024 RGBA8 núcleo+mips
+OK direções
+OK fechamento e recorte
+OK fonte 1
+OK fonte 2
+OK fonte 3
+OK fonte 4
+OK fonte 5
+OK fonte 6
+OK fonte 7
+OK fonte 8
+OK controles de inspeção
+OK bloqueio de sobreposição
+OK vazio, reposição e troca
+OK remoção
+OK sequências modo 1
+OK sequências modo 2
+OK sequências modo 3
+OK sequências modo 4
+OK sequências modo 5
+OK 2048 u / 8 texturas
+OK corrida entre módulos (1557.331, -0.074774)
+OK apoio e inversão
+OK { "idle": true, "walk": true, "run_start": true, "run": true, "run_stop": true, "jump_start": true, "jump_rise": true, "jump_apex": true, "jump_fall": true, "land": true, "crouch_enter": true, "crouch_walk": true }
+OK ambiente
+PASS

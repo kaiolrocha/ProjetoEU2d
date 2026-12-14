@@ -16,7 +16,7 @@ Preservar pintura de alta definição, volumes de pedra assimétricos, terra esc
 - Linear com mipmaps no terreno. Alternativa Nearest com mipmaps. **Provisórios** para as demais famílias 32 px/célula na implementação e zoom 0,275, com futura revisão por área. A câmera e a densidade de exportação não determinam a resolução da pintura.
 - **Em investigação** margens de detalhe, frequência de variantes, espessuras, atlas, rampas e tetos inclinados. Um guia experimental não autoriza produção final.
 
-Tabela geral para peças fora do perfil A001–A003.
+Tabela geral para peças fora do perfil A001–A008.
 
 | Células | Caixa útil em u | Exportação candidata em px | Original útil sugerido em px |
 |---|---|---|---|
@@ -31,9 +31,9 @@ Usar inicialmente 4 px por u no original. Estas são referências proporcionais.
 
 **Guia cotada** mostra o perfil, a caixa física e o tamanho do canvas da peça. O cartaz com legenda é maior que esse canvas. **Mapa** com sufixo `_mapa.png` tem as dimensões diretas da referência. Verde petróleo pede massa contínua com alfa 255, branco pede vazio com alfa 0, violeta permite silhueta orgânica opcional. Ciano marca juntas, dourado apoio, coral limite sólido exposto. Em plataforma unidirecional o traço violeta indica espessura apenas visual. O círculo marca a origem local. Seguir as cotas mesmo quando o traço cobre vários pixels. Mapas são instruções coloridas opacas, jamais texturas ou máscaras de alfa prontas. O perfil exato prevalece sobre a rasterização da diagonal.
 
-**Perfil A4 v2.1 · A001, A002, A003.** A pintura A001 v02 está aprovada. Usar uma matriz RGBA 2048×2048 por peça a 16 px/u. Origem (0,208) px. Apoio Y=0 u, caixa 128×128 u, margem superior de 13 u para silhueta orgânica e núcleo opaco em X=[0,2048), Y=[208,2048). Preservar a leitura da sola. A textura termina em +115 u. Deixar o fechamento de 13 u para uma camada independente atrás da pintura. Os 4 u de sobreposição fazem parte do ensaio técnico. Não desenhar essa faixa no arquivo. Manter escala uniforme.
+**Perfil A4 v2.1 · Família A v1.0.** A pintura A001 v02 está aprovada. Usar uma matriz RGBA 2048×2048 por peça a 16 px/u. Origem (0,208) px. Apoio Y=0 u, caixa 128×128 u, margem superior de 13 u para silhueta orgânica e núcleo opaco em X=[0,2048), Y=[208,2048). Preservar a leitura da sola. A textura termina em +115 u. Deixar o fechamento de 13 u para uma camada independente atrás da pintura. Os 4 u de sobreposição fazem parte do ensaio técnico. Não desenhar essa faixa no arquivo. Manter escala uniforme.
 
-[Guia](terreno/a001/v21/A4.svg) · [Mapa](terreno/a001/v21/A4_mapa.png) · [Interfaces](terreno/a001/v21/README.md#interfaces). A002 concentra rocha em lentes e A003 terra escura no centro. Conservar juntas e fase inferior segundo as tiras da A001, sem espelhar nem colar bordas. Arte das variantes aguarda autorização. Implementação provisória Linear com mipmaps em 512² (origem 0,52), alta 1024² (0,104) e econômica 256² (0,26). Aprovação da montagem pendente.
+[Guia](terreno/a001/v21/A4.svg) · [Mapa](terreno/a001/v21/A4_mapa.png) · [Interfaces](terreno/a001/v21/README.md#interfaces). A002 concentra rocha em lentes e A003 terra escura no centro. Conservar juntas e fase inferior segundo as tiras da A001, sem espelhar nem colar bordas. A002–A008 entregues sob nomes descritivos, catalogadas como v01 sem aprovação confirmada. [Matrizes, diagnóstico e avaliação](terreno/familia_a/README.md). Em A007 passar de rocha para terra e em A008 de terra para musgo, sempre de oeste para leste. Revisar a saída de A008 junto a A004. Não iniciar B antes da aprovação visual da família. Implementação provisória Linear com mipmaps em 512² (origem 0,52), alta 1024² (0,104) e econômica 256² (0,26). Aprovação da montagem pendente.
 
 ## Encaixe direto
 
@@ -52,7 +52,7 @@ Protagonista de cápsula 38×168 u em pé e 38×106 u agachado. Apoio estreito d
 
 ## Pranchas, versões e aprovação
 
-Preferir peça única. Para A001–A003 o antigo A4 de 512×544 e a prancha dupla são históricos. Conferir dimensões efetivamente entregues. Evitar deformação, corte e interpolação para simular detalhe.
+Preferir peça única. Para A001–A008 o antigo A4 de 512×544 e a prancha dupla são históricos. Conferir dimensões efetivamente entregues. Evitar deformação, corte e interpolação para simular detalhe.
 
 Nome sugerido `elyndor_a001_surface_4x4_v02.png`. Guardar o original intacto fora da pasta do jogo, junto do pedido, dimensões, recortes, versão e âncora. Usar derivados identificados por densidade, por exemplo `a001_512.png`. Nunca sobrescrever o mestre. Sem reconstrução automática, extensão refletida, deformação ou suavização da pintura como etapa obrigatória.
 

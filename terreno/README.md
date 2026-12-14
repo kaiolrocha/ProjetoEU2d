@@ -1,12 +1,16 @@
 # Elyndor · produção modular do terreno natural
 
-14/12/2026 · Godot 4.7.2 · **[A001 v2.1](a001/v21/README.md) · Arte v02 aprovada. Montagem e integração pendentes.** [Avaliação v2.0](a001/v02/README.md) · [Histórico v1.0](a001/README.md).
+14/12/2026 · Godot 4.7.2 · **[A001 v2.1](a001/v21/README.md) · Arte v02 aprovada. Biblioteca [Família A v1.0](familia_a/README.md) integrada e testada. Aprovação visual pendente.** [Avaliação v2.0](a001/v02/README.md) · [Histórico v1.0](a001/README.md).
 
 [Rastreador local](environment_tracker.html) · [Inventário editável](inventario.csv) · [Contrato para geração](../PROJETOEU2D_ENVIRONMENT_CONTEXT.md) · [Parecer de rampas](RAMPAS.md) · [Guias PNG](png/)
 
+## Biblioteca de superfícies
+
+[Mapa editável](../projeto-eu2d/terrain/family_a/SurfaceMap.tscn) · [Laboratório F6](../projeto-eu2d/tests/family_a/FamilyA.tscn) · [Como montar e validar](familia_a/README.md) · [Matriz de juntas](familia_a/matriz.csv). Manter as cópias de produção de A002–A008 em `familia_a/fontes` e a fonte aprovada em `a001/v02`. Para a visão pública do CSV executar `python terreno/rastreador.py --public` depois de atualizar as métricas.
+
 ## Decisões e recorte
 
-O usuário encerrou a comparação ampla dos [laboratórios 01](../TERRAIN_LAB_V01.md) e [02](../TERRAIN_LAB_V02.md) para iniciar produção progressiva. Grade 32 u, arquitetura híbrida, piso prioritário 4×4, colisão independente e Linear com mipmaps são decisões de produção. Nearest com mipmaps é alternativa. Em A001–A003 prevalece o perfil A4 v2.1. Nas demais peças 32 px/célula segue como hipótese. Zoom 0,275 provisório. Permanecem em aberto a câmera por área, as faixas de acabamento, as dimensões finais de atlas, os gradientes e as necessidades de cada mapa. Preservar as cenas e o blockout.
+O usuário encerrou a comparação ampla dos [laboratórios 01](../TERRAIN_LAB_V01.md) e [02](../TERRAIN_LAB_V02.md) para iniciar produção progressiva. Grade 32 u, arquitetura híbrida, piso prioritário 4×4, colisão independente e Linear com mipmaps são decisões de produção. Nearest com mipmaps é alternativa. Em A001–A008 prevalece o perfil A4 v2.1. Nas demais peças 32 px/célula segue como hipótese. Zoom 0,275 provisório. Permanecem em aberto a câmera por área, as faixas de acabamento, as dimensões finais de atlas, os gradientes e as necessidades de cada mapa. Preservar as cenas e o blockout.
 
 As fontes de imagem ficam em [ancient_forest](../arte-conceitual/cenarios/ancient_forest/). Recortes históricos em [v01](../projeto-eu2d/sprites/environment/ancient_forest/terrain_lab_v01/) e [v02](../projeto-eu2d/sprites/environment/ancient_forest/terrain_lab_v02/), este com raw e fixed. Usar raw para identificar o problema original e fixed para reconhecer correções e simetrias. Não derivar os novos mestres dessas exportações.
 
@@ -36,7 +40,7 @@ A ordem numérica identifica lotes. B e C podem usar perfis provisórios de quin
 ## Integração na Godot
 
 1. Conservar um mapa de ocupação na grade de 32 u e colisores próprios do trecho. Para prototipar, usar camadas visuais sem colisão, separando massa, acabamento, especiais e decoração. Compartilhar transformação do mundo. No derivado d, escala uniforme 32/d para sprites. Em camadas escaladas ajustar também a célula local para d, ou manter a camada de 32 e usar sprites ancorados para outras densidades. Não aplicar escala à física.
-2. Reservar primeiro perfis e cotas de rota. Preencher retângulos interiores livres com 8, depois 4, 2 e 1. Manter lista de origem, extensão ocupada e ID. Para A001–A003, desenhar a textura inteira a partir de (0,−13) u, com centro (64,51) u e escala uniforme 128/largura. Apoio em Y=0. Reservar a faixa [111,128) u atrás da arte somente sobre interior autorizado.
+2. Reservar primeiro perfis e cotas de rota. Preencher retângulos interiores livres com 8, depois 4, 2 e 1. Manter lista de origem, extensão ocupada e ID. Para A001–A008, desenhar a textura inteira a partir de (0,−13) u, com centro (64,51) u e escala uniforme 128/largura. Apoio em Y=0. Reservar a faixa [111,128) u atrás da arte somente sobre interior autorizado.
 3. [Teste de edição](edicao.gd) em memória, executado com o mesmo comando da sonda trocando o nome do script. TileSet de 32, TileMapLayer sem colisão, regiões de atlas 4×4 e 8×8 em âncoras (0,0) e (4,0). A célula (1,1) devolveu −1. Apagá-la manteve as duas âncoras. Pintá-la criou uma terceira entrada, que sobreviveu à remoção da origem. Portanto reservar explicitamente a área desenhada. Para abrir um buraco apagar o módulo pela origem, recompor o restante com menores e rever o contorno. Bloquear a camada de massas durante retoques.
 4. Alternativa para resíduos editáveis: um TileMapPattern copiado de 16 células básicas recolocou 16 e conservou 15 ao apagar uma. Usar padrões salvos para conjuntos repetidos. O teste verifica dados via API, não alinhamento renderizado, edição manual com desfazer ou fidelidade de um atlas com mipmaps. Verificar esses aspectos com o primeiro derivado. Sem autotiler próprio nesta etapa.
 
@@ -55,9 +59,9 @@ Aplicar a [especificação](../TERRAIN_TRAVERSAL_SPEC.md) e o [checklist](../TER
 
 Agachado até 24 u de degrau. Em G medir altura livre em toda a largura da cápsula de 38 u e ao longo do deslocamento. Reservar folga acima de 106 u agachado e 168 em pé. Começar com 128 e 192 u em passagens planas respectivamente. Ensaiar entrada, tentativa de levantar, pulo baixo (245 u/s), salto (520 u/s), queda e saída. Para salto integral em pé no plano, reservar inicialmente 320 u (168 + cerca de 138 de voo + folga). Reavaliar no perfil real. Ver [rampas](RAMPAS.md) para exclusões.
 
-## Lote 03 · contrato vigente de A001 a A003
+## Lote 03 · contrato vigente de A001 a A008
 
-A arte v02 da A001 foi aprovada. [Guia comum](a001/v21/A4.svg) · [Mapa 2048²](a001/v21/A4_mapa.png) · [Tiras O/E/S e contrato](a001/v21/README.md#interfaces). Caixa 128² u, origem (0,208) px a 16 px/u. Linear com mipmaps. Padrão provisório 512², alta 1024² e econômica 256². A faixa de teste de 13 u aguarda revisão. A002 e A003 continuam planejadas. Usar os recortes reais da A001 como referência acima das hipóteses de material. O gerador local de guias antigos não substitui o perfil v2.1.
+A arte v02 da A001 foi aprovada. [Guia comum](a001/v21/A4.svg) · [Mapa 2048²](a001/v21/A4_mapa.png) · [Tiras O/E/S e contrato](a001/v21/README.md#interfaces). Caixa 128² u, origem (0,208) px a 16 px/u. Linear com mipmaps. Padrão provisório 512², alta 1024² e econômica 256². A faixa de teste de 13 u aguarda revisão. A002–A008 produzidas, com aprovação artística a confirmar. A007 e A008 são direcionais. Usar os recortes reais da A001 como referência acima das hipóteses de material. O gerador local de guias antigos não substitui o perfil v2.1.
 
 ## Lote 03 · pedido inicial preservado como histórico
 

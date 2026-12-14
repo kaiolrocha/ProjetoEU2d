@@ -1,5 +1,6 @@
 """Valida o catálogo e publica uma visão local sem dependências de rede."""
 import csv
+import sys
 from html import escape
 from pathlib import Path
 from PIL import Image
@@ -9,8 +10,12 @@ with (root/"inventario.csv").open(encoding="utf-8-sig") as f:
     head,*rows=csv.reader(f,delimiter=";")
 assert len(set(r[0] for r in rows))==len(rows)
 # Os gabaritos podem estar apenas no workspace de produção.
-with_guides=(root/"png/B1_mapa.png").exists()
-guides=set()
+with_guides="--public" not in sys.argv and (root/"png/B1_mapa.png").exists()
+guides={"A4"} if with_guides else set()
+with (root/"familia_a/matriz.csv").open(encoding="utf-8") as f:
+    matrix={r[0]:r[1:] for r in list(csv.reader(f,delimiter=";"))[1:]}
+with (root/"familia_a/diagnostico.csv").open(encoding="utf-8") as f:
+    sources={r["id"]:r for r in csv.DictReader(f,delimiter=";")}
 body=[]
 for r in rows:
     assert len(r)==len(head) and all(r), r
@@ -32,6 +37,17 @@ for r in rows:
             assert im.size==(2048,2048)
         assert (root/"a001/v21/A4.svg").is_file()
         cells[11]='<a href="a001/v21/A4.svg">A4 v2.1</a> · <a href="a001/v21/A4_mapa.png">mapa</a> · <a href="a001/v21/README.md#interfaces">interfaces</a>'
+    if r[2]=="A":
+        key=r[0]
+        info=sources[key]
+        base="../projeto-eu2d/terrain/family_a"
+        master="a001/v02" if key=="A001" else "familia_a/fontes"
+        master+=f'/elyndor_{key.lower()}_surface_4x4_{r[7].split()[-1]}.png'
+        assert (root/master).is_file()
+        cells[1]+=f'<br><a href="{master}"><img width="144" alt="{key}" src="{base}/256/{key.lower()}.png"></a>'
+        cells[8]+="<br>"+" · ".join(f'<a href="{base}/{w}/{key.lower()}.png">{w}</a>' for w in (256,512,1024))
+        cells[10]+='<br>Direita A001–008<br><code>'+" ".join(matrix[key])+'</code><br><a href="familia_a/evidencias/interfaces.png">Juntas</a>'
+        cells[-1]+=f' Alfa residual em {info["residuos"]} px do núcleo da fonte. <a href="{base}/catalog.gd">Ficha</a> · <a href="{base}/SurfaceMap.tscn">Mapa</a>'
     if r[0]=="A001":
         cells[-1]+=' <a href="a001/v21/README.md">Relatório</a> · <a href="a001/v21/quatro.png">Montagem</a>'
     body.append('<tr>'+''.join('<td>'+v+'</td>' for v in cells)+'</tr>')
@@ -49,7 +65,8 @@ th{position:sticky;top:0;background:#346358;z-index:2}td:first-child,th:first-ch
 th:first-child{z-index:3}tr:hover td{background:#24545b}td:nth-child(2),td:last-child{min-width:190px}
 </style><small>PROJETO EU2D &nbsp; / &nbsp; PRODUÇÃO AMBIENTAL</small>
 <h1>Terreno natural de Elyndor</h1>
-<p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Montagem e integração pendentes · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
+<p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Biblioteca integrada · Avaliação visual pendente · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
+<p><a href="familia_a/README.md">Família A v1.0</a> · <a href="../projeto-eu2d/tests/family_a/FamilyA.tscn">Laboratório F6</a> · <a href="familia_a/juntas.csv">64 pares</a> · T técnica pendente de revisão visual · R ressalva · O orientação não recomendada. Clique na prévia para abrir a matriz.</p>
 <p>Perfis candidatos por lote. Suporte existente indica a mecânica disponível. Cada montagem ainda passa por revisão.</p>
 <p><a href="inventario.csv">Fonte CSV</a> · <a href="a001/v21/execucao.txt">Testes da A001</a></p>
 <details><summary>Referências do workspace local</summary>
@@ -81,7 +98,7 @@ get('clear').onclick=()=>{for(const id of ['q','fam','phys'])get(id).value='';up
 update();
 </script></html>"""
 for path in ["README.md","png/A4_dupla.png","RAMPAS.md"]:
-    if not (root/path).exists():
+    if not (root/path).exists() or ("--public" in sys.argv and path!="README.md"):
         import re
         page=re.sub('<a href="'+re.escape(path)+'">[^<]+</a>', '', page)
 (root/"environment_tracker.html").write_text(page,encoding="utf-8")
