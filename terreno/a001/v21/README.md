@@ -1,6 +1,6 @@
 # A001 · Consolidação técnica v2.1
 
-14/12/2026 · **Arte v02 aprovada pelo usuário. Montagem submetida à avaliação final.** Registro histórico anterior à [integração da Família A v1.0](../../familia_a/README.md). A aprovação visual da montagem permanece pendente. [Diagnóstico de origem e comparação de resoluções](../v02/README.md) · [Registro dos testes](execucao.txt).
+14/12/2026 · **Arte v02 aprovada pelo usuário. Montagem submetida à avaliação final.** Registro histórico anterior à [integração da Família A v1.0](../../familia_a/README.md). A avaliação posterior aprovou a A001 individual, a repetição e a junta própria. [Diagnóstico de origem e comparação de resoluções](../v02/README.md) · [Registro dos testes](execucao.txt).
 
 ![Quatro peças com fechamento provisório](quatro.png)
 

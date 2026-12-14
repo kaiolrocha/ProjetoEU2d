@@ -1,14 +1,20 @@
 # Floresta de Elyndor · Família A v1.0
 
-14/12/2026 · Lote 03 · Godot 4.7.2 · **Biblioteca integrada. Revisão visual em jogo pendente.**
+14/12/2026 · Lote 03 · Godot 4.7.2 · **Família A aprovada pelo usuário. Família B autorizada, ainda não iniciada.**
 
 [Abrir laboratório com F6](../../projeto-eu2d/tests/family_a/FamilyA.tscn) · [Mapa reutilizável](../../projeto-eu2d/terrain/family_a/SurfaceMap.tscn) · [Rastreador](../environment_tracker.html) · [Catálogo](../../projeto-eu2d/terrain/family_a/catalog.gd)
 
-![Ambientação com os recursos do blockout](evidencias/ambiente.png)
+![Ambientação com os recursos do blockout](evidencias/ambiente_linear.png)
+
+## Aprovação em jogo
+
+O usuário aprovou A001 individual, repetição e junta própria, a sequência A002 → A007 → A003, a travessia e o contato das solas. O filtro padrão da biblioteca e do laboratório passa a **Linear sem mipmaps**. M permite comparar com o filtro anterior. Os arquivos importados conservam a cadeia de mipmaps para essa comparação.
+
+A ressalva sobre o contato do fundo motivou um ajuste só no modo 7. Compensamos as margens transparentes do arco, estela, samambaia e flores em 7, 5, 12 e 6 u respectivamente. O teste confere cobertura na altura do solo. [Comparar com a montagem anterior](evidencias/ambiente.png). A faixa lisa inferior de 13 u continua provisória. A revisão do conjunto não atribui aprovação individual às demais juntas.
 
 ## Lote e preservação
 
-A única mudança publicada entre 82a68a6 e o início desta entrega foi 69efa74, a [montagem experimental da A001](../a001/v21/README.md). A fonte [A001 v02](../a001/v02/elyndor_a001_surface_4x4_v02.png) já estava versionada e aprovada como pintura. As [sete outras matrizes](fontes/) são cópias integrais dos PNGs locais em `arte-conceitual/cenarios/ancient_forest`, nomeados com ID, hífen e nome abaixo. Adotamos v01 para catalogar essa primeira entrega sem versão no nome. A aprovação artística dessas sete está por confirmar.
+A única mudança publicada entre 82a68a6 e o início desta entrega foi 69efa74, a [montagem experimental da A001](../a001/v21/README.md). A fonte [A001 v02](../a001/v02/elyndor_a001_surface_4x4_v02.png) já estava versionada e aprovada como pintura. As [sete outras matrizes](fontes/) são cópias integrais dos PNGs locais em `arte-conceitual/cenarios/ancient_forest`, nomeados com ID, hífen e nome abaixo. Adotamos v01 para catalogar essa primeira entrega sem versão no nome. O inventário separa aprovação visual do conjunto de parecer artístico individual.
 
 [Diagnóstico completo](diagnostico.csv) com nomes recebidos, SHA-256, limites exclusivos, contagens de alfa, RGB médio das extremidades e base e correções por perfil. Cada matriz é PNG RGBA8 2048 × 2048, proporção 1:1. A tabela usa Y inicial com alfa ≥128, Y da primeira linha com todos os valores 255 e quantidade de pixels de alfa parcial a partir do apoio. Em todas, X ocupa [0,2048) e a base chega a 2048.
 
@@ -23,7 +29,7 @@ A única mudança publicada entre 82a68a6 e o início desta entrega foi 69efa74,
 | A007 | Rocha para terra | 144 | 207 | 90,4144 | 307 | 253 |
 | A008 | Terra para musgo | 135 | 204 | 90,5394 | 447 | 253 |
 
-A004, A006, A007 e A008 têm vestígios de alfa até Y=0. Mantivemos a margem original. A crista de terra compactada passa sob o véu vegetal próximo de 208 px nas oito peças. A raiz alta de A001, a vegetação de A007/A008 e o musgo pendente não definem a superfície física. A006 ficaria 0,875 u mais alta se fosse ancorada pela primeira linha opaca. O ensaio conserva o alinhamento da faixa mineral e das solas com **Y=208 px em cada ficha**, sujeito a revisão.
+A004, A006, A007 e A008 têm vestígios de alfa até Y=0. Mantivemos a margem original. A crista de terra compactada passa sob o véu vegetal próximo de 208 px nas oito peças. A raiz alta de A001, a vegetação de A007/A008 e o musgo pendente não definem a superfície física. A006 ficaria 0,875 u mais alta se fosse ancorada pela primeira linha opaca. O ensaio conserva o alinhamento da faixa mineral e das solas com **Y=208 px em cada ficha**, com contato aprovado.
 
 ## Contrato e decisões
 
@@ -70,22 +76,22 @@ A sequência mista usa os sufixos **01 06 02 07 03 08 04 01 05 03 01 02 06 01 04
 
 | ↓ / → | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 |
 |---|---|---|---|---|---|---|---|---|
-| 01 | T | R | R | T | T | T | O | O |
-| 02 | T | T | T | T | T | T | T | O |
+| 01 | A | R | R | T | T | T | O | O |
+| 02 | T | T | T | T | T | T | A | O |
 | 03 | T | R | T | T | T | T | O | T |
 | 04 | R | R | R | T | T | T | O | O |
 | 05 | R | R | R | T | T | T | O | O |
 | 06 | R | R | R | T | R | T | O | O |
-| 07 | O | O | T | O | O | O | O | O |
+| 07 | O | O | A | O | O | O | O | O |
 | 08 | O | O | O | R | O | O | O | O |
 
-26 T, 14 R, 24 O. Todas as combinações têm apoio comum e cobertura técnica. O restringe os encaixes das transições aos materiais previstos. A triagem compara a coluna de contato, as bandas internas de 2 u, luz média RGB, os primeiros 16 u e últimos 8 u. R sinaliza diferença absoluta média RGB acima de 15/255, base acima de 18/255 ou diferença de cobertura vegetal acima de 2 u. Esta última estima área verde-amarela nos 20 u superiores dividida pela largura, com G>B+12 e G≥R−8. Pode incluir terra e sombra. Os limiares são experimentais.
+3 A, 23 T, 14 R, 24 O. Todas as combinações têm apoio comum e cobertura técnica. O restringe os encaixes das transições aos materiais previstos. A triagem compara a coluna de contato, as bandas internas de 2 u, luz média RGB, os primeiros 16 u e últimos 8 u. R sinaliza diferença absoluta média RGB acima de 15/255, base acima de 18/255 ou diferença de cobertura vegetal acima de 2 u. Esta última estima área verde-amarela nos 20 u superiores dividida pela largura, com G>B+12 e G≥R−8. Pode incluir terra e sombra. Os limiares são experimentais.
 
 As diferenças médias RGB de 02→07, 07→03, 03→08 e 08→04 foram 9,75, 9,53, 11,29 e 9,70. A última junta apresenta 10,85 contra 8,12 u de cobertura estimada. A mudança de material é discreta pelo compartilhamento de motivos minerais. Conferir a progressão na cadeia e a interrupção de musgo em 08→04. Não observei ruptura dominante de raiz nos recortes. A raiz central da A005 e as diagonais minerais exigem revisão em sequência. O teste contra magenta não avalia naturalidade, halos sutis ou coerência de luz.
 
-## Custo e renderização
+## Custo e renderização do ensaio original com mipmaps
 
-Medidas na Intel UHD Graphics, D3D12 Forward+, sem limite de FPS e sem VSync, faixa mista, painel oculto. Um carregamento síncrono com montagem por troca de perfil e tela, cache de disco não controlado. Dez quadros de aquecimento e 60 por amostra. A câmera avança 2 u por quadro no ensaio móvel. A coluna de tempo mostra repouso / movimento no zoom 0,275. [48 medições de quadro e FPS](evidencias/render.csv) com índices de zoom 0–3 para 0,275 / 0,5 / 1 / 2 e pan 0 ou 1. O tempo de montagem se repete nas linhas do mesmo perfil e tela.
+Estes números antecedem a escolha de Linear sem mipmaps. Medidas na Intel UHD Graphics, D3D12 Forward+, sem limite de FPS e sem VSync, faixa mista, painel oculto. Um carregamento síncrono com montagem por troca de perfil e tela, cache de disco não controlado. Dez quadros de aquecimento e 60 por amostra. A câmera avança 2 u por quadro no ensaio móvel. A coluna de tempo mostra repouso / movimento no zoom 0,275. [48 medições de quadro e FPS](evidencias/render.csv) com índices de zoom 0–3 para 0,275 / 0,5 / 1 / 2 e pan 0 ou 1. O tempo de montagem se repete nas linhas do mesmo perfil e tela.
 
 | px | MiB base + mips por textura | MiB oito com mips | Montagem ms 720p / 1080p | 720p ms | Tela cheia 1080p ms |
 |---|---|---:|---|---|---|
@@ -101,7 +107,7 @@ Estimativas RGBA8 com cadeia completa (+33,3%), sem multiplicar por instância. 
 
 [Repouso](evidencias/idle.png) · [Caminhada](evidencias/andar.png) · [Corrida](evidencias/correr.png) · [Salto](evidencias/salto.png) · [Agachamento](evidencias/agachar.png) · [Saída headless](execucao.txt).
 
-A posição chegou a X=1557,331 com Y=−0,074774, sem perda de apoio no trecho medido. Foram observados início e parada de corrida, inversão, subida, ápice, queda, pouso e caminhada agachada. O quadro de corrida capturado está em suspensão. Conferir o ciclo completo das solas, sobretudo sobre musgo e raízes. Permanecem pendentes a aprovação das sete pinturas, das origens, do padrão de resolução, da repetição, das transições e do rodapé. Aguardar essa avaliação antes de B e do uso nas áreas oficiais.
+A posição chegou a X=1557,331 com Y=−0,074774, sem perda de apoio no trecho medido. Foram observados início e parada de corrida, inversão, subida, ápice, queda, pouso e caminhada agachada. O quadro de corrida capturado está em suspensão. O contato das solas foi aprovado na revisão do usuário. As cenas oficiais continuam preservadas.
 
 Na raiz, com Godot no PATH, Python, NumPy 2.3.5 e Pillow 13.0.0. O modo de conferência compara também os bytes dos PNGs. Outras versões do codificador podem gerar diferenças. Omitir `--check` somente para reconstruir derivados, fichas e diagnósticos.
 
@@ -112,7 +118,8 @@ godot --headless --path projeto-eu2d --fixed-fps 60 --script res://tests/family_
 godot --headless --path projeto-eu2d --fixed-fps 60 --script res://tests/terrain_traversal_test.gd
 godot --path projeto-eu2d --resolution 1280x720 --disable-vsync --script res://tests/family_a/render.gd
 python terreno/familia_a/metrics.py
+godot --path projeto-eu2d --resolution 1280x720 --script res://tests/family_a/render.gd -- --ambiente
 python terreno/rastreador.py --public
 ~~~
 
-O renderizador grava em %TEMP%/elyndor_family_a e alterna para tela cheia. As suítes complementares usam o mesmo comando headless com os scripts em [tests](../../projeto-eu2d/tests/). Step-Up, melee e Root Centipede (180 + 107 verificações) passaram. Terrain Traversal passou em 1.382 verificações. Bark Stalker apresentou três falhas no workspace em corrida e armadilha. O teste passou em 69efa74 limpo, reproduziu as três falhas com a troca isolada pelo TestLevel local e passou na cópia limpa com a biblioteca. A cena local já deslocava SpikeTrap de (−180,0) para (140,−3) antes desta entrega. Preservada fora do commit.
+A opção `--ambiente` captura apenas o modo 7 com o filtro atual. Sem essa opção, o ensaio mantém o filtro histórico com mipmaps. O renderizador grava em %TEMP%/elyndor_family_a e alterna para tela cheia. As suítes complementares usam o mesmo comando headless com os scripts em [tests](../../projeto-eu2d/tests/). Step-Up, melee e Root Centipede (180 + 107 verificações) passaram. Terrain Traversal passou em 1.382 verificações. Bark Stalker apresentou três falhas no workspace em corrida e armadilha. O teste passou em 69efa74 limpo, reproduziu as três falhas com a troca isolada pelo TestLevel local e passou na cópia limpa com a biblioteca. A cena local já deslocava SpikeTrap de (−180,0) para (140,−3) antes desta entrega. Preservada fora do commit.

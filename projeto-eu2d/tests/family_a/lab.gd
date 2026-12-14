@@ -8,7 +8,7 @@ const TRANSITIONS = [[2,7,3],[3,8,4],[2,7,3,8,4]]
 const ENV = "res://maps/elyndor/blockout_visual/"
 var cursor := 0
 var profile_index := 1
-var mips := true
+var mips := false
 var colliders := false
 var sequence := []
 var decor := Node2D.new()
@@ -26,12 +26,13 @@ func _ready() -> void:
 	add_child(decor)
 	decor.z_index = 0
 	for item in [["forest_far",1024,-110,2800],["forest_near",1024,-110,2600],
-			["arch",640,0,340],["stele",1440,0,85],["fern",850,0,126],["flowers",1230,0,104]]:
+			["arch",640,7,340],["stele",1440,5,85],["fern",850,12,126],["flowers",1230,6,104]]:
 		var sprite := Sprite2D.new()
 		sprite.texture = load(ENV+item[0]+"_blockout_visual.png")
 		sprite.scale = Vector2.ONE * float(item[3])/sprite.texture.get_width()
 		sprite.position = Vector2(item[1],item[2])
-		if item[2] == 0:
+		# Compensa a margem transparente de cada base atrás do piso.
+		if item[2] > 0:
 			sprite.position.y -= sprite.texture.get_height()*sprite.scale.y/2
 		decor.add_child(sprite)
 	select_mode(0)

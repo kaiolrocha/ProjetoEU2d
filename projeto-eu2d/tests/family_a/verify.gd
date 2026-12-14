@@ -28,6 +28,7 @@ func run() -> void:
 	lab = load("res://tests/family_a/FamilyA.tscn").instantiate()
 	root.add_child(lab)
 	var map = lab.terrain
+	check(not lab.mips and map.texture_filter==CanvasItem.TEXTURE_FILTER_LINEAR,"Linear sem mips")
 	check(map.ITEMS.size()==8 and map.profile=="512","catálogo e padrão")
 	for i in 8:
 		var key := "A%03d" % (i+1)
@@ -61,10 +62,10 @@ func run() -> void:
 		event.keycode = key
 		event.pressed = true
 		lab._input(event)
-	check(lab.grid and lab.colliders and not lab.guides and not map.closed and lab.bg==1 and not lab.get_node("HUD").visible and not lab.mips and lab.camera.zoom.x==4 and map.profile=="1024" and lab.cursor==1,"controles de inspeção")
+	check(lab.grid and lab.colliders and not lab.guides and not map.closed and lab.bg==1 and not lab.get_node("HUD").visible and lab.mips and map.texture_filter==CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS and lab.camera.zoom.x==4 and map.profile=="1024" and lab.cursor==1,"controles de inspeção")
 	map.closed = true
 	lab.profile_index = 1
-	lab.mips = true
+	lab.mips = false
 	lab.select_mode(0)
 	var other := ElyndorSurface.new()
 	other.cell = Vector2i(3,3)
@@ -116,6 +117,15 @@ func run() -> void:
 	check(contacts and lab.player.is_on_floor() and states.has_all(["idle","walk","run_start","run","run_stop","jump_rise","jump_fall","land","crouch_walk"]),str(states))
 	lab.select_mode(6)
 	await steps(10,false)
+	for i in range(2,lab.decor.get_child_count()):
+		var sprite: Sprite2D = lab.decor.get_child(i)
+		var img := sprite.texture.get_image()
+		var y := floori(img.get_height()*0.5 - sprite.position.y/sprite.scale.y)
+		var contact := 0
+		for column in img.get_width():
+			if img.get_pixel(column,y).a > 0.75:
+				contact += 1
+		check(contact >= 2,"base em contato %s (%d px)"%[sprite.texture.resource_path,contact])
 	check(lab.decor.visible and lab.player.is_on_floor(),"ambiente")
 	print("FAIL" if failed else "PASS")
 	quit(int(failed))

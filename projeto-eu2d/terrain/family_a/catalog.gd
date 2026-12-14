@@ -39,7 +39,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Aprovada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a001.png",
@@ -104,7 +104,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a002.png",
@@ -169,7 +169,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a003.png",
@@ -234,7 +234,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a004.png",
@@ -299,7 +299,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a005.png",
@@ -364,7 +364,7 @@ const ITEMS = {
 		"orientation": "Horizontal",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a006.png",
@@ -429,7 +429,7 @@ const ITEMS = {
 		"orientation": "O→E",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a007.png",
@@ -494,7 +494,7 @@ const ITEMS = {
 		"orientation": "O→E",
 		"art": "Produzida · aprovação não confirmada",
 		"technical": "Verificada v1.0",
-		"visual": "Pendente",
+		"visual": "Família aprovada",
 		"textures": {
 			"256": {
 				"path": "res://terrain/family_a/256/a008.png",

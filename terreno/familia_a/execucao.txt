@@ -1,5 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
+OK Linear sem mips
 OK catálogo e padrão
 OK A001 SHA
 OK A001 geometria
@@ -64,5 +65,9 @@ OK 2048 u / 8 texturas
 OK corrida entre módulos (1557.331, -0.074774)
 OK apoio e inversão
 OK { "idle": true, "walk": true, "run_start": true, "run": true, "run_stop": true, "jump_start": true, "jump_rise": true, "jump_apex": true, "jump_fall": true, "land": true, "crouch_enter": true, "crouch_walk": true }
+OK base em contato res://maps/elyndor/blockout_visual/arch_blockout_visual.png (108 px)
+OK base em contato res://maps/elyndor/blockout_visual/stele_blockout_visual.png (69 px)
+OK base em contato res://maps/elyndor/blockout_visual/fern_blockout_visual.png (3 px)
+OK base em contato res://maps/elyndor/blockout_visual/flowers_blockout_visual.png (13 px)
 OK ambiente
 PASS

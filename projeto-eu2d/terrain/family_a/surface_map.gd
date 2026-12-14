@@ -32,7 +32,7 @@ var body: StaticBody2D
 
 func _ready() -> void:
 	texture_repeat = TEXTURE_REPEAT_DISABLED
-	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	texture_filter = TEXTURE_FILTER_LINEAR
 	rebuild()
 
 

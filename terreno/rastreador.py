@@ -65,8 +65,8 @@ th{position:sticky;top:0;background:#346358;z-index:2}td:first-child,th:first-ch
 th:first-child{z-index:3}tr:hover td{background:#24545b}td:nth-child(2),td:last-child{min-width:190px}
 </style><small>PROJETO EU2D &nbsp; / &nbsp; PRODUÇÃO AMBIENTAL</small>
 <h1>Terreno natural de Elyndor</h1>
-<p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Biblioteca integrada · Avaliação visual pendente · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
-<p><a href="familia_a/README.md">Família A v1.0</a> · <a href="../projeto-eu2d/tests/family_a/FamilyA.tscn">Laboratório F6</a> · <a href="familia_a/juntas.csv">64 pares</a> · T técnica pendente de revisão visual · R ressalva · O orientação não recomendada. Clique na prévia para abrir a matriz.</p>
+<p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Biblioteca integrada · Família A aprovada · Linear sem mipmaps · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
+<p><a href="familia_a/README.md">Família A v1.0</a> · <a href="../projeto-eu2d/tests/family_a/FamilyA.tscn">Laboratório F6</a> · <a href="familia_a/juntas.csv">64 pares</a> · A aprovada pelo usuário · T técnica pendente de revisão visual · R ressalva · O orientação não recomendada. Clique na prévia para abrir a matriz.</p>
 <p>Perfis candidatos por lote. Suporte existente indica a mecânica disponível. Cada montagem ainda passa por revisão.</p>
 <p><a href="inventario.csv">Fonte CSV</a> · <a href="a001/v21/execucao.txt">Testes da A001</a></p>
 <details><summary>Referências do workspace local</summary>

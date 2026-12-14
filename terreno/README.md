@@ -1,6 +1,6 @@
 # Elyndor · produção modular do terreno natural
 
-14/12/2026 · Godot 4.7.2 · **[A001 v2.1](a001/v21/README.md) · Arte v02 aprovada. Biblioteca [Família A v1.0](familia_a/README.md) integrada e testada. Aprovação visual pendente.** [Avaliação v2.0](a001/v02/README.md) · [Histórico v1.0](a001/README.md).
+14/12/2026 · Godot 4.7.2 · **[A001 v2.1](a001/v21/README.md) · Arte v02 aprovada. Biblioteca [Família A v1.0](familia_a/README.md) integrada e testada. Família A aprovada. Família B autorizada.** [Avaliação v2.0](a001/v02/README.md) · [Histórico v1.0](a001/README.md).
 
 [Rastreador local](environment_tracker.html) · [Inventário editável](inventario.csv) · [Contrato para geração](../PROJETOEU2D_ENVIRONMENT_CONTEXT.md) · [Parecer de rampas](RAMPAS.md) · [Guias PNG](png/)
 
@@ -10,7 +10,7 @@
 
 ## Decisões e recorte
 
-O usuário encerrou a comparação ampla dos [laboratórios 01](../TERRAIN_LAB_V01.md) e [02](../TERRAIN_LAB_V02.md) para iniciar produção progressiva. Grade 32 u, arquitetura híbrida, piso prioritário 4×4, colisão independente e Linear com mipmaps são decisões de produção. Nearest com mipmaps é alternativa. Em A001–A008 prevalece o perfil A4 v2.1. Nas demais peças 32 px/célula segue como hipótese. Zoom 0,275 provisório. Permanecem em aberto a câmera por área, as faixas de acabamento, as dimensões finais de atlas, os gradientes e as necessidades de cada mapa. Preservar as cenas e o blockout.
+O usuário encerrou a comparação ampla dos [laboratórios 01](../TERRAIN_LAB_V01.md) e [02](../TERRAIN_LAB_V02.md) para iniciar produção progressiva. Grade 32 u, arquitetura híbrida, piso prioritário 4×4, colisão independente e Linear sem mipmaps na Família A são decisões de produção. Nearest com mipmaps é alternativa. Em A001–A008 prevalece o perfil A4 v2.1. Nas demais peças 32 px/célula segue como hipótese. Zoom 0,275 provisório. Permanecem em aberto a câmera por área, as faixas de acabamento, as dimensões finais de atlas, os gradientes e as necessidades de cada mapa. Preservar as cenas e o blockout.
 
 As fontes de imagem ficam em [ancient_forest](../arte-conceitual/cenarios/ancient_forest/). Recortes históricos em [v01](../projeto-eu2d/sprites/environment/ancient_forest/terrain_lab_v01/) e [v02](../projeto-eu2d/sprites/environment/ancient_forest/terrain_lab_v02/), este com raw e fixed. Usar raw para identificar o problema original e fixed para reconhecer correções e simetrias. Não derivar os novos mestres dessas exportações.
 
@@ -61,7 +61,7 @@ Agachado até 24 u de degrau. Em G medir altura livre em toda a largura da cáps
 
 ## Lote 03 · contrato vigente de A001 a A008
 
-A arte v02 da A001 foi aprovada. [Guia comum](a001/v21/A4.svg) · [Mapa 2048²](a001/v21/A4_mapa.png) · [Tiras O/E/S e contrato](a001/v21/README.md#interfaces). Caixa 128² u, origem (0,208) px a 16 px/u. Linear com mipmaps. Padrão provisório 512², alta 1024² e econômica 256². A faixa de teste de 13 u aguarda revisão. A002–A008 produzidas, com aprovação artística a confirmar. A007 e A008 são direcionais. Usar os recortes reais da A001 como referência acima das hipóteses de material. O gerador local de guias antigos não substitui o perfil v2.1.
+A arte v02 da A001 foi aprovada. [Guia comum](a001/v21/A4.svg) · [Mapa 2048²](a001/v21/A4_mapa.png) · [Tiras O/E/S e contrato](a001/v21/README.md#interfaces). Caixa 128² u, origem (0,208) px a 16 px/u. Linear sem mipmaps. Padrão provisório 512², alta 1024² e econômica 256². A faixa de 13 u segue provisória até B. A aprovação do conjunto inclui a travessia e o contato das solas. O rastreador distingue as juntas avaliadas individualmente. A007 e A008 são direcionais. Usar os recortes reais da A001 como referência acima das hipóteses de material. O gerador local de guias antigos não substitui o perfil v2.1.
 
 ## Lote 03 · pedido inicial preservado como histórico
 

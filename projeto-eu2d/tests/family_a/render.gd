@@ -54,6 +54,17 @@ func run() -> void:
 	print(RenderingServer.get_video_adapter_name(), " ", RenderingServer.get_current_rendering_driver_name())
 	lab = load("res://tests/family_a/FamilyA.tscn").instantiate()
 	root.add_child(lab)
+	if "--ambiente" in OS.get_cmdline_user_args():
+		lab.get_node("HUD").hide()
+		lab.select_mode(6)
+		for i in 25:
+			await physics_frame
+		await shot("ambiente_linear")
+		quit()
+		return
+	# Preserva o protocolo original das medições de v1.0.
+	lab.mips = true
+	lab.refresh()
 	await shot("painel")
 	lab.get_node("HUD").hide()
 	lab.bg = 2

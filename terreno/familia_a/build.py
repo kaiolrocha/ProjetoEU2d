@@ -116,6 +116,8 @@ def joints(edges):
             flag = "R" if diff.mean()>15 or diff[-128:].mean()>18 or abs(moss(a)-moss(b))>2 else "T"
             if max(left,right)>="A007" and not priority:
                 flag = "O"
+            if (left,right) in {("A001","A001"),("A002","A007"),("A007","A003")}:
+                flag = "A"  # Revisão do usuário, Lote 03 v1.0
             row[right] = flag
             detail.append(dict(esquerda=left,direita=right,estado=flag,apoio_delta_u=0,
                                RGB_MAE=round(diff.mean(),2),RGB_p95=round(np.percentile(diff,95),2),
