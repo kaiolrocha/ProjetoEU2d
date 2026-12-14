@@ -16,7 +16,7 @@ for r in rows:
     assert len(r)==len(head) and all(r), r
     assert r[0][0]==r[2] and int(r[3])==ord(r[2])-62
     g=r[11]
-    if g!="—" and with_guides:
+    if g not in ("—","A4 v2.1") and with_guides:
         guides.add(g)
         for suffix in ["","_mapa"]:
             with Image.open(root/f"png/{g}{suffix}.png") as im:
@@ -25,10 +25,15 @@ for r in rows:
                     w,h=map(int,r[6].split("×"))
                     assert im.size==(4*w,4*h+(32 if g=="A4" else 0)),r
     cells=list(map(escape,r))
-    if g!="—" and with_guides:
+    if g not in ("—","A4 v2.1") and with_guides:
         cells[11]=f'<a href="png/{g}.png">{g}</a> · <a href="png/{g}_mapa.png">mapa</a>'
+    if g=="A4 v2.1":
+        with Image.open(root/"a001/v21/A4_mapa.png") as im:
+            assert im.size==(2048,2048)
+        assert (root/"a001/v21/A4.svg").is_file()
+        cells[11]='<a href="a001/v21/A4.svg">A4 v2.1</a> · <a href="a001/v21/A4_mapa.png">mapa</a> · <a href="a001/v21/README.md#interfaces">interfaces</a>'
     if r[0]=="A001":
-        cells[-1]+=' <a href="a001/README.md">Relatório</a> · <a href="a001/evidencias/quatro_y13.png">Solas</a>'
+        cells[-1]+=' <a href="a001/v21/README.md">Relatório</a> · <a href="a001/v21/quatro.png">Montagem</a>'
     body.append('<tr>'+''.join('<td>'+v+'</td>' for v in cells)+'</tr>')
 if with_guides:
     assert {p.name[:-9] for p in (root/"png").glob("*_mapa.png")}==guides
@@ -44,12 +49,12 @@ th{position:sticky;top:0;background:#346358;z-index:2}td:first-child,th:first-ch
 th:first-child{z-index:3}tr:hover td{background:#24545b}td:nth-child(2),td:last-child{min-width:190px}
 </style><small>PROJETO EU2D &nbsp; / &nbsp; PRODUÇÃO AMBIENTAL</small>
 <h1>Terreno natural de Elyndor</h1>
-<p><a href="a001/README.md">A001 v1.0</a> · Arte aprovada · Validação técnica em teste · Integração definitiva pendente</p>
+<p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Montagem e integração pendentes · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
 <p>Perfis candidatos por lote. Suporte existente indica a mecânica disponível. Cada montagem ainda passa por revisão.</p>
-<p><a href="inventario.csv">Fonte CSV</a> · <a href="a001/evidencias/execucao.txt">Testes da A001</a></p>
+<p><a href="inventario.csv">Fonte CSV</a> · <a href="a001/v21/execucao.txt">Testes da A001</a></p>
 <details><summary>Referências do workspace local</summary>
 <p>Os links da coluna Gabarito usam a pasta local png da preparação ambiental.</p>
-<p><a href="README.md">Plano</a> <a href="png/A4_dupla.png">Prancha A4</a> <a href="RAMPAS.md">Parecer</a></p></details>
+<p><a href="README.md">Plano</a> <a href="png/A4_dupla.png">Prancha A4 histórica</a> <a href="RAMPAS.md">Parecer</a></p></details>
 <input type="search" id="q" placeholder="Nome, ID ou estado" aria-label="Buscar"><select id="fam" aria-label="Família"><option value="">Todas as famílias</option></select>
 <select id="phys" aria-label="Física"><option value="">Toda a física</option></select>
 <button id="clear">Limpar</button> <output aria-live="polite"></output>

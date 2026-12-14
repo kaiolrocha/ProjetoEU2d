@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: Intel - Intel(R) UHD Graphics
+
+Intel(R) UHD Graphics (1280, 720)
+OK SHA-256
+OK 512 + mips
+OK 2048 alpha 128 RGB + margin
+OK 1024 alpha 1962 RGB + margin
+OK 512 alpha 2036 RGB + margin
+OK 256 alpha 1602 RGB + margin
+OK clip faces
+OK empty
+OK box 0
+OK box 1
+OK box 2
+OK box 3
+OK idle (192.0, -0.000061)
+OK walk (338.6668, -0.074725)
+OK run (1378.666, -0.074725)
+PASS
+base 512 x 52 px, fora da faixa 0
+individual magenta 0
+quatro magenta 0
+dezesseis magenta 0
+sola magenta 0
+andar magenta 0
+corrida magenta 0
+256 0.275 residual 1.078
+256 1 residual 0.237
+512 0.275 residual 1.054
+512 1 residual 0.236
+1024 0.275 residual 1.047
+1024 1 residual 0.236

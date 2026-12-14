@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="880" viewBox="0 0 1120 880">
+<rect width="1120" height="880" fill="#10242b"/>
+<g font-family="Segoe UI, sans-serif" fill="#edf5f1" font-size="20">
+<text x="60" y="55" font-size="30" font-weight="bold">Elyndor   /   A002 e A003   ·   Perfil A4 v2.1</text>
+<text x="60" y="94" fill="#9de0d0">Matriz 2048 × 2048 px   ·   16 px/u   ·   vista lateral   ·   escala uniforme</text>
+<g transform="translate(60 146)">
+<rect width="576" height="576" fill="#10605d"/>
+<rect width="576" height="58.5" fill="#a991da"/>
+<rect y="576" width="576" height="58.5" fill="#836144"/>
+<path d="M0 558H576" stroke="#ffb985" stroke-width="3" stroke-dasharray="9 6"/>
+<path d="M144 58.5V634.5 M288 58.5V634.5 M432 58.5V634.5 M0 202.5H576 M0 346.5H576 M0 490.5H576" stroke="#85c9c3" stroke-opacity=".6" fill="none"/>
+<rect y="58.5" width="576" height="576" fill="none" stroke="#78effb" stroke-width="3"/>
+<path d="M0 58.5H576" stroke="#ffdc59" stroke-width="4"/><circle cy="58.5" r="7" fill="#ffdc59"/>
+<text x="288" y="37" text-anchor="middle" fill="#10242b">Margem de silhueta · 208 px</text>
+<text x="288" y="310" text-anchor="middle" font-size="26">Núcleo opaco · 2048 × 1840 px</text>
+<text x="288" y="383" text-anchor="middle">4 × 4 células de 32 u</text>
+<text x="288" y="613" text-anchor="middle">13 u fora da matriz</text>
+</g>
+<g transform="translate(670 146)">
+<text y="8">Topo da textura  ·  −13 u</text>
+<text y="65" fill="#ffdc59">Apoio 0 u  ·  origem (0, 208 px)</text>
+<text y="152" font-size="23" font-weight="bold">Interfaces</text>
+<text y="190">Oeste recebe o leste da A001.</text>
+<text y="222">Leste recebe o oeste da A001.</text>
+<text y="254">Sul preserva a fase mineral.</text>
+<text y="326" font-size="23" font-weight="bold">Centro da composição</text>
+<text y="364">A002  ·  Rocha em lentes</text>
+<text y="396">A003  ·  Terra escura dominante</text>
+<text y="508" fill="#ffb985">Sobreposição de 4 u atrás da arte</text>
+<text y="544">Início do complemento  ·  +111 u</text>
+<text y="581">Fim da pintura  ·  +115 u</text>
+<text y="641" fill="#78effb">Limite físico  ·  +128 u</text>
+</g>
+<text x="60" y="840" fill="#9de0d0">Guia técnico provisório. Entregar uma peça RGBA por arquivo, sem grade, cotas ou faixa inferior.</text>
+</g></svg>

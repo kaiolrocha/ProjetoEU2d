@@ -1,6 +1,6 @@
 # A001 · Piso contínuo neutro · avaliação v2.0
 
-14/12/2026 · Arte v02 selecionada pelo usuário. **Apoio, encaixe, resolução e integração aguardam avaliação do usuário.** [Histórico v1.0](../README.md).
+14/12/2026 · Registro histórico da avaliação v2.0. O usuário aprovou a arte v02. Consultar a [consolidação v2.1](../v21/README.md) para o padrão provisório e a montagem em revisão. [Histórico v1.0](../README.md).
 
 ## Inspeção na Godot
 

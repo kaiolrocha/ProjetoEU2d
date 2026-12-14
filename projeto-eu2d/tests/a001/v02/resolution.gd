@@ -21,8 +21,16 @@ func _ready() -> void:
 	add_child(overlay)
 	overlay.draw.connect(_guides)
 	shape.shape = RectangleShape2D.new()
-	load_width(0)
+	load_width(initial_index())
 	select_mode(1)
+
+
+func initial_index() -> int:
+	return 0
+
+
+func prepare_image(_img: Image) -> void:
+	pass
 
 
 func load_width(index: int) -> void:
@@ -33,6 +41,7 @@ func load_width(index: int) -> void:
 		push_error("PNG ausente ou dimensão inválida " + file)
 		return
 	resolution = index
+	prepare_image(img)
 	img.premultiply_alpha()
 	img.generate_mipmaps()
 	bytes = img.get_data_size()
@@ -56,9 +65,17 @@ func _process(_delta: float) -> void:
 		camera.position.x = player.position.x
 	var title: String = ["Individual", "4 módulos", "16 módulos", "Travessia"][mode]
 	var width := str(WIDTHS[resolution]) + (" ref." if resolution == 4 else "")
-	$HUD/Panel/Info.text = "A001 v02   /   %s   •   %s px   •   %.3f MiB   •   Linear%s   •   %.3f×   •   %d FPS\n" % [
-		title, width if images.size() else "ERRO", bytes / 1048576.0, " + mips" if mips else "", camera.zoom.x, Engine.get_frames_per_second()]
-	$HUD/Panel/Info.text += "1–4 cena   Q/E resolução   M mips   T ↑↓ apoio %.2f u   Z zoom   B fundo   G grade   V caixa   R início   H painel" % (support_px / 16.0)
+	$HUD/Panel/Info.text = "%s   /   %s   •   %s px   •   %.3f MiB   •   Linear%s   •   %.3f×   •   %d FPS\n" % [
+		lab_title(), title, width if images.size() else "ERRO", bytes / 1048576.0, " + mips" if mips else "", camera.zoom.x, Engine.get_frames_per_second()]
+	$HUD/Panel/Info.text += "1–4 cena   Q/E resolução   M mips   %s   Z zoom   B fundo   G grade   V caixa   R início   H painel" % geometry_hint()
+
+
+func lab_title() -> String:
+	return "A001 v02"
+
+
+func geometry_hint() -> String:
+	return "T ↑↓ apoio %.2f u" % (support_px / 16.0)
 
 
 func _draw() -> void:
