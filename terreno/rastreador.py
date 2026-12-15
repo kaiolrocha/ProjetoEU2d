@@ -1,5 +1,6 @@
 """Valida o catálogo e publica uma visão local sem dependências de rede."""
 import csv
+import json
 import sys
 from html import escape
 from pathlib import Path
@@ -17,6 +18,7 @@ with (root/"familia_a/matriz.csv").open(encoding="utf-8") as f:
 with (root/"familia_a/diagnostico.csv").open(encoding="utf-8") as f:
     sources={r["id"]:r for r in csv.DictReader(f,delimiter=";")}
 body=[]
+abc=json.loads((root/"abc/fontes.json").read_text("utf8"))
 for r in rows:
     assert len(r)==len(head) and all(r), r
     assert r[0][0]==r[2] and int(r[3])==ord(r[2])-62
@@ -30,6 +32,14 @@ for r in rows:
                     w,h=map(int,r[6].split("×"))
                     assert im.size==(4*w,4*h+(32 if g=="A4" else 0)),r
     cells=list(map(escape,r))
+    if r[2] in ("B","C"):
+        item=abc["items"][r[0]]
+        urls={d:p.replace("res://","../projeto-eu2d/") for d,p in item["textures"].items()}
+        cells[1]+=f'<br><a href="../{item["source"]}"><img loading="lazy" width="144" alt="{r[0]}" src="{urls["2"]}"></a>'
+        cells[8]+="<br>"+" · ".join(f'<a href="{url}">{d} px/u</a>' for d,url in urls.items())
+        cells[-1]+=f' · {item["format"]} {item["mode"]}'
+        if "crop" in item:
+            cells[-1]+=f' · <a href="../{item["crop"]}">Recorte nativo</a>'
     if g not in ("—","A4 v2.1") and with_guides:
         cells[11]=f'<a href="png/{g}.png">{g}</a> · <a href="png/{g}_mapa.png">mapa</a>'
     if g=="A4 v2.1":
@@ -65,6 +75,12 @@ th{position:sticky;top:0;background:#346358;z-index:2}td:first-child,th:first-ch
 th:first-child{z-index:3}tr:hover td{background:#24545b}td:nth-child(2),td:last-child{min-width:190px}
 </style><small>PROJETO EU2D &nbsp; / &nbsp; PRODUÇÃO AMBIENTAL</small>
 <h1>Terreno natural de Elyndor</h1>
+<p><a href="abc/README.md">Lotes 04 e 05 · O Despertar</a> ·
+<a href="abc/fontes.json">32 fichas</a> · <a href="abc/juntas.csv">B/B e C/C</a> ·
+<a href="abc/interfaces.csv">A/B e B/C</a> · <a href="abc/silhuetas.jpg">Inspeção de alfa</a> ·
+<a href="familia_c/elyndor_c007_c008_wall_sheet_v01.png">Variante arquivada</a> ·
+<a href="abc/render.csv">Desempenho</a></p>
+<details><summary>Godot · laboratório e fase experimental · aprovação visual pendente</summary>GALERIA_ABC</details>
 <p><a href="a001/v21/README.md">A001 v2.1</a> · Arte v02 aprovada · 512 px provisório · Biblioteca integrada · Família A aprovada · Linear sem mipmaps · <a href="a001/v02/README.md">v2.0</a> · <a href="a001/README.md">v1.0</a></p>
 <p><a href="familia_a/README.md">Família A v1.0</a> · <a href="../projeto-eu2d/tests/family_a/FamilyA.tscn">Laboratório F6</a> · <a href="familia_a/juntas.csv">64 pares</a> · A aprovada pelo usuário · T técnica pendente de revisão visual · R ressalva · O orientação não recomendada. Clique na prévia para abrir a matriz.</p>
 <p>Perfis candidatos por lote. Suporte existente indica a mecânica disponível. Cada montagem ainda passa por revisão.</p>
@@ -97,6 +113,7 @@ document.addEventListener('input',update);
 get('clear').onclick=()=>{for(const id of ['q','fam','phys'])get(id).value='';update()};
 update();
 </script></html>"""
+page=page.replace("GALERIA_ABC","".join(f'<a href="abc/{p.name}"><img width="300" loading="lazy" alt="{p.stem}" src="abc/{p.name}"></a>' for p in sorted((root/"abc").glob("*.jpg")) if p.stem!="silhuetas"))
 for path in ["README.md","png/A4_dupla.png","RAMPAS.md"]:
     if not (root/path).exists() or ("--public" in sys.argv and path!="README.md"):
         import re

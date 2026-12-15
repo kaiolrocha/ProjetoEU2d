@@ -1,0 +1,241 @@
+par,interface,janela_u,delta_rgb,alfa_min,triagem
+A001+B001 Terra,A/B,32,20.31,255,tolerável
+A002+B001 Terra,A/B,32,19.51,255,tolerável
+A003+B001 Terra,A/B,32,13.59,255,tolerável
+A004+B001 Terra,A/B,32,13.52,255,tolerável
+A005+B001 Terra,A/B,32,19.32,255,tolerável
+A006+B001 Terra,A/B,32,19.07,255,tolerável
+A007+B001 Terra,A/B,32,19.46,255,tolerável
+A008+B001 Terra,A/B,32,19.52,255,tolerável
+C001+B001 Terra,B/C,32,19.7,255,tolerável
+C002+B001 Terra,B/C,32,16.53,255,tolerável
+C003+B001 Terra,B/C,32,17.44,255,tolerável
+C004+B001 Terra,B/C,32,15.45,255,tolerável
+C005+B001 Terra,B/C,32,15.63,255,tolerável
+C006+B001 Terra,B/C,32,15.96,255,tolerável
+C007+B001 Terra,B/C,32,11.12,242,recomendada
+C008+B001 Terra,B/C,32,13.42,255,tolerável
+C009+B001 Terra,B/C,32,13.76,255,tolerável
+C010+B001 Terra,B/C,32,10.6,221,recomendada
+C011+B001 Terra,B/C,32,12.45,255,tolerável
+C012+B001 Terra,B/C,32,10.45,255,recomendada
+A001+B001,A/B,32,23.92,255,restrita
+A002+B001,A/B,32,24.48,255,restrita
+A003+B001,A/B,32,20.14,255,tolerável
+A004+B001,A/B,32,21.02,255,tolerável
+A005+B001,A/B,32,24.87,255,restrita
+A006+B001,A/B,32,24.91,255,restrita
+A007+B001,A/B,32,24.53,255,restrita
+A008+B001,A/B,32,24.57,255,restrita
+C001+B001,B/C,32,24.06,255,restrita
+C002+B001,B/C,32,21.23,255,tolerável
+C003+B001,B/C,32,22.23,255,restrita
+C004+B001,B/C,32,17.93,255,tolerável
+C005+B001,B/C,32,18.73,255,tolerável
+C006+B001,B/C,32,19.72,255,tolerável
+C007+B001,B/C,32,13.37,242,tolerável
+C008+B001,B/C,32,13.76,255,tolerável
+C009+B001,B/C,32,17.46,255,tolerável
+C010+B001,B/C,32,14.07,221,tolerável
+C011+B001,B/C,32,13.89,255,tolerável
+C012+B001,B/C,32,13.79,255,tolerável
+A001+B002 Terra,A/B,64,21.51,255,tolerável
+A002+B002 Terra,A/B,64,21.55,255,tolerável
+A003+B002 Terra,A/B,64,17.59,255,tolerável
+A004+B002 Terra,A/B,64,17.6,255,tolerável
+A005+B002 Terra,A/B,64,21.45,255,tolerável
+A006+B002 Terra,A/B,64,21.36,255,tolerável
+A007+B002 Terra,A/B,64,21.5,255,tolerável
+A008+B002 Terra,A/B,64,21.45,255,tolerável
+C001+B002 Terra,B/C,64,14.65,255,tolerável
+C002+B002 Terra,B/C,64,13.11,255,tolerável
+C003+B002 Terra,B/C,64,13.24,255,tolerável
+C004+B002 Terra,B/C,64,15.86,255,tolerável
+C005+B002 Terra,B/C,64,15.79,255,tolerável
+C006+B002 Terra,B/C,64,15.83,255,tolerável
+C007+B002 Terra,B/C,64,11.42,242,recomendada
+C008+B002 Terra,B/C,64,19.39,255,tolerável
+C009+B002 Terra,B/C,64,12.69,255,tolerável
+C010+B002 Terra,B/C,64,11.93,221,recomendada
+C011+B002 Terra,B/C,64,14.4,255,tolerável
+C012+B002 Terra,B/C,64,12.91,255,tolerável
+A001+B002,A/B,64,28.76,255,restrita
+A002+B002,A/B,64,29.53,255,restrita
+A003+B002,A/B,64,26.35,255,restrita
+A004+B002,A/B,64,26.96,255,restrita
+A005+B002,A/B,64,29.81,255,restrita
+A006+B002,A/B,64,29.92,255,restrita
+A007+B002,A/B,64,29.53,255,restrita
+A008+B002,A/B,64,29.54,255,restrita
+C001+B002,B/C,64,17.27,255,tolerável
+C002+B002,B/C,64,16.01,255,tolerável
+C003+B002,B/C,64,16.41,255,tolerável
+C004+B002,B/C,64,17.0,255,tolerável
+C005+B002,B/C,64,17.25,255,tolerável
+C006+B002,B/C,64,17.84,255,tolerável
+C007+B002,B/C,64,12.19,242,tolerável
+C008+B002,B/C,64,20.81,255,tolerável
+C009+B002,B/C,64,15.18,255,tolerável
+C010+B002,B/C,64,12.86,221,tolerável
+C011+B002,B/C,64,14.84,255,tolerável
+C012+B002,B/C,64,13.79,255,tolerável
+A001+B003,A/B,128,19.35,255,tolerável
+A002+B003,A/B,128,18.88,255,tolerável
+A003+B003,A/B,128,17.63,255,tolerável
+A004+B003,A/B,128,17.47,255,tolerável
+A005+B003,A/B,128,18.6,255,tolerável
+A006+B003,A/B,128,18.44,255,tolerável
+A007+B003,A/B,128,18.47,255,tolerável
+A008+B003,A/B,128,18.82,255,tolerável
+C001+B003,B/C,128,12.52,255,tolerável
+C002+B003,B/C,128,11.74,255,recomendada
+C003+B003,B/C,128,10.43,255,recomendada
+C004+B003,B/C,128,14.5,255,tolerável
+C005+B003,B/C,128,13.71,255,tolerável
+C006+B003,B/C,128,13.44,255,tolerável
+C007+B003,B/C,128,11.06,241,recomendada
+C008+B003,B/C,128,14.73,255,tolerável
+C009+B003,B/C,128,9.79,255,recomendada
+C010+B003,B/C,128,11.66,221,recomendada
+C011+B003,B/C,128,19.67,255,tolerável
+C012+B003,B/C,128,13.79,255,tolerável
+A001+B004,A/B,128,22.28,255,restrita
+A002+B004,A/B,128,21.88,255,tolerável
+A003+B004,A/B,128,20.38,255,tolerável
+A004+B004,A/B,128,20.23,255,tolerável
+A005+B004,A/B,128,21.57,255,tolerável
+A006+B004,A/B,128,21.42,255,tolerável
+A007+B004,A/B,128,21.44,255,tolerável
+A008+B004,A/B,128,21.83,255,tolerável
+C001+B004,B/C,128,12.23,255,tolerável
+C002+B004,B/C,128,11.36,255,recomendada
+C003+B004,B/C,128,12.85,255,tolerável
+C004+B004,B/C,128,14.2,255,tolerável
+C005+B004,B/C,128,14.03,255,tolerável
+C006+B004,B/C,128,14.87,255,tolerável
+C007+B004,B/C,128,12.18,241,tolerável
+C008+B004,B/C,128,15.72,255,tolerável
+C009+B004,B/C,128,13.37,255,tolerável
+C010+B004,B/C,128,12.13,221,tolerável
+C011+B004,B/C,128,18.57,255,tolerável
+C012+B004,B/C,128,13.96,255,tolerável
+A001+B005,A/B,128,19.96,255,tolerável
+A002+B005,A/B,128,19.28,255,tolerável
+A003+B005,A/B,128,17.96,255,tolerável
+A004+B005,A/B,128,17.62,255,tolerável
+A005+B005,A/B,128,18.91,255,tolerável
+A006+B005,A/B,128,18.69,255,tolerável
+A007+B005,A/B,128,18.86,255,tolerável
+A008+B005,A/B,128,19.19,255,tolerável
+C001+B005,B/C,128,12.96,255,tolerável
+C002+B005,B/C,128,12.02,255,tolerável
+C003+B005,B/C,128,10.57,255,recomendada
+C004+B005,B/C,128,15.17,255,tolerável
+C005+B005,B/C,128,14.26,255,tolerável
+C006+B005,B/C,128,13.83,255,tolerável
+C007+B005,B/C,128,11.49,241,recomendada
+C008+B005,B/C,128,15.21,255,tolerável
+C009+B005,B/C,128,9.91,255,recomendada
+C010+B005,B/C,128,11.96,221,recomendada
+C011+B005,B/C,128,20.31,255,tolerável
+C012+B005,B/C,128,14.08,255,tolerável
+A001+B006,A/B,128,22.57,255,restrita
+A002+B006,A/B,128,22.33,255,restrita
+A003+B006,A/B,128,20.71,255,tolerável
+A004+B006,A/B,128,20.59,255,tolerável
+A005+B006,A/B,128,22.04,255,restrita
+A006+B006,A/B,128,21.89,255,tolerável
+A007+B006,A/B,128,21.89,255,tolerável
+A008+B006,A/B,128,22.31,255,restrita
+C001+B006,B/C,128,13.75,255,tolerável
+C002+B006,B/C,128,12.91,255,tolerável
+C003+B006,B/C,128,13.93,255,tolerável
+C004+B006,B/C,128,14.87,255,tolerável
+C005+B006,B/C,128,14.88,255,tolerável
+C006+B006,B/C,128,16.03,255,tolerável
+C007+B006,B/C,128,12.66,241,tolerável
+C008+B006,B/C,128,16.42,255,tolerável
+C009+B006,B/C,128,13.59,255,tolerável
+C010+B006,B/C,128,12.9,221,tolerável
+C011+B006,B/C,128,21.08,255,tolerável
+C012+B006,B/C,128,13.59,255,tolerável
+A001+B007,A/B,128,21.14,255,tolerável
+A002+B007,A/B,128,21.55,255,tolerável
+A003+B007,A/B,128,19.31,255,tolerável
+A004+B007,A/B,128,19.75,255,tolerável
+A005+B007,A/B,128,21.55,255,tolerável
+A006+B007,A/B,128,21.64,255,tolerável
+A007+B007,A/B,128,21.27,255,tolerável
+A008+B007,A/B,128,21.52,255,tolerável
+C001+B007,B/C,128,14.64,255,tolerável
+C002+B007,B/C,128,13.79,255,tolerável
+C003+B007,B/C,128,12.2,255,tolerável
+C004+B007,B/C,256,15.04,255,tolerável
+C005+B007,B/C,256,14.15,255,tolerável
+C006+B007,B/C,256,11.03,255,recomendada
+C007+B007,B/C,128,13.48,241,tolerável
+C008+B007,B/C,128,18.56,255,tolerável
+C009+B007,B/C,128,13.18,255,tolerável
+C010+B007,B/C,256,11.95,221,recomendada
+C011+B007,B/C,256,15.72,255,tolerável
+C012+B007,B/C,256,14.59,255,tolerável
+A001+B008,A/B,128,32.14,255,restrita
+A002+B008,A/B,128,34.39,255,restrita
+A003+B008,A/B,128,34.0,255,restrita
+A004+B008,A/B,128,35.67,255,incompatível
+A005+B008,A/B,128,34.81,255,restrita
+A006+B008,A/B,128,35.45,255,incompatível
+A007+B008,A/B,128,34.6,255,restrita
+A008+B008,A/B,128,34.59,255,restrita
+C001+B008,B/C,128,34.78,255,restrita
+C002+B008,B/C,128,35.04,255,incompatível
+C003+B008,B/C,128,37.68,255,incompatível
+C004+B008,B/C,256,33.46,255,restrita
+C005+B008,B/C,256,34.5,255,restrita
+C006+B008,B/C,256,38.85,255,incompatível
+C007+B008,B/C,128,33.55,241,restrita
+C008+B008,B/C,128,28.99,255,restrita
+C009+B008,B/C,128,37.86,255,incompatível
+C010+B008,B/C,256,31.9,221,restrita
+C011+B008,B/C,256,29.56,255,restrita
+C012+B008,B/C,256,32.41,255,restrita
+A001+B009,A/B,128,22.74,255,restrita
+A002+B009,A/B,128,23.06,255,restrita
+A003+B009,A/B,128,20.87,255,tolerável
+A004+B009,A/B,128,21.31,255,tolerável
+A005+B009,A/B,128,23.04,255,restrita
+A006+B009,A/B,128,23.11,255,restrita
+A007+B009,A/B,128,22.86,255,restrita
+A008+B009,A/B,128,23.01,255,restrita
+C001+B009,B/C,128,14.78,255,tolerável
+C002+B009,B/C,128,13.9,255,tolerável
+C003+B009,B/C,128,12.81,255,tolerável
+C004+B009,B/C,256,13.06,255,tolerável
+C005+B009,B/C,256,12.26,255,tolerável
+C006+B009,B/C,256,12.69,255,tolerável
+C007+B009,B/C,128,13.63,241,tolerável
+C008+B009,B/C,128,18.59,255,tolerável
+C009+B009,B/C,128,13.61,255,tolerável
+C010+B009,B/C,256,12.9,221,tolerável
+C011+B009,B/C,256,16.81,255,tolerável
+C012+B009,B/C,256,14.94,255,tolerável
+A001+B010,A/B,128,22.7,255,restrita
+A002+B010,A/B,128,23.06,255,restrita
+A003+B010,A/B,128,19.51,255,tolerável
+A004+B010,A/B,128,19.88,255,tolerável
+A005+B010,A/B,128,22.97,255,restrita
+A006+B010,A/B,128,23.09,255,restrita
+A007+B010,A/B,128,22.85,255,restrita
+A008+B010,A/B,128,23.01,255,restrita
+C001+B010,B/C,128,15.72,255,tolerável
+C002+B010,B/C,128,14.83,255,tolerável
+C003+B010,B/C,128,13.74,255,tolerável
+C004+B010,B/C,256,15.01,255,tolerável
+C005+B010,B/C,256,14.4,255,tolerável
+C006+B010,B/C,256,12.08,255,tolerável
+C007+B010,B/C,128,13.84,241,tolerável
+C008+B010,B/C,128,18.65,255,tolerável
+C009+B010,B/C,128,14.62,255,tolerável
+C010+B010,B/C,256,12.92,221,tolerável
+C011+B010,B/C,256,16.19,255,tolerável
+C012+B010,B/C,256,15.09,255,tolerável

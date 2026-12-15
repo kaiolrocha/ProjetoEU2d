@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/abc/lab.gd" id="lab"]
+[ext_resource type="PackedScene" path="res://player/Player.tscn" id="player"]
+
+[node name="TerrainABC" type="Node2D"]
+script = ExtResource("lab")
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(160, 0)
+z_index = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Interface"]
+offset_left = 10.0
+offset_top = 6.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_shadow_color = Color(0,0,0,1)

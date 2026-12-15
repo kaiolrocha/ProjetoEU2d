@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+OK ["A001", "A006", "A002", "A007", "A003", "A008", "A004", "A005", "B007", "B009", "B010", "B008", "B006", "B003", "B004", "B005", "C004", "C006", "C005", "C002", "C012", "C011", "C010", "C007", "C008", "C009", "C001", "C003", "B002", "B001 Terra", "B001", "B002 Terra"]
+OK clareira
+OK BarkStalker
+OK RootCentipede
+OK MossSpider
+OK TreeEnemy
+OK face E (19.0749, -0.066355)
+OK salto junto à parede
+OK impacto junto à parede
+OK { "idle": true, "land": true, "walk": true, "jump_start": true, "jump_rise": true, "jump_apex": true, "jump_fall": true, "hurt": true, "crouch_enter": true, "crouch_walk": true, "crouch_exit": true, "run_start": true, "run": true, "run_stop": true, "attack_1": true, "kick_1": true }
+OK morte e retorno
+trecho 1 (1048.259, -101.4743) hp 100
+trecho 2 (1433.96, -153.4205) hp 100
+trecho 3 (1817.922, -88.44424) hp 100
+trecho 4 (2072.467, 24.7387) hp 100
+BarkStalker 54.31591796875 40 walk
+BarkStalker 64.05517578125 10 kick_1
+trecho 5 (3481.866, -70.82756) hp 100
+trecho 6 (3865.866, -166.8274) hp 100
+trecho 7 (4121.865, -262.8288) hp 100
+trecho 8 (4505.133, -196.1619) hp 100
+trecho 9 (4761.972, -152.4578) hp 100
+RootCentipede 167.357421875 45 kick_1
+RootCentipede 153.7158203125 30 kick_1
+trecho 10 (6041.871, -56.4443) hp 100
+MossSpider 81.21240234375 35 kick_1
+MossSpider 73.07470703125 20 kick_1
+trecho 11 (7449.862, -102.8144) hp 100
+TreeEnemy 43.1455078125 85 kick_1
+TreeEnemy 43.07470703125 55 kick_1
+TreeEnemy 49.24072265625 40 walk
+TreeEnemy 43.0751953125 10 kick_1
+TreeEnemy 43.0751953125 10 kick_1
+trecho 12 (8729.86, -198.8289) hp 75
+trecho 13 (8985.955, -281.4204) hp 75
+OK combate { &"BarkStalker": true, &"RootCentipede": true, &"MossSpider": true, &"TreeEnemy": true }
+OK percurso (9452.576, -224.0665) HP mínimo 75
+PASS

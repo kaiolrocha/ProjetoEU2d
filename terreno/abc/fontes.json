@@ -1,0 +1,1672 @@
+{
+  "items": {
+    "A001": {
+      "id": "A001",
+      "title": "Piso contínuo neutro",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v02",
+      "source": "terreno/a001/v02/elyndor_a001_surface_4x4_v02.png",
+      "original": "elyndor_a001_surface_4x4_v02.png",
+      "sha256": "b722deb125bc90a812ca6bfd7c862888bdbba1aa3b483217b4e51805df546fcb",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "neutro",
+      "east": "neutro",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Aprovada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a001.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a001.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a001.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 10258443
+    },
+    "A002": {
+      "id": "A002",
+      "title": "Rocha em lentes",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a002_surface_4x4_v01.png",
+      "original": "elyndor_a002_surface_4x4_v01.png",
+      "sha256": "598c3171fc25aae7e236ec0cf304229bbef4d5df487dc999a3d4287386f171cc",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "rocha",
+      "east": "rocha",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a002.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a002.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a002.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7871359
+    },
+    "A003": {
+      "id": "A003",
+      "title": "Terra escura dominante",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a003_surface_4x4_v01.png",
+      "original": "elyndor_a003_surface_4x4_v01.png",
+      "sha256": "48fd7abb7d8fe3e4f5846cabf144110b51dc88a9fe5ac27397358c9a6f098709",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "terra",
+      "east": "terra",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a003.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a003.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a003.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7587436
+    },
+    "A004": {
+      "id": "A004",
+      "title": "Musgo descontínuo",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a004_surface_4x4_v01.png",
+      "original": "elyndor_a004_surface_4x4_v01.png",
+      "sha256": "19e5c2e4586e29eee0451c4f0786d579523d5556ffe675a2fc7570c7ff9e6775",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "musgo",
+      "east": "musgo",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a004.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a004.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a004.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 9527195
+    },
+    "A005": {
+      "id": "A005",
+      "title": "Raiz incorporada",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a005_surface_4x4_v01.png",
+      "original": "elyndor_a005_surface_4x4_v01.png",
+      "sha256": "c60c6eb0904db672892df13bee8251486fe8100ab8205e0e940a9f6a27617c6b",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "raiz",
+      "east": "raiz",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a005.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a005.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a005.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7801274
+    },
+    "A006": {
+      "id": "A006",
+      "title": "Relevo miúdo",
+      "family": "A",
+      "kind": "Módulo",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a006_surface_4x4_v01.png",
+      "original": "elyndor_a006_surface_4x4_v01.png",
+      "sha256": "02cd00f0f50bad1777bc8d500c2fc13e3736235f062f9d26cd5ffe95456b3799",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "relevo",
+      "east": "relevo",
+      "south": "mineral provisório",
+      "orientation": "Horizontal",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a006.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a006.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a006.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 9875160
+    },
+    "A007": {
+      "id": "A007",
+      "title": "Rocha para terra",
+      "family": "A",
+      "kind": "Transição",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a007_surface_4x4_v01.png",
+      "original": "elyndor_a007_surface_4x4_v01.png",
+      "sha256": "9a0c40ad074dea7338a365e3fb534df90c43a63815980bd087dc3ef631cf5098",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "rocha",
+      "east": "terra",
+      "south": "mineral provisório",
+      "orientation": "O→E",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a007.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a007.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a007.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7648444
+    },
+    "A008": {
+      "id": "A008",
+      "title": "Terra para musgo",
+      "family": "A",
+      "kind": "Transição",
+      "version": "v01",
+      "source": "terreno/familia_a/fontes/elyndor_a008_surface_4x4_v01.png",
+      "original": "elyndor_a008_surface_4x4_v01.png",
+      "sha256": "fd02125e53a9b79bb731d72f50366bd1eb65f0472a0637f4ad66ea53b3b5ffc3",
+      "format": "PNG",
+      "size": [
+        2048,
+        2048
+      ],
+      "box": [
+        128,
+        128
+      ],
+      "cells": [
+        4,
+        4
+      ],
+      "support": 208,
+      "origin": [
+        0,
+        0.1015625
+      ],
+      "scale": 0.0625,
+      "margin": 13.0,
+      "depth": 115.0,
+      "fill": true,
+      "west": "terra",
+      "east": "musgo",
+      "south": "mineral provisório",
+      "orientation": "O→E",
+      "art": "Produzida · aprovação não confirmada",
+      "technical": "Verificada v1.0",
+      "visual": "Família aprovada",
+      "textures": {
+        "256": {
+          "path": "res://terrain/family_a/256/a008.png",
+          "size": [
+            256,
+            256
+          ],
+          "scale": 0.5
+        },
+        "512": {
+          "path": "res://terrain/family_a/512/a008.png",
+          "size": [
+            512,
+            512
+          ],
+          "scale": 0.25
+        },
+        "1024": {
+          "path": "res://terrain/family_a/1024/a008.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "scale": 0.125
+        }
+      },
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7823149
+    },
+    "B001 Terra": {
+      "source": "terreno/familia_b/fontes/elyndor_b001_fill_1x1_terra_v01.png.jpeg",
+      "original": "elyndor_b001_fill_1x1_terra_v01.png.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2961539,
+      "sha256": "bc65ac3ae58155034d08c53650138fedc8dbcbf90129af6685e7cb4cac114ac7",
+      "art": "Produzida · confirmar",
+      "id": "B001 Terra",
+      "family": "B",
+      "title": "Ajuste compacto 1×1 Terra",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 32,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b001_terra.png",
+        "4": "res://terrain/abc/4/b001_terra.png",
+        "8": "res://terrain/abc/8/b001_terra.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B001": {
+      "source": "terreno/familia_b/fontes/elyndor_b001_fill_1x1_v01.png.jpeg",
+      "original": "elyndor_b001_fill_1x1_v01.png.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3247422,
+      "sha256": "974b7c69bf8df5e6bff38cec028d886f3c209c078dd9a099e17f2922c9e6504c",
+      "art": "Produzida · confirmar",
+      "id": "B001",
+      "family": "B",
+      "title": "Ajuste compacto 1×1",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 32,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b001.png",
+        "4": "res://terrain/abc/4/b001.png",
+        "8": "res://terrain/abc/8/b001.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B002 Terra": {
+      "source": "terreno/familia_b/fontes/elyndor_b002_fill_2x2_terra_v01.jpeg",
+      "original": "elyndor_b002_fill_2x2_terra_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3113518,
+      "sha256": "b87beead957c2d7d254c5bf29bc7c0376452dafbf6c125a2a160c90ba5a86388",
+      "art": "Produzida · confirmar",
+      "id": "B002 Terra",
+      "family": "B",
+      "title": "Ajuste compacto 2×2 Terra",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 64,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b002_terra.png",
+        "4": "res://terrain/abc/4/b002_terra.png",
+        "8": "res://terrain/abc/8/b002_terra.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B002": {
+      "source": "terreno/familia_b/fontes/elyndor_b002_fill_2x2_v01.jpeg",
+      "original": "elyndor_b002_fill_2x2_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3242560,
+      "sha256": "fb92b01d0658b9226e75c1f817c299126325c9405bf9a1142c416f2dd875ea86",
+      "art": "Produzida · confirmar",
+      "id": "B002",
+      "family": "B",
+      "title": "Ajuste compacto 2×2",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 64,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b002.png",
+        "4": "res://terrain/abc/4/b002.png",
+        "8": "res://terrain/abc/8/b002.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B003": {
+      "source": "terreno/familia_b/fontes/elyndor_b003_fill_4x4_v01.jpeg",
+      "original": "elyndor_b003_fill_4x4_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3118414,
+      "sha256": "932518b44c41730bee85a67278cb4456cbe30228e04fb656f4601f751a3c6c57",
+      "art": "Produzida · confirmar",
+      "id": "B003",
+      "family": "B",
+      "title": "Terra compactada 4×4",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b003.png",
+        "4": "res://terrain/abc/4/b003.png",
+        "8": "res://terrain/abc/8/b003.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B004": {
+      "source": "terreno/familia_b/fontes/elyndor_b004_fill_4x4_v01.jpeg",
+      "original": "elyndor_b004_fill_4x4_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3643479,
+      "sha256": "eac926aa2af0c1047664bc3acc62283bfe5a28c02723accba5b928ca3ab00fde",
+      "art": "Produzida · confirmar",
+      "id": "B004",
+      "family": "B",
+      "title": "Rocha fraturada 4×4",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b004.png",
+        "4": "res://terrain/abc/4/b004.png",
+        "8": "res://terrain/abc/8/b004.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B005": {
+      "source": "terreno/familia_b/fontes/elyndor_b005_fill_4x4_v01.png.jpeg",
+      "original": "elyndor_b005_fill_4x4_v01.png.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3448580,
+      "sha256": "a748411d19472a0fdc1d0d3285f532d3d14c166b4293d7660de9c2af63ba039b",
+      "art": "Produzida · confirmar",
+      "id": "B005",
+      "family": "B",
+      "title": "Estratos geológicos 4×4",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b005.png",
+        "4": "res://terrain/abc/4/b005.png",
+        "8": "res://terrain/abc/8/b005.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B006": {
+      "source": "terreno/familia_b/fontes/elyndor_b006_fill_4x4_v01.jpeg",
+      "original": "elyndor_b006_fill_4x4_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3624060,
+      "sha256": "4378ececed1409da215730765d9abf711f53ba003fbc9133515ab56554c09111",
+      "art": "Produzida · confirmar",
+      "id": "B006",
+      "family": "B",
+      "title": "Raízes profundas 4×4",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b006.png",
+        "4": "res://terrain/abc/4/b006.png",
+        "8": "res://terrain/abc/8/b006.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B007": {
+      "source": "terreno/familia_b/fontes/elyndor_b007_fill_8x8_v01.jpeg",
+      "original": "elyndor_b007_fill_8x8_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3442654,
+      "sha256": "0dbbb4533efd9f1c55523334a050de695400f0c6dfa9c6761fac65cb0a6da0dc",
+      "art": "Produzida · confirmar",
+      "id": "B007",
+      "family": "B",
+      "title": "Terra compactada 8×8",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b007.png",
+        "4": "res://terrain/abc/4/b007.png",
+        "8": "res://terrain/abc/8/b007.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B008": {
+      "source": "terreno/familia_b/fontes/elyndor_b008_fill_8x8_v01.jpeg",
+      "original": "elyndor_b008_fill_8x8_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 3113403,
+      "sha256": "bd88e819a28035306997f20294d42986db3fef9a0cdf9d7a31ed666008e94b39",
+      "art": "Produzida · confirmar",
+      "id": "B008",
+      "family": "B",
+      "title": "Rocha fraturada 8×8",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b008.png",
+        "4": "res://terrain/abc/4/b008.png",
+        "8": "res://terrain/abc/8/b008.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B009": {
+      "source": "terreno/familia_b/fontes/elyndor_b009_fill_8x8_v01.jpeg",
+      "original": "elyndor_b009_fill_8x8_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 4091894,
+      "sha256": "5a0d16c8f237a027ee5eb600ad25854c34899a7179fb1df929f6853de8e1e132",
+      "art": "Produzida · confirmar",
+      "id": "B009",
+      "family": "B",
+      "title": "Estratos geológicos 8×8",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b009.png",
+        "4": "res://terrain/abc/4/b009.png",
+        "8": "res://terrain/abc/8/b009.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "B010": {
+      "source": "terreno/familia_b/fontes/elyndor_b010_fill_8x8_v01.jpeg",
+      "original": "elyndor_b010_fill_8x8_v01.jpeg",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "JPEG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 4027979,
+      "sha256": "fbb002c36645bfe1a1d43ed2b492771c92001f6d643fe4c6f7fd19dcc0540c72",
+      "art": "Produzida · confirmar",
+      "id": "B010",
+      "family": "B",
+      "title": "Raízes profundas 8×8",
+      "version": "v01",
+      "orientation": "Interior",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        0,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/b010.png",
+        "4": "res://terrain/abc/4/b010.png",
+        "8": "res://terrain/abc/8/b010.png"
+      },
+      "technical": "Geometria verificada"
+    },
+    "C001": {
+      "source": "terreno/familia_c/elyndor_c001_wall_4x4_v01.png",
+      "original": "elyndor_c001_wall_4x4_v01.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7947995,
+      "sha256": "753477d9828773a98472ce3993f9048420a7e1fe72175f1e16e76b0896e1d632",
+      "art": "Produzida · confirmar",
+      "id": "C001",
+      "family": "C",
+      "title": "Parede contínua",
+      "version": "v01",
+      "orientation": "E",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        -18.25,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c001.png",
+        "4": "res://terrain/abc/4/c001.png",
+        "8": "res://terrain/abc/8/c001.png"
+      },
+      "inset": 18.25,
+      "ends": [
+        19.75,
+        12.375
+      ],
+      "samples": [
+        19.75,
+        17.56,
+        21.88,
+        15.12,
+        16.12,
+        18.0,
+        22.19,
+        23.25,
+        25.25,
+        17.12,
+        16.69,
+        18.44,
+        20.81,
+        20.69,
+        17.12,
+        14.0,
+        12.38
+      ],
+      "spread": [
+        -4.73,
+        6.79
+      ],
+      "split_rows": 803,
+      "pale_edge": 225,
+      "technical": "Revisar borda"
+    },
+    "C002": {
+      "source": "terreno/familia_c/elyndor_c002_wall_4x4_v03.png",
+      "original": "elyndor_c002_wall_4x4_v03.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 8491285,
+      "sha256": "93fb07956fe3da0fd0d640704842ada2bf4d34db31f8b035df40fe144bd8450a",
+      "art": "Corrigida/refinada indicada",
+      "id": "C002",
+      "family": "C",
+      "title": "Contorno erodido",
+      "version": "v03",
+      "orientation": "E",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        -19.44,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c002.png",
+        "4": "res://terrain/abc/4/c002.png",
+        "8": "res://terrain/abc/8/c002.png"
+      },
+      "inset": 19.44,
+      "ends": [
+        19.4375,
+        12.3125
+      ],
+      "samples": [
+        19.44,
+        20.38,
+        21.88,
+        15.12,
+        16.19,
+        20.69,
+        24.75,
+        26.88,
+        25.19,
+        17.06,
+        16.75,
+        18.5,
+        20.88,
+        20.69,
+        17.19,
+        14.0,
+        12.31
+      ],
+      "spread": [
+        -5.86,
+        6.5
+      ],
+      "split_rows": 287,
+      "pale_edge": 321,
+      "technical": "Revisar borda"
+    },
+    "C003": {
+      "source": "terreno/familia_c/elyndor_c003_wall_4x4_v01.png",
+      "original": "elyndor_c003_wall_4x4_v01.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 8137544,
+      "sha256": "d882b975825dc8bad4b919e2cb4874c2ae51c571506f05ab2ea833ffc3030e9a",
+      "art": "Produzida · confirmar",
+      "id": "C003",
+      "family": "C",
+      "title": "Parede para miolo",
+      "version": "v01",
+      "orientation": "E",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        -19.06,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c003.png",
+        "4": "res://terrain/abc/4/c003.png",
+        "8": "res://terrain/abc/8/c003.png"
+      },
+      "inset": 19.06,
+      "ends": [
+        19.5,
+        12.375
+      ],
+      "samples": [
+        19.5,
+        20.38,
+        21.94,
+        15.12,
+        16.12,
+        18.06,
+        22.19,
+        23.25,
+        25.19,
+        17.06,
+        16.75,
+        18.5,
+        20.88,
+        20.69,
+        17.19,
+        14.06,
+        12.38
+      ],
+      "spread": [
+        -5.43,
+        5.98
+      ],
+      "split_rows": 621,
+      "pale_edge": 457,
+      "technical": "Revisar borda"
+    },
+    "C004": {
+      "source": "terreno/familia_c/elyndor_c004_wall_8x8_v01.png",
+      "original": "elyndor_c004_wall_8x8_v01.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7423587,
+      "sha256": "cd45570cf1bc1f0e281f4bfa2fca5434b342d2ffcb87ef647a997da53a843529",
+      "art": "Produzida · confirmar",
+      "id": "C004",
+      "family": "C",
+      "title": "Parede contínua",
+      "version": "v01",
+      "orientation": "E",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        -55.75,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c004.png",
+        "4": "res://terrain/abc/4/c004.png",
+        "8": "res://terrain/abc/8/c004.png"
+      },
+      "inset": 55.75,
+      "ends": [
+        38.625,
+        48.5
+      ],
+      "samples": [
+        38.62,
+        41.75,
+        50.0,
+        37.5,
+        39.75,
+        52.12,
+        57.88,
+        65.12,
+        67.12,
+        66.25,
+        58.75,
+        56.12,
+        62.75,
+        65.38,
+        56.38,
+        52.75,
+        48.5
+      ],
+      "spread": [
+        -17.12,
+        11.5
+      ],
+      "split_rows": 61,
+      "pale_edge": 13,
+      "technical": "Revisar borda"
+    },
+    "C005": {
+      "source": "terreno/familia_c/elyndor_c005_wall_8x8_v01..png",
+      "original": "elyndor_c005_wall_8x8_v01..png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7533384,
+      "sha256": "2a9e18eb2a0bf256ddccec691a7c3bf1ff3fbc7cbc5744f8fd2187ac0ebbaf13",
+      "art": "Produzida · confirmar",
+      "id": "C005",
+      "family": "C",
+      "title": "Contorno erodido",
+      "version": "v01",
+      "orientation": "E",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        -54.12,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c005.png",
+        "4": "res://terrain/abc/4/c005.png",
+        "8": "res://terrain/abc/8/c005.png"
+      },
+      "inset": 54.12,
+      "ends": [
+        39.875,
+        47.0
+      ],
+      "samples": [
+        39.88,
+        41.75,
+        50.0,
+        42.25,
+        40.25,
+        46.25,
+        49.38,
+        60.38,
+        65.62,
+        70.5,
+        57.0,
+        55.75,
+        59.12,
+        65.38,
+        58.38,
+        52.5,
+        47.0
+      ],
+      "spread": [
+        -13.62,
+        15.26
+      ],
+      "split_rows": 541,
+      "pale_edge": 35,
+      "technical": "Revisar borda"
+    },
+    "C006": {
+      "source": "terreno/familia_c/elyndor_c006_wall_8x8_v01.png",
+      "original": "elyndor_c006_wall_8x8_v01.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 8447800,
+      "sha256": "2c0e4fd73f8f11994061adc0dd6fd5d444bfb550e181b1fd05e95a625207c20d",
+      "art": "Produzida · confirmar",
+      "id": "C006",
+      "family": "C",
+      "title": "Parede para miolo",
+      "version": "v01",
+      "orientation": "E",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        -38.25,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c006.png",
+        "4": "res://terrain/abc/4/c006.png",
+        "8": "res://terrain/abc/8/c006.png"
+      },
+      "inset": 38.25,
+      "ends": [
+        39.0,
+        24.75
+      ],
+      "samples": [
+        39.0,
+        40.88,
+        43.88,
+        30.25,
+        32.25,
+        36.12,
+        44.5,
+        46.62,
+        50.38,
+        34.25,
+        33.5,
+        37.0,
+        41.75,
+        41.38,
+        34.38,
+        28.12,
+        24.75
+      ],
+      "spread": [
+        -11.0,
+        11.88
+      ],
+      "split_rows": 609,
+      "pale_edge": 536,
+      "technical": "Revisar borda"
+    },
+    "C007": {
+      "source": "terreno/familia_c/elyndor_c007_c008_wall_sheet_v02.png",
+      "original": "elyndor_c007_c008_wall_sheet_v02.png",
+      "size": [
+        2816,
+        1408
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 9815317,
+      "sha256": "3c7b232d47c02a82d6d0e26a70bb36c8c52efb15f5c485375dacc5e74f82b133",
+      "art": "Corrigida/refinada indicada",
+      "id": "C007",
+      "family": "C",
+      "title": "Parede contínua",
+      "version": "v02",
+      "orientation": "O",
+      "width": 128,
+      "native": 1408,
+      "origin": [
+        23.32,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c007.png",
+        "4": "res://terrain/abc/4/c007.png",
+        "8": "res://terrain/abc/8/c007.png"
+      },
+      "crop": "terreno/abc/elyndor_c007_wall_4x4_v02.png",
+      "x": 0,
+      "inset": 23.32,
+      "ends": [
+        14.727272727272727,
+        21.454545454545453
+      ],
+      "samples": [
+        14.73,
+        15.64,
+        17.64,
+        18.0,
+        19.09,
+        23.73,
+        23.55,
+        26.55,
+        27.91,
+        28.36,
+        29.64,
+        28.82,
+        22.27,
+        22.91,
+        25.18,
+        22.55,
+        21.45
+      ],
+      "spread": [
+        -8.05,
+        6.32
+      ],
+      "split_rows": 192,
+      "pale_edge": 1,
+      "technical": "Revisar borda"
+    },
+    "C008": {
+      "source": "terreno/familia_c/elyndor_c007_c008_wall_sheet_v02.png",
+      "original": "elyndor_c007_c008_wall_sheet_v02.png",
+      "size": [
+        2816,
+        1408
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 9815317,
+      "sha256": "3c7b232d47c02a82d6d0e26a70bb36c8c52efb15f5c485375dacc5e74f82b133",
+      "art": "Corrigida/refinada indicada",
+      "id": "C008",
+      "family": "C",
+      "title": "Contorno erodido",
+      "version": "v02",
+      "orientation": "O",
+      "width": 128,
+      "native": 1408,
+      "origin": [
+        24.45,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c008.png",
+        "4": "res://terrain/abc/4/c008.png",
+        "8": "res://terrain/abc/8/c008.png"
+      },
+      "crop": "terreno/abc/elyndor_c008_wall_4x4_v02.png",
+      "x": 1408,
+      "inset": 24.45,
+      "ends": [
+        15.727272727272727,
+        17.272727272727273
+      ],
+      "samples": [
+        15.73,
+        16.36,
+        18.73,
+        22.36,
+        27.45,
+        26.27,
+        23.55,
+        26.0,
+        29.82,
+        37.09,
+        33.45,
+        30.36,
+        24.27,
+        24.09,
+        26.64,
+        19.09,
+        17.27
+      ],
+      "spread": [
+        -8.27,
+        11.91
+      ],
+      "split_rows": 243,
+      "pale_edge": 0,
+      "technical": "Revisar borda"
+    },
+    "C009": {
+      "source": "terreno/familia_c/elyndor_c009_wall_4x4_v01.png",
+      "original": "elyndor_c009_wall_4x4_v01.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7810679,
+      "sha256": "b651ca03668d0dfd1735b9dc14bf2b48bbdee3e193ffac31025ebbeb402c7aa0",
+      "art": "Produzida · confirmar",
+      "id": "C009",
+      "family": "C",
+      "title": "Parede para miolo",
+      "version": "v01",
+      "orientation": "O",
+      "width": 128,
+      "native": 2048,
+      "origin": [
+        20.44,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c009.png",
+        "4": "res://terrain/abc/4/c009.png",
+        "8": "res://terrain/abc/8/c009.png"
+      },
+      "inset": 20.44,
+      "ends": [
+        12.375,
+        18.25
+      ],
+      "samples": [
+        12.38,
+        13.38,
+        15.31,
+        15.75,
+        17.0,
+        21.75,
+        21.81,
+        24.25,
+        26.06,
+        25.75,
+        26.75,
+        22.12,
+        20.19,
+        21.5,
+        22.06,
+        19.5,
+        18.25
+      ],
+      "spread": [
+        -7.44,
+        6.31
+      ],
+      "split_rows": 283,
+      "pale_edge": 77,
+      "technical": "Revisar borda"
+    },
+    "C010": {
+      "source": "terreno/familia_c/elyndor_c010_c011_wall_sheet_v02.png",
+      "original": "elyndor_c010_c011_wall_sheet_v02.png",
+      "size": [
+        2816,
+        1408
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7689527,
+      "sha256": "644601d4a85661acf69250862df7174b61e5082f38b6e8e68debb477dd5ea16c",
+      "art": "Corrigida/refinada indicada",
+      "id": "C010",
+      "family": "C",
+      "title": "Parede contínua",
+      "version": "v02",
+      "orientation": "O",
+      "width": 256,
+      "native": 1408,
+      "origin": [
+        46.64,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c010.png",
+        "4": "res://terrain/abc/4/c010.png"
+      },
+      "crop": "terreno/abc/elyndor_c010_wall_8x8_v02.png",
+      "x": 0,
+      "inset": 46.64,
+      "ends": [
+        29.454545454545453,
+        42.72727272727273
+      ],
+      "samples": [
+        29.45,
+        31.27,
+        35.27,
+        36.0,
+        38.18,
+        47.27,
+        47.09,
+        53.09,
+        55.64,
+        56.91,
+        59.27,
+        57.64,
+        44.55,
+        45.82,
+        50.36,
+        45.09,
+        42.73
+      ],
+      "spread": [
+        -16.09,
+        12.63
+      ],
+      "split_rows": 193,
+      "pale_edge": 9,
+      "technical": "Revisar borda"
+    },
+    "C011": {
+      "source": "terreno/familia_c/elyndor_c010_c011_wall_sheet_v02.png",
+      "original": "elyndor_c010_c011_wall_sheet_v02.png",
+      "size": [
+        2816,
+        1408
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 7689527,
+      "sha256": "644601d4a85661acf69250862df7174b61e5082f38b6e8e68debb477dd5ea16c",
+      "art": "Corrigida/refinada indicada",
+      "id": "C011",
+      "family": "C",
+      "title": "Contorno erodido",
+      "version": "v02",
+      "orientation": "O",
+      "width": 256,
+      "native": 1408,
+      "origin": [
+        48.91,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c011.png",
+        "4": "res://terrain/abc/4/c011.png"
+      },
+      "crop": "terreno/abc/elyndor_c011_wall_8x8_v02.png",
+      "x": 1408,
+      "inset": 48.91,
+      "ends": [
+        31.272727272727273,
+        34.54545454545455
+      ],
+      "samples": [
+        31.27,
+        32.73,
+        37.45,
+        44.55,
+        54.91,
+        52.55,
+        47.09,
+        51.82,
+        59.64,
+        74.18,
+        66.91,
+        60.73,
+        48.55,
+        48.18,
+        53.27,
+        38.18,
+        34.55
+      ],
+      "spread": [
+        -16.55,
+        23.82
+      ],
+      "split_rows": 242,
+      "pale_edge": 0,
+      "technical": "Revisar borda"
+    },
+    "C012": {
+      "source": "terreno/familia_c/elyndor_c012_wall_8x8_v02.png",
+      "original": "elyndor_c012_wall_8x8_v02.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "alpha": true,
+      "bytes": 10452080,
+      "sha256": "3904765c223f89b305ad24cd586cf2f77606cc7d1e75f7da913165ef3cfaa797",
+      "art": "Corrigida/refinada indicada",
+      "id": "C012",
+      "family": "C",
+      "title": "Parede para miolo",
+      "version": "v02",
+      "orientation": "O",
+      "width": 256,
+      "native": 2048,
+      "origin": [
+        46.38,
+        0
+      ],
+      "textures": {
+        "2": "res://terrain/abc/2/c012.png",
+        "4": "res://terrain/abc/4/c012.png",
+        "8": "res://terrain/abc/8/c012.png"
+      },
+      "inset": 46.38,
+      "ends": [
+        28.625,
+        36.375
+      ],
+      "samples": [
+        28.62,
+        32.25,
+        34.25,
+        41.88,
+        41.25,
+        44.12,
+        43.38,
+        47.0,
+        53.38,
+        60.5,
+        63.5,
+        60.12,
+        51.25,
+        48.38,
+        49.0,
+        41.25,
+        36.38
+      ],
+      "spread": [
+        -15.76,
+        17.12
+      ],
+      "split_rows": 263,
+      "pale_edge": 150,
+      "technical": "Revisar borda"
+    }
+  },
+  "archive": {
+    "source": "terreno/familia_c/elyndor_c007_c008_wall_sheet_v01.png",
+    "original": "elyndor_c007_c008_wall_sheet_v01.png",
+    "size": [
+      2816,
+      1408
+    ],
+    "format": "PNG",
+    "mode": "RGBA",
+    "alpha": true,
+    "bytes": 7735521,
+    "sha256": "882d1d12363579943647d0f4f5afc0a9f1cceacc898df356a7b135d5dfaab2b8",
+    "art": "Experimental arquivada"
+  }
+}

@@ -1,5 +1,7 @@
 # Elyndor · produção modular do terreno natural
 
+**Lotes 04 e 05 · integração experimental ABC.** [Abrir relatório, instruções e capturas](abc/README.md) · [32 fichas](abc/fontes.json) · [juntas](abc/juntas.csv) · [interfaces mistas](abc/interfaces.csv). A face externa de C agora admite alfa orgânico com compensação em unidades físicas. Os gabaritos opacos e as metas de resolução anteriores são históricos. O padrão da experiência é 4 px/u com Linear sem amostragem de mipmaps. Aprovação visual da v02 pendente.
+
 14/12/2026 · Godot 4.7.2 · **[A001 v2.1](a001/v21/README.md) · Arte v02 aprovada. Biblioteca [Família A v1.0](familia_a/README.md) integrada e testada. Família A aprovada. Família B autorizada.** [Avaliação v2.0](a001/v02/README.md) · [Histórico v1.0](a001/README.md).
 
 [Rastreador local](environment_tracker.html) · [Inventário editável](inventario.csv) · [Contrato para geração](../PROJETOEU2D_ENVIRONMENT_CONTEXT.md) · [Parecer de rampas](RAMPAS.md) · [Guias PNG](png/)
