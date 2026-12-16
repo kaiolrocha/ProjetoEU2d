@@ -1,0 +1,4831 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/elyndor_terrain_lab_v03/lab.gd" id="lab"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/forest_far_blockout_visual.png" id="forest_far"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/forest_near_blockout_visual.png" id="forest_near"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b010.png" id="b010"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b007.png" id="b007"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b009.png" id="b009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C001.tscn" id="C001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C002.tscn" id="C002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C003.tscn" id="C003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E002.tscn" id="E002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E001.tscn" id="E001"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/roots_blockout_visual.png" id="roots"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/stele_blockout_visual.png" id="stele"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A001.tscn" id="A001"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/grass_blockout_visual.png" id="grass"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H001.tscn" id="H001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A006.tscn" id="A006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A002.tscn" id="A002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A007.tscn" id="A007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A003.tscn" id="A003"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/fern_blockout_visual.png" id="fern"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A008.tscn" id="A008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A004.tscn" id="A004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H002.tscn" id="H002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A005.tscn" id="A005"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/flowers_blockout_visual.png" id="flowers"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/leaves_blockout_visual.png" id="leaves"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H010.tscn" id="H010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D001.tscn" id="D001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D002.tscn" id="D002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D003.tscn" id="D003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H009.tscn" id="H009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D015.tscn" id="D015"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D016.tscn" id="D016"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D017.tscn" id="D017"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H008.tscn" id="H008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D004.tscn" id="D004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D005.tscn" id="D005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D006.tscn" id="D006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D018.tscn" id="D018"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D019.tscn" id="D019"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D020.tscn" id="D020"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D007.tscn" id="D007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D008.tscn" id="D008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D009.tscn" id="D009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H006.tscn" id="H006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D021.tscn" id="D021"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D022.tscn" id="D022"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D023.tscn" id="D023"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D010.tscn" id="D010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D011.tscn" id="D011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D025.tscn" id="D025"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D024.tscn" id="D024"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D012.tscn" id="D012"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D026.tscn" id="D026"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D013.tscn" id="D013"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D014.tscn" id="D014"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E005.tscn" id="E005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E006.tscn" id="E006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E007.tscn" id="E007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E008.tscn" id="E008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E009.tscn" id="E009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E010.tscn" id="E010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E011.tscn" id="E011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E012.tscn" id="E012"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E025.tscn" id="E025"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E024.tscn" id="E024"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E023.tscn" id="E023"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E022.tscn" id="E022"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E021.tscn" id="E021"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E020.tscn" id="E020"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E019.tscn" id="E019"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E018.tscn" id="E018"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E027.tscn" id="E027"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E013.tscn" id="E013"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E026.tscn" id="E026"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E028.tscn" id="E028"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F003.tscn" id="F003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F001.tscn" id="F001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F002.tscn" id="F002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F004.tscn" id="F004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F005.tscn" id="F005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F006.tscn" id="F006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F007.tscn" id="F007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F010.tscn" id="F010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F008.tscn" id="F008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F009.tscn" id="F009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F011.tscn" id="F011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F012.tscn" id="F012"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F013.tscn" id="F013"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F014.tscn" id="F014"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G009.tscn" id="G009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G007.tscn" id="G007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G004.tscn" id="G004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G002.tscn" id="G002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G006.tscn" id="G006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G003.tscn" id="G003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G005.tscn" id="G005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G001.tscn" id="G001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G012.tscn" id="G012"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G013.tscn" id="G013"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G014.tscn" id="G014"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G008.tscn" id="G008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G010.tscn" id="G010"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/pillar_blockout_visual.png" id="pillar"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G011.tscn" id="G011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E003.tscn" id="E003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E016.tscn" id="E016"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H007.tscn" id="H007"]
+[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/arch_blockout_visual.png" id="arch"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H005.tscn" id="H005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H003.tscn" id="H003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H004.tscn" id="H004"]
+[ext_resource type="PackedScene" path="res://enemies/bark_stalker.tscn" id="bark_stalker"]
+[ext_resource type="PackedScene" path="res://enemies/root_centipede.tscn" id="root_centipede"]
+[ext_resource type="PackedScene" path="res://enemies/moss_spider.tscn" id="moss_spider"]
+[ext_resource type="PackedScene" path="res://enemies/tree_enemy.tscn" id="tree_enemy"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C007.tscn" id="C007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C008.tscn" id="C008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C009.tscn" id="C009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E014.tscn" id="E014"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E015.tscn" id="E015"]
+[ext_resource type="TileSet" path="res://terrain/v03/fills.tres" id="fills"]
+[ext_resource type="TileSet" path="res://terrain/v03/modules.tres" id="palette"]
+[ext_resource type="PackedScene" path="res://player/PlayerTransitions.tscn" id="player"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://tests/elyndor_terrain_lab_v03/familia_i_provisoria.tscn" id="gallery"]
+
+[node name="TerrainLabV03" type="Node2D" ]
+texture_filter = 2
+script = ExtResource("lab")
+
+[node name="Ambiente" type="Node2D" parent="." ]
+z_index = -10
+
+[node name="FundoMineral" type="Node2D" parent="." ]
+z_index = -4
+
+[node name="Terreno" type="Node2D" parent="." ]
+z_index = 0
+
+[node name="Plataformas" type="Node2D" parent="." ]
+z_index = 1
+
+[node name="Tetos" type="Node2D" parent="." ]
+z_index = 0
+
+[node name="Organicos" type="Node2D" parent="." ]
+z_index = 1
+
+[node name="Inimigos" type="Node2D" parent="." ]
+z_index = 2
+
+[node name="Ensaios" type="Node2D" parent="." ]
+z_index = 4
+
+[node name="Ceu" type="Polygon2D" parent="Ambiente" ]
+color = Color(0.48, 0.64, 0.63, 1)
+polygon = PackedVector2Array(-2048, -1720, 32000, -1720, 32000, 1900, -2048, 1900)
+
+[node name="forest_far0" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(0, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near570" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(570, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far3580" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(3580, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near4150" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(4150, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far7160" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(7160, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near7730" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(7730, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far10740" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(10740, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near11310" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(11310, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far14320" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(14320, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near14890" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(14890, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far17900" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17900, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near18470" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(18470, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far21480" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21480, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near22050" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22050, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far25060" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25060, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near25630" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25630, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far28640" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28640, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near29210" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(29210, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="forest_far32220" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(32220, -384)
+z_index = 1
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_far")
+
+[node name="forest_near32790" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(32790, -504)
+z_index = 2
+scale = Vector2(3.515625, 3.515625)
+texture = ExtResource("forest_near")
+
+[node name="Piso" type="Node2D" parent="Terreno" ]
+
+[node name="Rampas" type="Node2D" parent="Terreno" ]
+
+[node name="Ressaltos" type="Node2D" parent="Terreno" ]
+
+[node name="Muros" type="Node2D" parent="Terreno" ]
+
+[node name="Trilha" type="Node2D" parent="Terreno" ]
+
+[node name="Base-384_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-384, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base-384_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-384, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="Base-256_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-256, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base-256_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-256, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="Base-128_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-128, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base-128_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(-128, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="C001_01" parent="Terreno/Muros" instance=ExtResource("C001")]
+position = Vector2(-128, -384)
+
+[node name="C002_01" parent="Terreno/Muros" instance=ExtResource("C002")]
+position = Vector2(-128, -256)
+
+[node name="C003_01" parent="Terreno/Muros" instance=ExtResource("C003")]
+position = Vector2(-128, -128)
+
+[node name="E002_01" parent="Terreno/Muros" instance=ExtResource("E002")]
+position = Vector2(-32, -416)
+
+[node name="E001_01" parent="Terreno/Muros" instance=ExtResource("E001")]
+position = Vector2(-32, -32)
+
+[node name="P1" type="Marker2D" parent="Ensaios" ]
+position = Vector2(96, 0)
+
+[node name="Setor1" type="Label" parent="Ensaios" ]
+position = Vector2(16, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "01    /    Clareira\nCaminhada, giros e corrida"
+
+[node name="roots425" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(425, -247)
+z_index = 4
+scale = Vector2(2.771536, 2.771536)
+texture = ExtResource("roots")
+
+[node name="stele163" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(163, -84)
+z_index = 5
+scale = Vector2(1.253333, 1.253333)
+texture = ExtResource("stele")
+
+[node name="A001_01" parent="Terreno/Piso" instance=ExtResource("A001")]
+
+[node name="Base0_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(0, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass48" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(48, -20)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("grass")
+
+[node name="H001_01" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(14, 8)
+
+[node name="A006_01" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(128, 0)
+
+[node name="Base128_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(128, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A002_01" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(256, 0)
+
+[node name="Base256_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(256, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A007_01" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(384, 0)
+
+[node name="Base384_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(384, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A003_01" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(512, 0)
+
+[node name="Base512_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(512, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern560" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(560, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="A008_01" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(640, 0)
+
+[node name="Base640_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(640, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A004_01" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(768, 0)
+
+[node name="Base768_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(768, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="H002_01" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(782, 8)
+
+[node name="A005_01" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(896, 0)
+
+[node name="Base896_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(896, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A001_02" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(1024, 0)
+
+[node name="Base1024_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1024, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers1072" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(1072, -67)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("flowers")
+
+[node name="A003_02" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(1152, 0)
+
+[node name="Base1152_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1152, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A006_02" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(1280, 0)
+
+[node name="Base1280_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1280, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A005_02" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(1408, 0)
+
+[node name="Base1408_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1408, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="P2" type="Marker2D" parent="Ensaios" ]
+position = Vector2(1632, 0)
+
+[node name="Setor2" type="Label" parent="Ensaios" ]
+position = Vector2(1552, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "02    /    Declives\n1:4    •    1:2    •    1:1"
+
+[node name="A002_02" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(1536, 0)
+
+[node name="Base1536_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1536, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves1584" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(1584, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H010_01" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(1550, 8)
+
+[node name="A001_03" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(1664, 0)
+
+[node name="Base1664_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1664, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D001_01" parent="Terreno/Rampas" instance=ExtResource("D001")]
+position = Vector2(1792, -32)
+
+[node name="Base1792_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1792, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 928)
+
+[node name="D002_01" parent="Terreno/Rampas" instance=ExtResource("D002")]
+position = Vector2(1920, -64)
+
+[node name="Base1920_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1920, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base1920_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(1920, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 64)
+
+[node name="D003_01" parent="Terreno/Rampas" instance=ExtResource("D003")]
+position = Vector2(2048, -96)
+
+[node name="Base2048_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2048, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2048_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2048, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 192)
+
+[node name="D001_02" parent="Terreno/Rampas" instance=ExtResource("D001")]
+position = Vector2(2176, -128)
+
+[node name="Base2176_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2176, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2176_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2176, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 320)
+
+[node name="A006_03" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(2304, -128)
+
+[node name="Base2304_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2304, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2304_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2304, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="H009_01" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(2318, -120)
+
+[node name="A002_03" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(2432, -128)
+
+[node name="Base2432_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2432, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2432_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2432, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="D015_01" parent="Terreno/Rampas" instance=ExtResource("D015")]
+position = Vector2(2560, -128)
+
+[node name="Base2560_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2560, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2560_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2560, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 320)
+
+[node name="D016_01" parent="Terreno/Rampas" instance=ExtResource("D016")]
+position = Vector2(2688, -96)
+
+[node name="Base2688_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2688, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2688_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2688, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 192)
+
+[node name="D017_01" parent="Terreno/Rampas" instance=ExtResource("D017")]
+position = Vector2(2816, -64)
+
+[node name="Base2816_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2816, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base2816_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2816, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 64)
+
+[node name="D015_02" parent="Terreno/Rampas" instance=ExtResource("D015")]
+position = Vector2(2944, -32)
+
+[node name="Base2944_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(2944, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 928)
+
+[node name="A005_03" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(3072, 0)
+
+[node name="Base3072_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3072, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers3120" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(3120, -38)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H008_01" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(3086, 8)
+
+[node name="A001_04" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(3200, 0)
+
+[node name="Base3200_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3200, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D004_01" parent="Terreno/Rampas" instance=ExtResource("D004")]
+position = Vector2(3328, -32)
+
+[node name="Base3328_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3328, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 928)
+
+[node name="D005_01" parent="Terreno/Rampas" instance=ExtResource("D005")]
+position = Vector2(3392, -64)
+
+[node name="Base3392_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3392, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 1024)
+
+[node name="Base3392_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3392, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 64)
+
+[node name="D006_01" parent="Terreno/Rampas" instance=ExtResource("D006")]
+position = Vector2(3456, -96)
+
+[node name="Base3456_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3456, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 1024)
+
+[node name="Base3456_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3456, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+
+[node name="D004_02" parent="Terreno/Rampas" instance=ExtResource("D004")]
+position = Vector2(3520, -128)
+
+[node name="Base3520_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3520, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 1024)
+
+[node name="Base3520_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3520, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 320)
+
+[node name="A005_04" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(3584, -128)
+
+[node name="Base3584_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3584, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base3584_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3584, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="leaves3632" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(3632, -192)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="A002_04" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(3712, -128)
+
+[node name="Base3712_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3712, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base3712_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3712, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="D018_01" parent="Terreno/Rampas" instance=ExtResource("D018")]
+position = Vector2(3840, -128)
+
+[node name="Base3840_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3840, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 1024)
+
+[node name="Base3840_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3840, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 320)
+
+[node name="D019_01" parent="Terreno/Rampas" instance=ExtResource("D019")]
+position = Vector2(3904, -96)
+
+[node name="Base3904_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3904, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 1024)
+
+[node name="Base3904_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3904, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 192)
+
+[node name="D020_01" parent="Terreno/Rampas" instance=ExtResource("D020")]
+position = Vector2(3968, -64)
+
+[node name="Base3968_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3968, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 1024)
+
+[node name="Base3968_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(3968, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 64)
+
+[node name="D018_02" parent="Terreno/Rampas" instance=ExtResource("D018")]
+position = Vector2(4032, -32)
+
+[node name="Base4032_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4032, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 928)
+
+[node name="A006_04" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(4096, 0)
+
+[node name="Base4096_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4096, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass4144" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(4144, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="A003_03" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(4224, 0)
+
+[node name="Base4224_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4224, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D007_01" parent="Terreno/Rampas" instance=ExtResource("D007")]
+position = Vector2(4352, -32)
+
+[node name="Base4352_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4352, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 928)
+
+[node name="D008_01" parent="Terreno/Rampas" instance=ExtResource("D008")]
+position = Vector2(4384, -64)
+
+[node name="Base4384_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4384, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 1024)
+
+[node name="Base4384_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4384, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 64)
+
+[node name="D009_01" parent="Terreno/Rampas" instance=ExtResource("D009")]
+position = Vector2(4416, -96)
+
+[node name="Base4416_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4416, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 128, 1024)
+
+[node name="Base4416_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4416, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 128, 192)
+
+[node name="D007_02" parent="Terreno/Rampas" instance=ExtResource("D007")]
+position = Vector2(4448, -128)
+
+[node name="Base4448_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4448, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 128, 1024)
+
+[node name="Base4448_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4448, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(384, 0, 128, 320)
+
+[node name="A006_05" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(4480, -128)
+
+[node name="Base4480_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4480, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base4480_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4480, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="A002_05" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(4608, -128)
+
+[node name="Base4608_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4608, -17)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base4608_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4608, 231)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 116)
+
+[node name="fern4656" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(4656, -149)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H006_01" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(4622, -120)
+
+[node name="D021_01" parent="Terreno/Rampas" instance=ExtResource("D021")]
+position = Vector2(4736, -128)
+
+[node name="Base4736_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4736, -68)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 1024)
+
+[node name="Base4736_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4736, 180)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 320)
+
+[node name="D022_01" parent="Terreno/Rampas" instance=ExtResource("D022")]
+position = Vector2(4768, -96)
+
+[node name="Base4768_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4768, -36)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 1024)
+
+[node name="Base4768_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4768, 212)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 192)
+
+[node name="D023_01" parent="Terreno/Rampas" instance=ExtResource("D023")]
+position = Vector2(4800, -64)
+
+[node name="Base4800_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4800, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 128, 1024)
+
+[node name="Base4800_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4800, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 128, 64)
+
+[node name="D021_02" parent="Terreno/Rampas" instance=ExtResource("D021")]
+position = Vector2(4832, -32)
+
+[node name="Base4832_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4832, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 128, 928)
+
+[node name="A003_04" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(4864, 0)
+
+[node name="Base4864_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4864, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A008_02" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(4992, 0)
+
+[node name="Base4992_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(4992, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D010_01" parent="Terreno/Rampas" instance=ExtResource("D010")]
+position = Vector2(5120, -32)
+
+[node name="Base5120_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5120, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 928)
+
+[node name="D011_01" parent="Terreno/Rampas" instance=ExtResource("D011")]
+position = Vector2(5216, -64)
+
+[node name="Base5216_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5216, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 1024)
+
+[node name="Base5216_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5216, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 64)
+
+[node name="D025_01" parent="Terreno/Rampas" instance=ExtResource("D025")]
+position = Vector2(5312, -64)
+
+[node name="Base5312_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5312, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 1024)
+
+[node name="Base5312_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5312, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 64)
+
+[node name="D024_01" parent="Terreno/Rampas" instance=ExtResource("D024")]
+position = Vector2(5408, -32)
+
+[node name="Base5408_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5408, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 928)
+
+[node name="A003_05" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(5504, 0)
+
+[node name="Base5504_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5504, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D012_01" parent="Terreno/Rampas" instance=ExtResource("D012")]
+position = Vector2(5632, -64)
+
+[node name="Base5632_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5632, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 768, 928)
+
+[node name="D026_01" parent="Terreno/Rampas" instance=ExtResource("D026")]
+position = Vector2(5824, -64)
+
+[node name="Base5824_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(5824, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 768, 928)
+
+[node name="A001_05" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(6016, 0)
+
+[node name="Base6016_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6016, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D013_01" parent="Terreno/Rampas" instance=ExtResource("D013")]
+position = Vector2(6144, -32)
+
+[node name="Base6144_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6144, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 928)
+
+[node name="A006_06" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(6272, 0)
+
+[node name="Base6272_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6272, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="D014_01" parent="Terreno/Rampas" instance=ExtResource("D014")]
+position = Vector2(6400, 0)
+
+[node name="Base6400_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6400, 60)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 800)
+
+[node name="A001_06" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(6528, 0)
+
+[node name="Base6528_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6528, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A006_07" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(6656, 0)
+
+[node name="Base6656_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6656, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern6704" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(6704, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="P3" type="Marker2D" parent="Ensaios" ]
+position = Vector2(6880, 0)
+
+[node name="Setor3" type="Label" parent="Ensaios" ]
+position = Vector2(6800, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "03    /    Degraus\n4, 12, 16, 24, 32, 42, 56 e 65 u"
+
+[node name="A002_06" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(6784, 0)
+
+[node name="Base6784_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6784, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A007_02" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(6912, 0)
+
+[node name="Base6912_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(6912, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="H002_02" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(6926, 8)
+
+[node name="E005_01" parent="Terreno/Ressaltos" instance=ExtResource("E005")]
+position = Vector2(7040, -4)
+
+[node name="Base7040_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7040, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 928)
+
+[node name="A003_06" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(7136, -4)
+
+[node name="Base7136_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7136, 107)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 612)
+
+[node name="E006_01" parent="Terreno/Ressaltos" instance=ExtResource("E006")]
+position = Vector2(7264, -16)
+
+[node name="Base7264_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7264, 24)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 944)
+
+[node name="A004_02" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(7360, -16)
+
+[node name="Base7360_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7360, 95)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 660)
+
+[node name="E007_01" parent="Terreno/Ressaltos" instance=ExtResource("E007")]
+position = Vector2(7488, -32)
+
+[node name="Base7488_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7488, 12)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 992)
+
+[node name="A001_07" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(7584, -32)
+
+[node name="Base7584_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7584, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 724)
+
+[node name="E008_01" parent="Terreno/Ressaltos" instance=ExtResource("E008")]
+position = Vector2(7712, -56)
+
+[node name="Base7712_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7712, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 1024)
+
+[node name="Base7712_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7712, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 64)
+
+[node name="A006_08" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(7808, -56)
+
+[node name="Base7808_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7808, 55)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 820)
+
+[node name="E009_01" parent="Terreno/Ressaltos" instance=ExtResource("E009")]
+position = Vector2(7936, -88)
+
+[node name="Base7936_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7936, -28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 1024)
+
+[node name="Base7936_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(7936, 220)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 160)
+
+[node name="A005_05" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(8032, -88)
+
+[node name="Base8032_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8032, 23)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 948)
+
+[node name="E010_01" parent="Terreno/Ressaltos" instance=ExtResource("E010")]
+position = Vector2(8160, -130)
+
+[node name="Base8160_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8160, -60)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 1024)
+
+[node name="Base8160_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8160, 188)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 288)
+
+[node name="A001_08" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(8256, -130)
+
+[node name="Base8256_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8256, -19)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 1024)
+
+[node name="Base8256_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8256, 229)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 124)
+
+[node name="E011_01" parent="Terreno/Ressaltos" instance=ExtResource("E011")]
+position = Vector2(8384, -186)
+
+[node name="Base8384_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8384, -102)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 1024)
+
+[node name="Base8384_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8384, 146)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 456)
+
+[node name="A006_09" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(8480, -186)
+
+[node name="Base8480_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8480, -75)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 1024)
+
+[node name="Base8480_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8480, 173)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 348)
+
+[node name="E012_01" parent="Terreno/Ressaltos" instance=ExtResource("E012")]
+position = Vector2(8608, -251)
+
+[node name="Base8608_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8608, -158)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 1024)
+
+[node name="Base8608_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8608, 90)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 680)
+
+[node name="A001_09" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(8704, -251)
+
+[node name="Base8704_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8704, -140)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base8704_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8704, 108)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 608)
+
+[node name="fern8752" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(8752, -292)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="E025_01" parent="Terreno/Ressaltos" instance=ExtResource("E025")]
+position = Vector2(8832, -251)
+
+[node name="Base8832_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8832, -158)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 1024)
+
+[node name="Base8832_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8832, 90)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 680)
+
+[node name="A006_10" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(8928, -186)
+
+[node name="Base8928_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8928, -75)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 1024)
+
+[node name="Base8928_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(8928, 173)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 348)
+
+[node name="E024_01" parent="Terreno/Ressaltos" instance=ExtResource("E024")]
+position = Vector2(9056, -186)
+
+[node name="Base9056_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9056, -102)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 1024)
+
+[node name="Base9056_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9056, 146)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 456)
+
+[node name="A007_03" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(9152, -130)
+
+[node name="Base9152_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9152, -19)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 1024)
+
+[node name="Base9152_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9152, 229)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 124)
+
+[node name="E023_01" parent="Terreno/Ressaltos" instance=ExtResource("E023")]
+position = Vector2(9280, -130)
+
+[node name="Base9280_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9280, -60)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 1024)
+
+[node name="Base9280_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9280, 188)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 288)
+
+[node name="A008_03" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(9376, -88)
+
+[node name="Base9376_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9376, 23)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 948)
+
+[node name="E022_01" parent="Terreno/Ressaltos" instance=ExtResource("E022")]
+position = Vector2(9504, -88)
+
+[node name="Base9504_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9504, -28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 1024)
+
+[node name="Base9504_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9504, 220)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 160)
+
+[node name="A005_06" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(9600, -56)
+
+[node name="Base9600_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9600, 55)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 820)
+
+[node name="E021_01" parent="Terreno/Ressaltos" instance=ExtResource("E021")]
+position = Vector2(9728, -56)
+
+[node name="Base9728_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9728, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 1024)
+
+[node name="Base9728_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9728, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 64)
+
+[node name="A001_10" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(9824, -32)
+
+[node name="Base9824_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9824, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 724)
+
+[node name="E020_01" parent="Terreno/Ressaltos" instance=ExtResource("E020")]
+position = Vector2(9952, -32)
+
+[node name="Base9952_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(9952, 12)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 992)
+
+[node name="A006_11" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(10048, -16)
+
+[node name="Base10048_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10048, 95)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 660)
+
+[node name="E019_01" parent="Terreno/Ressaltos" instance=ExtResource("E019")]
+position = Vector2(10176, -16)
+
+[node name="Base10176_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10176, 24)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 944)
+
+[node name="A002_07" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(10272, -4)
+
+[node name="Base10272_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10272, 107)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 612)
+
+[node name="E018_01" parent="Terreno/Ressaltos" instance=ExtResource("E018")]
+position = Vector2(10400, -4)
+
+[node name="Base10400_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10400, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 928)
+
+[node name="A004_03" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(10496, 0)
+
+[node name="Base10496_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10496, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A006_12" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(10624, 0)
+
+[node name="Base10624_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10624, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="P4" type="Marker2D" parent="Ensaios" ]
+position = Vector2(10848, 0)
+
+[node name="Setor4" type="Label" parent="Ensaios" ]
+position = Vector2(10768, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "04    /    Apoios\n10 u    •    Direção + salto em 96 u"
+
+[node name="A003_07" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(10752, 0)
+
+[node name="Base10752_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10752, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern10800" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(10800, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H006_02" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(10766, 8)
+
+[node name="A001_11" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(10880, 0)
+
+[node name="Base10880_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(10880, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="E027_01" parent="Terreno/Ressaltos" instance=ExtResource("E027")]
+position = Vector2(11048, -32)
+
+[node name="A006_13" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(11008, 0)
+
+[node name="Base11008_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11008, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A002_08" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(11136, 0)
+
+[node name="Base11136_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11136, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="A007_04" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(11264, 0)
+
+[node name="Base11264_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11264, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers11312" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(11312, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="E013_01" parent="Terreno/Ressaltos" instance=ExtResource("E013")]
+position = Vector2(11392, -96)
+
+[node name="Base11392_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11392, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 928)
+
+[node name="A003_08" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(11488, -96)
+
+[node name="Base11488_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11488, 15)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 980)
+
+[node name="A008_04" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(11616, -96)
+
+[node name="Base11616_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11616, 15)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 980)
+
+[node name="A004_04" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(11744, -96)
+
+[node name="Base11744_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11744, 15)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 980)
+
+[node name="A005_07" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(11872, -96)
+
+[node name="Base11872_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(11872, 15)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 980)
+
+[node name="E026_01" parent="Terreno/Ressaltos" instance=ExtResource("E026")]
+position = Vector2(12000, -96)
+
+[node name="Base12000_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12000, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 928)
+
+[node name="A003_09" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(12096, 0)
+
+[node name="Base12096_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12096, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_14" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(12224, 0)
+
+[node name="Base12224_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12224, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="E028_01" parent="Terreno/Muros" instance=ExtResource("E028")]
+position = Vector2(12384, -256)
+
+[node name="Reserva" type="Label" parent="Ensaios" ]
+position = Vector2(12320, -335)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 19
+text = "Lábio em estudo   /   sem captura"
+
+[node name="A005_08" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(12352, 0)
+
+[node name="Base12352_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12352, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_09" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(12480, 0)
+
+[node name="Base12480_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12480, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_12" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(12608, 0)
+
+[node name="Base12608_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12608, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_05" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(12736, 0)
+
+[node name="Base12736_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12736, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="P5" type="Marker2D" parent="Ensaios" ]
+position = Vector2(12960, 0)
+
+[node name="Setor5" type="Label" parent="Ensaios" ]
+position = Vector2(12880, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "05    /    Plataformas\nSalte por baixo das raízes"
+
+[node name="A006_15" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(12864, 0)
+
+[node name="Base12864_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12864, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_10" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(12992, 0)
+
+[node name="Base12992_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(12992, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="F003_01" parent="Plataformas" instance=ExtResource("F003")]
+position = Vector2(13120, -96)
+
+[node name="F001_01" parent="Plataformas" instance=ExtResource("F001")]
+position = Vector2(13248, -96)
+
+[node name="F002_01" parent="Plataformas" instance=ExtResource("F002")]
+position = Vector2(13376, -96)
+
+[node name="F004_01" parent="Plataformas" instance=ExtResource("F004")]
+position = Vector2(13590, -192)
+
+[node name="F005_01" parent="Plataformas" instance=ExtResource("F005")]
+position = Vector2(13795, -224)
+
+[node name="F006_01" parent="Plataformas" instance=ExtResource("F006")]
+position = Vector2(13954, -176)
+
+[node name="F007_01" parent="Plataformas" instance=ExtResource("F007")]
+position = Vector2(14180, -96)
+
+[node name="A001_13" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(13120, 0)
+
+[node name="Base13120_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13120, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_16" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(13248, 0)
+
+[node name="Base13248_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13248, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_10" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(13376, 0)
+
+[node name="Base13376_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13376, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A007_05" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(13504, 0)
+
+[node name="Base13504_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13504, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_11" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(13632, 0)
+
+[node name="Base13632_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13632, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A008_05" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(13760, 0)
+
+[node name="Base13760_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13760, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_06" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(13888, 0)
+
+[node name="Base13888_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(13888, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A005_09" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(14016, 0)
+
+[node name="Base14016_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14016, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_14" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(14144, 0)
+
+[node name="Base14144_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14144, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_12" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(14272, 0)
+
+[node name="Base14272_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14272, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_17" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(14400, 0)
+
+[node name="Base14400_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14400, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="F010_01" parent="Plataformas" instance=ExtResource("F010")]
+position = Vector2(14528, -244)
+
+[node name="F008_01" parent="Plataformas" instance=ExtResource("F008")]
+position = Vector2(14656, -244)
+
+[node name="F009_01" parent="Plataformas" instance=ExtResource("F009")]
+position = Vector2(14784, -244)
+
+[node name="F011_01" parent="Plataformas" instance=ExtResource("F011")]
+position = Vector2(15064, -244)
+
+[node name="F012_01" parent="Plataformas" instance=ExtResource("F012")]
+position = Vector2(15270, -244)
+
+[node name="F013_01" parent="Plataformas" instance=ExtResource("F013")]
+position = Vector2(15440, -244)
+
+[node name="F014_01" parent="Plataformas" instance=ExtResource("F014")]
+position = Vector2(15648, -280)
+
+[node name="A005_10" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(14528, 0)
+
+[node name="Base14528_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14528, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_11" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(14656, 0)
+
+[node name="Base14656_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14656, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_15" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(14784, 0)
+
+[node name="Base14784_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14784, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_07" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(14912, 0)
+
+[node name="Base14912_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(14912, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_18" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(15040, 0)
+
+[node name="Base15040_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15040, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_13" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(15168, 0)
+
+[node name="Base15168_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15168, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_16" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(15296, 0)
+
+[node name="Base15296_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15296, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_19" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(15424, 0)
+
+[node name="Base15424_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15424, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_12" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(15552, 0)
+
+[node name="Base15552_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15552, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A007_06" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(15680, 0)
+
+[node name="Base15680_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15680, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_14" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(15808, 0)
+
+[node name="Base15808_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15808, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A008_06" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(15936, 0)
+
+[node name="Base15936_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(15936, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="P6" type="Marker2D" parent="Ensaios" ]
+position = Vector2(16160, 0)
+
+[node name="Setor6" type="Label" parent="Ensaios" ]
+position = Vector2(16080, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "06    /    Galeria\nObserve o teto e atravesse agachado"
+
+[node name="A004_08" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(16064, 0)
+
+[node name="Base16064_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16064, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A005_11" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(16192, 0)
+
+[node name="Base16192_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16192, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_17" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(16320, 0)
+
+[node name="Base16320_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16320, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="G009_01" parent="Tetos" instance=ExtResource("G009")]
+position = Vector2(16448, -332)
+
+[node name="G007_01" parent="Tetos" instance=ExtResource("G007")]
+position = Vector2(16704, -332)
+
+[node name="G004_01" parent="Tetos" instance=ExtResource("G004")]
+position = Vector2(16832, -268)
+
+[node name="G002_01" parent="Tetos" instance=ExtResource("G002")]
+position = Vector2(16960, -268)
+
+[node name="G006_01" parent="Tetos" instance=ExtResource("G006")]
+position = Vector2(17024, -268)
+
+[node name="G003_01" parent="Tetos" instance=ExtResource("G003")]
+position = Vector2(17056, -268)
+
+[node name="G005_01" parent="Tetos" instance=ExtResource("G005")]
+position = Vector2(17088, -268)
+
+[node name="G001_01" parent="Tetos" instance=ExtResource("G001")]
+position = Vector2(17152, -268)
+
+[node name="G007_02" parent="Tetos" instance=ExtResource("G007")]
+position = Vector2(17280, -332)
+
+[node name="G012_01" parent="Tetos" instance=ExtResource("G012")]
+position = Vector2(17408, -332)
+
+[node name="G013_01" parent="Tetos" instance=ExtResource("G013")]
+position = Vector2(17664, -332)
+
+[node name="G014_01" parent="Tetos" instance=ExtResource("G014")]
+position = Vector2(17920, -332)
+
+[node name="G008_01" parent="Tetos" instance=ExtResource("G008")]
+position = Vector2(18176, -268)
+
+[node name="G010_01" parent="Tetos" instance=ExtResource("G010")]
+position = Vector2(18304, -332)
+
+[node name="Interior" type="Polygon2D" parent="Ambiente" ]
+z_index = 3
+color = Color(0.045, 0.097, 0.11, 0.86)
+polygon = PackedVector2Array(16448, -360, 18560, -360, 18376, 48, 16632, 48)
+
+[node name="pillar16768" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(16768, -81)
+z_index = 4
+scale = Vector2(1.764706, 1.764706)
+texture = ExtResource("pillar")
+
+[node name="fern16808" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(16808, -20)
+z_index = 5
+scale = Vector2(1.942029, 1.942029)
+texture = ExtResource("fern")
+
+[node name="pillar17152" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17152, -81)
+z_index = 4
+scale = Vector2(1.764706, 1.764706)
+texture = ExtResource("pillar")
+
+[node name="fern17192" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17192, -20)
+z_index = 5
+scale = Vector2(1.942029, 1.942029)
+texture = ExtResource("fern")
+
+[node name="pillar17536" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17536, -81)
+z_index = 4
+scale = Vector2(1.764706, 1.764706)
+texture = ExtResource("pillar")
+
+[node name="fern17576" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17576, -20)
+z_index = 5
+scale = Vector2(1.942029, 1.942029)
+texture = ExtResource("fern")
+
+[node name="pillar17920" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17920, -81)
+z_index = 4
+scale = Vector2(1.764706, 1.764706)
+texture = ExtResource("pillar")
+
+[node name="fern17960" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(17960, -20)
+z_index = 5
+scale = Vector2(1.942029, 1.942029)
+texture = ExtResource("fern")
+
+[node name="pillar18304" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(18304, -81)
+z_index = 4
+scale = Vector2(1.764706, 1.764706)
+texture = ExtResource("pillar")
+
+[node name="fern18344" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(18344, -20)
+z_index = 5
+scale = Vector2(1.942029, 1.942029)
+texture = ExtResource("fern")
+
+[node name="Rocha16448" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16448, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha16576" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16576, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha16704" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16704, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Viga16832" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16832, -330)
+centered = false
+scale = Vector2(0.25,0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0,0,512,256)
+
+[node name="Rocha16832" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16832, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Viga16960" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16960, -330)
+centered = false
+scale = Vector2(0.25,0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0,0,512,256)
+
+[node name="Rocha16960" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16960, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Viga17088" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17088, -330)
+centered = false
+scale = Vector2(0.25,0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0,0,512,256)
+
+[node name="Rocha17088" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17088, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Viga17216" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17216, -330)
+centered = false
+scale = Vector2(0.25,0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0,0,256,256)
+
+[node name="Rocha17216" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17216, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17344" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17344, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17472" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17472, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17600" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17600, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17728" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17728, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17856" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17856, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha17984" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17984, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha18112" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18112, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha18240" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18240, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha18368" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18368, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="Rocha18496" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18496, -580)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0,0,512,1024)
+
+[node name="A003_15" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(16448, 0)
+
+[node name="Base16448_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16448, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_20" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(16576, 0)
+
+[node name="Base16576_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16576, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A005_12" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(16704, 0)
+
+[node name="Base16704_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16704, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_13" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(16832, 0)
+
+[node name="Base16832_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16832, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_18" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(16960, 0)
+
+[node name="Base16960_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(16960, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_09" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(17088, 0)
+
+[node name="Base17088_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17088, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_21" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(17216, 0)
+
+[node name="Base17216_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17216, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_16" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(17344, 0)
+
+[node name="Base17344_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17344, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_19" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(17472, 0)
+
+[node name="Base17472_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17472, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_22" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(17600, 0)
+
+[node name="Base17600_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17600, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A002_14" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(17728, 0)
+
+[node name="Base17728_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17728, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A007_07" parent="Terreno/Piso" instance=ExtResource("A007")]
+position = Vector2(17856, 0)
+
+[node name="Base17856_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17856, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_17" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(17984, 0)
+
+[node name="Base17984_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(17984, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A008_07" parent="Terreno/Piso" instance=ExtResource("A008")]
+position = Vector2(18112, 0)
+
+[node name="Base18112_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18112, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_10" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(18240, 0)
+
+[node name="Base18240_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18240, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A005_13" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(18368, 0)
+
+[node name="Base18368_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18368, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_20" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(18496, 0)
+
+[node name="Base18496_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18496, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_18" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(18624, 0)
+
+[node name="Base18624_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18624, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_23" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(18752, 0)
+
+[node name="Base18752_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18752, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A005_14" parent="Terreno/Piso" instance=ExtResource("A005")]
+position = Vector2(18880, 0)
+
+[node name="Base18880_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(18880, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="G011_01" parent="Tetos" instance=ExtResource("G011")]
+position = Vector2(19008, -248)
+
+[node name="E003_01" parent="Tetos" instance=ExtResource("E003")]
+position = Vector2(18944, -248)
+
+[node name="E016_01" parent="Tetos" instance=ExtResource("E016")]
+position = Vector2(19264, -248)
+
+[node name="A002_15" parent="Terreno/Piso" instance=ExtResource("A002")]
+position = Vector2(19008, 0)
+
+[node name="Base19008_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19008, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_21" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(19136, 0)
+
+[node name="Base19136_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19136, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A004_11" parent="Terreno/Piso" instance=ExtResource("A004")]
+position = Vector2(19264, 0)
+
+[node name="Base19264_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19264, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A006_24" parent="Terreno/Piso" instance=ExtResource("A006")]
+position = Vector2(19392, 0)
+
+[node name="Base19392_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19392, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A003_19" parent="Terreno/Piso" instance=ExtResource("A003")]
+position = Vector2(19520, 0)
+
+[node name="Base19520_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19520, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="A001_22" parent="Terreno/Piso" instance=ExtResource("A001")]
+position = Vector2(19648, 0)
+
+[node name="Base19648_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19648, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="P7" type="Marker2D" parent="Ensaios" ]
+position = Vector2(19872, 0)
+
+[node name="Setor7" type="Label" parent="Ensaios" ]
+position = Vector2(19792, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "07    /    Trilha das raízes\nPercurso natural e saltos"
+
+[node name="A006_25" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(19776, 0)
+
+[node name="Base19776_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19776, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="grass19824" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(19824, -29)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("grass")
+
+[node name="H007_01" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(19790, 8)
+
+[node name="A002_16" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(19904, 0)
+
+[node name="Base19904_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(19904, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="fern19952" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(19952, -41)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H008_02" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(19918, 8)
+
+[node name="A007_08" parent="Terreno/Trilha" instance=ExtResource("A007")]
+position = Vector2(20032, 0)
+
+[node name="Base20032_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20032, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 596)
+
+[node name="leaves20080" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20080, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H010_02" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(20046, 8)
+
+[node name="arch20520" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20520, -279)
+z_index = 4
+scale = Vector2(2.978261, 2.978261)
+texture = ExtResource("arch")
+
+[node name="E009_02" parent="Terreno/Ressaltos" instance=ExtResource("E009")]
+position = Vector2(20160, -32)
+
+[node name="Base20160_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20160, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 928)
+
+[node name="A008_08" parent="Terreno/Trilha" instance=ExtResource("A008")]
+position = Vector2(20256, -32)
+
+[node name="Base20256_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20256, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 724)
+
+[node name="fern20304" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20304, -73)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H001_02" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(20270, -24)
+
+[node name="A004_12" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(20384, -32)
+
+[node name="Base20384_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20384, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 724)
+
+[node name="flowers20432" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20432, -70)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H005_01" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(20398, -24)
+
+[node name="H003_01" parent="Organicos" instance=ExtResource("H003")]
+position = Vector2(20288, 13)
+
+[node name="E010_02" parent="Terreno/Ressaltos" instance=ExtResource("E010")]
+position = Vector2(20512, -74)
+
+[node name="Base20512_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20512, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 1024)
+
+[node name="Base20512_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20512, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 64)
+
+[node name="A001_23" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(20608, -74)
+
+[node name="Base20608_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20608, 37)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 892)
+
+[node name="fern20656" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20656, -115)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H007_02" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(20622, -66)
+
+[node name="A003_20" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(20736, -74)
+
+[node name="Base20736_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20736, 37)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 892)
+
+[node name="flowers20784" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(20784, -112)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H009_02" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(20750, -66)
+
+[node name="E008_02" parent="Terreno/Ressaltos" instance=ExtResource("E008")]
+position = Vector2(20864, -98)
+
+[node name="Base20864_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20864, -46)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 1024)
+
+[node name="Base20864_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20864, 202)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 232)
+
+[node name="A006_26" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(20960, -98)
+
+[node name="Base20960_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(20960, 13)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 988)
+
+[node name="leaves21008" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21008, -162)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H010_03" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(20974, -90)
+
+[node name="A005_15" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(21088, -98)
+
+[node name="Base21088_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21088, 13)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(384, 0, 512, 988)
+
+[node name="fern21136" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21136, -139)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H002_03" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(21102, -90)
+
+[node name="H003_02" parent="Organicos" instance=ExtResource("H003")]
+position = Vector2(20992, -53)
+
+[node name="E021_02" parent="Terreno/Ressaltos" instance=ExtResource("E021")]
+position = Vector2(21216, -98)
+
+[node name="Base21216_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21216, -46)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 1024)
+
+[node name="Base21216_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21216, 202)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(384, 0, 384, 232)
+
+[node name="A001_24" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(21312, -74)
+
+[node name="Base21312_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21312, 37)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 892)
+
+[node name="leaves21360" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21360, -138)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H005_02" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(21326, -66)
+
+[node name="A004_13" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(21440, -74)
+
+[node name="Base21440_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21440, 37)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(256, 0, 512, 892)
+
+[node name="grass21488" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21488, -113)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H006_03" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(21454, -66)
+
+[node name="E023_02" parent="Terreno/Ressaltos" instance=ExtResource("E023")]
+position = Vector2(21568, -74)
+
+[node name="Base21568_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21568, -4)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 1024)
+
+[node name="Base21568_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21568, 244)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(256, 0, 384, 64)
+
+[node name="A003_21" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(21664, -32)
+
+[node name="Base21664_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21664, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 724)
+
+[node name="leaves21712" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21712, -96)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H009_03" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(21678, -24)
+
+[node name="A001_25" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(21792, -32)
+
+[node name="Base21792_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21792, 79)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(128, 0, 512, 724)
+
+[node name="grass21840" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(21840, -71)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H010_04" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(21806, -24)
+
+[node name="H003_03" parent="Organicos" instance=ExtResource("H003")]
+position = Vector2(21696, 13)
+
+[node name="E022_02" parent="Terreno/Ressaltos" instance=ExtResource("E022")]
+position = Vector2(21920, -32)
+
+[node name="Base21920_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(21920, 28)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(128, 0, 384, 928)
+
+[node name="A002_17" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(22016, 0)
+
+[node name="Base22016_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22016, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves22064" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22064, -64)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H001_03" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(22030, 8)
+
+[node name="A007_09" parent="Terreno/Trilha" instance=ExtResource("A007")]
+position = Vector2(22144, 0)
+
+[node name="Base22144_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22144, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass22192" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22192, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H005_03" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(22158, 8)
+
+[node name="H004_01" parent="Organicos" instance=ExtResource("H004")]
+position = Vector2(22284, -12)
+
+[node name="roots22704" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22704, -275)
+z_index = 4
+scale = Vector2(3.123596, 3.123596)
+texture = ExtResource("roots")
+
+[node name="F004_02" parent="Plataformas" instance=ExtResource("F004")]
+position = Vector2(22440, -96)
+
+[node name="F006_02" parent="Plataformas" instance=ExtResource("F006")]
+position = Vector2(22654, -168)
+
+[node name="F007_02" parent="Plataformas" instance=ExtResource("F007")]
+position = Vector2(22882, -96)
+
+[node name="A003_22" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(22272, 0)
+
+[node name="Base22272_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22272, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern22320" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22320, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H007_03" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(22286, 8)
+
+[node name="A008_09" parent="Terreno/Trilha" instance=ExtResource("A008")]
+position = Vector2(22400, 0)
+
+[node name="Base22400_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22400, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers22448" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22448, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H008_03" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(22414, 8)
+
+[node name="A004_14" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(22528, 0)
+
+[node name="Base22528_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22528, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass22576" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22576, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H009_04" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(22542, 8)
+
+[node name="A005_16" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(22656, 0)
+
+[node name="Base22656_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22656, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern22704" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22704, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H010_05" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(22670, 8)
+
+[node name="A001_26" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(22784, 0)
+
+[node name="Base22784_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22784, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers22832" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22832, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H002_04" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(22798, 8)
+
+[node name="A003_23" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(22912, 0)
+
+[node name="Base22912_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(22912, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves22960" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(22960, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H001_04" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(22926, 8)
+
+[node name="A006_27" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(23040, 0)
+
+[node name="Base23040_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23040, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern23088" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23088, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H006_04" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(23054, 8)
+
+[node name="A005_17" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(23168, 0)
+
+[node name="Base23168_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23168, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers23216" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23216, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H007_04" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(23182, 8)
+
+[node name="A002_18" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(23296, 0)
+
+[node name="Base23296_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23296, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves23344" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23344, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H008_04" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(23310, 8)
+
+[node name="P8" type="Marker2D" parent="Ensaios" ]
+position = Vector2(23520, 0)
+
+[node name="Setor8" type="Label" parent="Ensaios" ]
+position = Vector2(23440, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "08    /    Encontros\nCorteceiro e lacraia"
+
+[node name="BarkStalker" parent="Inimigos" instance=ExtResource("bark_stalker")]
+position = Vector2(24296, 0)
+
+[node name="pillar23676" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23676, -90)
+z_index = 4
+scale = Vector2(1.411765, 1.411765)
+texture = ExtResource("pillar")
+
+[node name="A001_27" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(23424, 0)
+
+[node name="Base23424_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23424, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass23472" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23472, -20)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("grass")
+
+[node name="H009_05" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(23438, 8)
+
+[node name="A004_15" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(23552, 0)
+
+[node name="Base23552_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23552, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers23600" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23600, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H010_06" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(23566, 8)
+
+[node name="A006_28" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(23680, 0)
+
+[node name="Base23680_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23680, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves23728" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23728, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H002_05" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(23694, 8)
+
+[node name="A003_24" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(23808, 0)
+
+[node name="Base23808_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23808, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass23856" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23856, -20)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("grass")
+
+[node name="H005_04" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(23822, 8)
+
+[node name="A001_28" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(23936, 0)
+
+[node name="Base23936_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(23936, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern23984" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(23984, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="H006_05" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(23950, 8)
+
+[node name="A006_29" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(24064, 0)
+
+[node name="Base24064_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24064, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves24112" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24112, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H007_05" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(24078, 8)
+
+[node name="A002_19" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(24192, 0)
+
+[node name="Base24192_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24192, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass24240" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24240, -20)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("grass")
+
+[node name="H008_05" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(24206, 8)
+
+[node name="A007_10" parent="Terreno/Trilha" instance=ExtResource("A007")]
+position = Vector2(24320, 0)
+
+[node name="Base24320_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24320, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern24368" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24368, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="H009_06" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(24334, 8)
+
+[node name="A003_25" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(24448, 0)
+
+[node name="Base24448_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24448, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers24496" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24496, -67)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("flowers")
+
+[node name="H010_07" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(24462, 8)
+
+[node name="A008_10" parent="Terreno/Trilha" instance=ExtResource("A008")]
+position = Vector2(24576, 0)
+
+[node name="Base24576_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24576, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass24624" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24624, -20)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("grass")
+
+[node name="H001_05" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(24590, 8)
+
+[node name="A004_16" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(24704, 0)
+
+[node name="Base24704_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24704, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern24752" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24752, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="H005_05" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(24718, 8)
+
+[node name="A005_18" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(24832, 0)
+
+[node name="Base24832_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24832, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers24880" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(24880, -67)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("flowers")
+
+[node name="H006_06" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(24846, 8)
+
+[node name="RootCentipede" parent="Inimigos" instance=ExtResource("root_centipede")]
+position = Vector2(25832, 0)
+
+[node name="pillar25212" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25212, -90)
+z_index = 4
+scale = Vector2(1.411765, 1.411765)
+texture = ExtResource("pillar")
+
+[node name="A001_29" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(24960, 0)
+
+[node name="Base24960_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(24960, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves25008" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25008, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H007_06" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(24974, 8)
+
+[node name="A003_26" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(25088, 0)
+
+[node name="Base25088_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25088, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern25136" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25136, -31)
+z_index = 5
+scale = Vector2(2.0, 2.0)
+texture = ExtResource("fern")
+
+[node name="H008_06" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(25102, 8)
+
+[node name="A006_30" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(25216, 0)
+
+[node name="Base25216_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25216, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers25264" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25264, -67)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("flowers")
+
+[node name="H009_07" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(25230, 8)
+
+[node name="A005_19" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(25344, 0)
+
+[node name="Base25344_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25344, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves25392" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25392, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H002_06" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(25358, 8)
+
+[node name="A002_20" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(25472, 0)
+
+[node name="Base25472_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25472, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass25520" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25520, -29)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("grass")
+
+[node name="H001_06" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(25486, 8)
+
+[node name="A001_30" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(25600, 0)
+
+[node name="Base25600_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25600, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers25648" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25648, -67)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("flowers")
+
+[node name="H005_06" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(25614, 8)
+
+[node name="A004_17" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(25728, 0)
+
+[node name="Base25728_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25728, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves25776" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25776, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H006_07" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(25742, 8)
+
+[node name="A006_31" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(25856, 0)
+
+[node name="Base25856_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25856, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass25904" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(25904, -29)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("grass")
+
+[node name="H007_07" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(25870, 8)
+
+[node name="A003_27" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(25984, 0)
+
+[node name="Base25984_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(25984, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern26032" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26032, -41)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H008_07" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(25998, 8)
+
+[node name="A001_31" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(26112, 0)
+
+[node name="Base26112_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26112, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves26160" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26160, -47)
+z_index = 5
+scale = Vector2(2.25, 2.25)
+texture = ExtResource("leaves")
+
+[node name="H010_08" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(26126, 8)
+
+[node name="A006_32" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(26240, 0)
+
+[node name="Base26240_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26240, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass26288" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26288, -29)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("grass")
+
+[node name="H002_07" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(26254, 8)
+
+[node name="A002_21" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(26368, 0)
+
+[node name="Base26368_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26368, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern26416" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26416, -41)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H001_07" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(26382, 8)
+
+[node name="P9" type="Marker2D" parent="Ensaios" ]
+position = Vector2(26592, 0)
+
+[node name="Setor9" type="Label" parent="Ensaios" ]
+position = Vector2(26512, -380)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 25
+text = "09    /    Bosque\nAranha de Musgo e guardião"
+
+[node name="MossSpider" parent="Inimigos" instance=ExtResource("moss_spider")]
+position = Vector2(27368, 0)
+
+[node name="pillar26748" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26748, -90)
+z_index = 4
+scale = Vector2(1.411765, 1.411765)
+texture = ExtResource("pillar")
+
+[node name="A007_11" parent="Terreno/Trilha" instance=ExtResource("A007")]
+position = Vector2(26496, 0)
+
+[node name="Base26496_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26496, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers26544" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26544, -38)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H005_07" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(26510, 8)
+
+[node name="A003_28" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(26624, 0)
+
+[node name="Base26624_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26624, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass26672" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26672, -29)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("grass")
+
+[node name="H006_08" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(26638, 8)
+
+[node name="A008_11" parent="Terreno/Trilha" instance=ExtResource("A008")]
+position = Vector2(26752, 0)
+
+[node name="Base26752_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26752, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern26800" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26800, -41)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H007_08" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(26766, 8)
+
+[node name="A004_18" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(26880, 0)
+
+[node name="Base26880_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(26880, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers26928" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(26928, -38)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H009_08" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(26894, 8)
+
+[node name="A005_20" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(27008, 0)
+
+[node name="Base27008_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27008, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves27056" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27056, -64)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H010_09" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(27022, 8)
+
+[node name="A001_32" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(27136, 0)
+
+[node name="Base27136_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27136, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern27184" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27184, -41)
+z_index = 5
+scale = Vector2(2.434783, 2.434783)
+texture = ExtResource("fern")
+
+[node name="H002_08" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(27150, 8)
+
+[node name="A003_29" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(27264, 0)
+
+[node name="Base27264_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27264, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers27312" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27312, -38)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H001_08" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(27278, 8)
+
+[node name="A006_33" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(27392, 0)
+
+[node name="Base27392_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27392, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves27440" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27440, -64)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H005_08" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(27406, 8)
+
+[node name="A005_21" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(27520, 0)
+
+[node name="Base27520_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27520, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass27568" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27568, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H006_09" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(27534, 8)
+
+[node name="A002_22" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(27648, 0)
+
+[node name="Base27648_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27648, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers27696" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27696, -38)
+z_index = 5
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("flowers")
+
+[node name="H008_08" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(27662, 8)
+
+[node name="A001_33" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(27776, 0)
+
+[node name="Base27776_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27776, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves27824" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27824, -64)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H009_09" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(27790, 8)
+
+[node name="A004_19" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(27904, 0)
+
+[node name="Base27904_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(27904, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass27952" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(27952, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H010_10" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(27918, 8)
+
+[node name="TreeEnemy" parent="Inimigos" instance=ExtResource("tree_enemy")]
+position = Vector2(28904, 0)
+
+[node name="pillar28284" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28284, -90)
+z_index = 4
+scale = Vector2(1.411765, 1.411765)
+texture = ExtResource("pillar")
+
+[node name="A006_34" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(28032, 0)
+
+[node name="Base28032_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28032, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern28080" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28080, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H002_09" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(28046, 8)
+
+[node name="A003_30" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(28160, 0)
+
+[node name="Base28160_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28160, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves28208" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28208, -64)
+z_index = 5
+scale = Vector2(2.875, 2.875)
+texture = ExtResource("leaves")
+
+[node name="H001_09" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(28174, 8)
+
+[node name="A001_34" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(28288, 0)
+
+[node name="Base28288_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28288, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass28336" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28336, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H005_09" parent="Organicos" instance=ExtResource("H005")]
+position = Vector2(28302, 8)
+
+[node name="A006_35" parent="Terreno/Trilha" instance=ExtResource("A006")]
+position = Vector2(28416, 0)
+
+[node name="Base28416_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28416, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern28464" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28464, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H007_09" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(28430, 8)
+
+[node name="A002_23" parent="Terreno/Trilha" instance=ExtResource("A002")]
+position = Vector2(28544, 0)
+
+[node name="Base28544_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28544, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers28592" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28592, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H008_09" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(28558, 8)
+
+[node name="A007_12" parent="Terreno/Trilha" instance=ExtResource("A007")]
+position = Vector2(28672, 0)
+
+[node name="Base28672_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28672, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="grass28720" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28720, -39)
+z_index = 5
+scale = Vector2(3.36, 3.36)
+texture = ExtResource("grass")
+
+[node name="H009_10" parent="Organicos" instance=ExtResource("H009")]
+position = Vector2(28686, 8)
+
+[node name="A003_31" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(28800, 0)
+
+[node name="Base28800_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28800, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern28848" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28848, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H010_11" parent="Organicos" instance=ExtResource("H010")]
+position = Vector2(28814, 8)
+
+[node name="A008_12" parent="Terreno/Trilha" instance=ExtResource("A008")]
+position = Vector2(28928, 0)
+
+[node name="Base28928_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(28928, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers28976" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(28976, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H002_10" parent="Organicos" instance=ExtResource("H002")]
+position = Vector2(28942, 8)
+
+[node name="A004_20" parent="Terreno/Trilha" instance=ExtResource("A004")]
+position = Vector2(29056, 0)
+
+[node name="Base29056_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29056, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves29104" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(29104, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H001_10" parent="Organicos" instance=ExtResource("H001")]
+position = Vector2(29070, 8)
+
+[node name="A005_22" parent="Terreno/Trilha" instance=ExtResource("A005")]
+position = Vector2(29184, 0)
+
+[node name="Base29184_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29184, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="fern29232" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(29232, -21)
+z_index = 5
+scale = Vector2(1.565217, 1.565217)
+texture = ExtResource("fern")
+
+[node name="H006_10" parent="Organicos" instance=ExtResource("H006")]
+position = Vector2(29198, 8)
+
+[node name="A001_35" parent="Terreno/Trilha" instance=ExtResource("A001")]
+position = Vector2(29312, 0)
+
+[node name="Base29312_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29312, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="flowers29360" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(29360, -53)
+z_index = 5
+scale = Vector2(2.76, 2.76)
+texture = ExtResource("flowers")
+
+[node name="H007_10" parent="Organicos" instance=ExtResource("H007")]
+position = Vector2(29326, 8)
+
+[node name="A003_32" parent="Terreno/Trilha" instance=ExtResource("A003")]
+position = Vector2(29440, 0)
+
+[node name="Base29440_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29440, 111)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 596)
+
+[node name="leaves29488" type="Sprite2D" parent="Ambiente" ]
+position = Vector2(29488, -81)
+z_index = 5
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("leaves")
+
+[node name="H008_10" parent="Organicos" instance=ExtResource("H008")]
+position = Vector2(29454, 8)
+
+[node name="Base29568_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29568, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base29568_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29568, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="Base29696_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29696, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base29696_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29696, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b007")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="Base29824_0" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29824, 0)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b009")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 1024)
+
+[node name="Base29824_1" type="Sprite2D" parent="FundoMineral" ]
+position = Vector2(29824, 248)
+centered = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("b010")
+region_enabled = true
+region_rect = Rect2(0, 0, 512, 48)
+
+[node name="C007_01" parent="Terreno/Muros" instance=ExtResource("C007")]
+position = Vector2(29568, -384)
+
+[node name="C008_01" parent="Terreno/Muros" instance=ExtResource("C008")]
+position = Vector2(29568, -256)
+
+[node name="C009_01" parent="Terreno/Muros" instance=ExtResource("C009")]
+position = Vector2(29568, -128)
+
+[node name="E014_01" parent="Terreno/Muros" instance=ExtResource("E014")]
+position = Vector2(29536, -32)
+
+[node name="E015_01" parent="Terreno/Muros" instance=ExtResource("E015")]
+position = Vector2(29568, -416)
+
+[node name="Preenchimento" type="TileMapLayer" parent="FundoMineral" ]
+scale = Vector2(0.25, 0.25)
+tile_set = ExtResource("fills")
+tile_map_data = PackedByteArray("AAD9/wIABQAAAAAAAAD9/wMABAAAAAAAAAD9/wQAAwAAAAAAAAD9/wUABgAAAAAAAAD9/wYABQAAAAAAAAD9/wcABAAAAAAAAAD9/wgAAwAAAAAAAAD9/wkABgAAAAAAAAD+/wIABgAAAAAAAAD+/wMABQAAAAAAAAD+/wQABAAAAAAAAAD+/wUAAwAAAAAAAAD+/wYABgAAAAAAAAD+/wcABQAAAAAAAAD+/wgABAAAAAAAAAD+/wkAAwAAAAAAAAD//wIAAwAAAAAAAAD//wMABgAAAAAAAAD//wQABQAAAAAAAAD//wUABAAAAAAAAAD//wYAAwAAAAAAAAD//wcABgAAAAAAAAD//wgABQAAAAAAAAD//wkABAAAAAAAAAAAAAIABQAAAAAAAAAAAAMABAAAAAAAAAAAAAQAAwAAAAAAAAAAAAUABgAAAAAAAAAAAAYABQAAAAAAAAAAAAcABAAAAAAAAAAAAAgAAwAAAAAAAAAAAAkABgAAAAAAAAABAAIABgAAAAAAAAABAAMABQAAAAAAAAABAAQABAAAAAAAAAABAAUAAwAAAAAAAAABAAYABgAAAAAAAAABAAcABQAAAAAAAAABAAgABAAAAAAAAAABAAkAAwAAAAAAAAACAAIAAwAAAAAAAAACAAMABgAAAAAAAAACAAQABQAAAAAAAAACAAUABAAAAAAAAAACAAYAAwAAAAAAAAACAAcABgAAAAAAAAACAAgABQAAAAAAAAACAAkABAAAAAAAAAADAAIABAAAAAAAAAADAAMAAwAAAAAAAAADAAQABgAAAAAAAAADAAUABQAAAAAAAAADAAYABAAAAAAAAAADAAcAAwAAAAAAAAADAAgABgAAAAAAAAADAAkABQAAAAAAAAAEAAIABQAAAAAAAAAEAAMABAAAAAAAAAAEAAQAAwAAAAAAAAAEAAUABgAAAAAAAAAEAAYABQAAAAAAAAAEAAcABAAAAAAAAAAEAAgAAwAAAAAAAAAEAAkABgAAAAAAAAAFAAIAAwAAAAAAAAAFAAMABgAAAAAAAAAFAAQABQAAAAAAAAAFAAUABAAAAAAAAAAFAAYAAwAAAAAAAAAFAAcABgAAAAAAAAAFAAgABQAAAAAAAAAFAAkABAAAAAAAAAAGAAIABAAAAAAAAAAGAAMAAwAAAAAAAAAGAAQABgAAAAAAAAAGAAUABQAAAAAAAAAGAAYABAAAAAAAAAAGAAcAAwAAAAAAAAAGAAgABgAAAAAAAAAGAAkABQAAAAAAAAAHAAIABQAAAAAAAAAHAAMABAAAAAAAAAAHAAQAAwAAAAAAAAAHAAUABgAAAAAAAAAHAAYABQAAAAAAAAAHAAcABAAAAAAAAAAHAAgAAwAAAAAAAAAHAAkABgAAAAAAAAAIAAIABgAAAAAAAAAIAAMABQAAAAAAAAAIAAQABAAAAAAAAAAIAAUAAwAAAAAAAAAIAAYABgAAAAAAAAAIAAcABQAAAAAAAAAIAAgABAAAAAAAAAAIAAkAAwAAAAAAAAAJAAIAAwAAAAAAAAAJAAMABgAAAAAAAAAJAAQABQAAAAAAAAAJAAUABAAAAAAAAAAJAAYAAwAAAAAAAAAJAAcABgAAAAAAAAAJAAgABQAAAAAAAAAJAAkABAAAAAAAAAAKAAIABQAAAAAAAAAKAAMABAAAAAAAAAAKAAQAAwAAAAAAAAAKAAUABgAAAAAAAAAKAAYABQAAAAAAAAAKAAcABAAAAAAAAAAKAAgAAwAAAAAAAAAKAAkABgAAAAAAAAALAAIABgAAAAAAAAALAAMABQAAAAAAAAALAAQABAAAAAAAAAALAAUAAwAAAAAAAAALAAYABgAAAAAAAAALAAcABQAAAAAAAAALAAgABAAAAAAAAAALAAkAAwAAAAAAAAAMAAIAAwAAAAAAAAAMAAMABgAAAAAAAAAMAAQABQAAAAAAAAAMAAUABAAAAAAAAAAMAAYAAwAAAAAAAAAMAAcABgAAAAAAAAAMAAgABQAAAAAAAAAMAAkABAAAAAAAAAANAAIABAAAAAAAAAANAAMAAwAAAAAAAAANAAQABgAAAAAAAAANAAUABQAAAAAAAAANAAYABAAAAAAAAAANAAcAAwAAAAAAAAANAAgABgAAAAAAAAANAAkABQAAAAAAAAAOAAIABQAAAAAAAAAOAAMABAAAAAAAAAAOAAQAAwAAAAAAAAAOAAUABgAAAAAAAAAOAAYABQAAAAAAAAAOAAcABAAAAAAAAAAOAAgAAwAAAAAAAAAOAAkABgAAAAAAAAAPAAIAAwAAAAAAAAAPAAMABgAAAAAAAAAPAAQABQAAAAAAAAAPAAUABAAAAAAAAAAPAAYAAwAAAAAAAAAPAAcABgAAAAAAAAAPAAgABQAAAAAAAAAPAAkABAAAAAAAAAAQAAIABAAAAAAAAAAQAAMAAwAAAAAAAAAQAAQABgAAAAAAAAAQAAUABQAAAAAAAAAQAAYABAAAAAAAAAAQAAcAAwAAAAAAAAAQAAgABgAAAAAAAAAQAAkABQAAAAAAAAARAAIABQAAAAAAAAARAAMABAAAAAAAAAARAAQAAwAAAAAAAAARAAUABgAAAAAAAAARAAYABQAAAAAAAAARAAcABAAAAAAAAAARAAgAAwAAAAAAAAARAAkABgAAAAAAAAASAAIABgAAAAAAAAASAAMABQAAAAAAAAASAAQABAAAAAAAAAASAAUAAwAAAAAAAAASAAYABgAAAAAAAAASAAcABQAAAAAAAAASAAgABAAAAAAAAAASAAkAAwAAAAAAAAATAAIAAwAAAAAAAAATAAMABgAAAAAAAAATAAQABQAAAAAAAAATAAUABAAAAAAAAAATAAYAAwAAAAAAAAATAAcABgAAAAAAAAATAAgABQAAAAAAAAATAAkABAAAAAAAAAAUAAIABQAAAAAAAAAUAAMABAAAAAAAAAAUAAQAAwAAAAAAAAAUAAUABgAAAAAAAAAUAAYABQAAAAAAAAAUAAcABAAAAAAAAAAUAAgAAwAAAAAAAAAUAAkABgAAAAAAAAAVAAIABgAAAAAAAAAVAAMABQAAAAAAAAAVAAQABAAAAAAAAAAVAAUAAwAAAAAAAAAVAAYABgAAAAAAAAAVAAcABQAAAAAAAAAVAAgABAAAAAAAAAAVAAkAAwAAAAAAAAAWAAIAAwAAAAAAAAAWAAMABgAAAAAAAAAWAAQABQAAAAAAAAAWAAUABAAAAAAAAAAWAAYAAwAAAAAAAAAWAAcABgAAAAAAAAAWAAgABQAAAAAAAAAWAAkABAAAAAAAAAAXAAIABAAAAAAAAAAXAAMAAwAAAAAAAAAXAAQABgAAAAAAAAAXAAUABQAAAAAAAAAXAAYABAAAAAAAAAAXAAcAAwAAAAAAAAAXAAgABgAAAAAAAAAXAAkABQAAAAAAAAAYAAIABQAAAAAAAAAYAAMABAAAAAAAAAAYAAQAAwAAAAAAAAAYAAUABgAAAAAAAAAYAAYABQAAAAAAAAAYAAcABAAAAAAAAAAYAAgAAwAAAAAAAAAYAAkABgAAAAAAAAAZAAIAAwAAAAAAAAAZAAMABgAAAAAAAAAZAAQABQAAAAAAAAAZAAUABAAAAAAAAAAZAAYAAwAAAAAAAAAZAAcABgAAAAAAAAAZAAgABQAAAAAAAAAZAAkABAAAAAAAAAAaAAIABAAAAAAAAAAaAAMAAwAAAAAAAAAaAAQABgAAAAAAAAAaAAUABQAAAAAAAAAaAAYABAAAAAAAAAAaAAcAAwAAAAAAAAAaAAgABgAAAAAAAAAaAAkABQAAAAAAAAAbAAIABQAAAAAAAAAbAAMABAAAAAAAAAAbAAQAAwAAAAAAAAAbAAUABgAAAAAAAAAbAAYABQAAAAAAAAAbAAcABAAAAAAAAAAbAAgAAwAAAAAAAAAbAAkABgAAAAAAAAAcAAIABgAAAAAAAAAcAAMABQAAAAAAAAAcAAQABAAAAAAAAAAcAAUAAwAAAAAAAAAcAAYABgAAAAAAAAAcAAcABQAAAAAAAAAcAAgABAAAAAAAAAAcAAkAAwAAAAAAAAAdAAIAAwAAAAAAAAAdAAMABgAAAAAAAAAdAAQABQAAAAAAAAAdAAUABAAAAAAAAAAdAAYAAwAAAAAAAAAdAAcABgAAAAAAAAAdAAgABQAAAAAAAAAdAAkABAAAAAAAAAAeAAIABQAAAAAAAAAeAAMABAAAAAAAAAAeAAQAAwAAAAAAAAAeAAUABgAAAAAAAAAeAAYABQAAAAAAAAAeAAcABAAAAAAAAAAeAAgAAwAAAAAAAAAeAAkABgAAAAAAAAAfAAIABgAAAAAAAAAfAAMABQAAAAAAAAAfAAQABAAAAAAAAAAfAAUAAwAAAAAAAAAfAAYABgAAAAAAAAAfAAcABQAAAAAAAAAfAAgABAAAAAAAAAAfAAkAAwAAAAAAAAAgAAIAAwAAAAAAAAAgAAMABgAAAAAAAAAgAAQABQAAAAAAAAAgAAUABAAAAAAAAAAgAAYAAwAAAAAAAAAgAAcABgAAAAAAAAAgAAgABQAAAAAAAAAgAAkABAAAAAAAAAAhAAIABAAAAAAAAAAhAAMAAwAAAAAAAAAhAAQABgAAAAAAAAAhAAUABQAAAAAAAAAhAAYABAAAAAAAAAAhAAcAAwAAAAAAAAAhAAgABgAAAAAAAAAhAAkABQAAAAAAAAAiAAIABQAAAAAAAAAiAAMABAAAAAAAAAAiAAQAAwAAAAAAAAAiAAUABgAAAAAAAAAiAAYABQAAAAAAAAAiAAcABAAAAAAAAAAiAAgAAwAAAAAAAAAiAAkABgAAAAAAAAAjAAIAAwAAAAAAAAAjAAMABgAAAAAAAAAjAAQABQAAAAAAAAAjAAUABAAAAAAAAAAjAAYAAwAAAAAAAAAjAAcABgAAAAAAAAAjAAgABQAAAAAAAAAjAAkABAAAAAAAAAAkAAIABAAAAAAAAAAkAAMAAwAAAAAAAAAkAAQABgAAAAAAAAAkAAUABQAAAAAAAAAkAAYABAAAAAAAAAAkAAcAAwAAAAAAAAAkAAgABgAAAAAAAAAkAAkABQAAAAAAAAAlAAIABQAAAAAAAAAlAAMABAAAAAAAAAAlAAQAAwAAAAAAAAAlAAUABgAAAAAAAAAlAAYABQAAAAAAAAAlAAcABAAAAAAAAAAlAAgAAwAAAAAAAAAlAAkABgAAAAAAAAAmAAIABgAAAAAAAAAmAAMABQAAAAAAAAAmAAQABAAAAAAAAAAmAAUAAwAAAAAAAAAmAAYABgAAAAAAAAAmAAcABQAAAAAAAAAmAAgABAAAAAAAAAAmAAkAAwAAAAAAAAAnAAIAAwAAAAAAAAAnAAMABgAAAAAAAAAnAAQABQAAAAAAAAAnAAUABAAAAAAAAAAnAAYAAwAAAAAAAAAnAAcABgAAAAAAAAAnAAgABQAAAAAAAAAnAAkABAAAAAAAAAAoAAIABQAAAAAAAAAoAAMABAAAAAAAAAAoAAQAAwAAAAAAAAAoAAUABgAAAAAAAAAoAAYABQAAAAAAAAAoAAcABAAAAAAAAAAoAAgAAwAAAAAAAAAoAAkABgAAAAAAAAApAAIABgAAAAAAAAApAAMABQAAAAAAAAApAAQABAAAAAAAAAApAAUAAwAAAAAAAAApAAYABgAAAAAAAAApAAcABQAAAAAAAAApAAgABAAAAAAAAAApAAkAAwAAAAAAAAAqAAIAAwAAAAAAAAAqAAMABgAAAAAAAAAqAAQABQAAAAAAAAAqAAUABAAAAAAAAAAqAAYAAwAAAAAAAAAqAAcABgAAAAAAAAAqAAgABQAAAAAAAAAqAAkABAAAAAAAAAArAAIABAAAAAAAAAArAAMAAwAAAAAAAAArAAQABgAAAAAAAAArAAUABQAAAAAAAAArAAYABAAAAAAAAAArAAcAAwAAAAAAAAArAAgABgAAAAAAAAArAAkABQAAAAAAAAAsAAIABQAAAAAAAAAsAAMABAAAAAAAAAAsAAQAAwAAAAAAAAAsAAUABgAAAAAAAAAsAAYABQAAAAAAAAAsAAcABAAAAAAAAAAsAAgAAwAAAAAAAAAsAAkABgAAAAAAAAAtAAIAAwAAAAAAAAAtAAMABgAAAAAAAAAtAAQABQAAAAAAAAAtAAUABAAAAAAAAAAtAAYAAwAAAAAAAAAtAAcABgAAAAAAAAAtAAgABQAAAAAAAAAtAAkABAAAAAAAAAAuAAIABAAAAAAAAAAuAAMAAwAAAAAAAAAuAAQABgAAAAAAAAAuAAUABQAAAAAAAAAuAAYABAAAAAAAAAAuAAcAAwAAAAAAAAAuAAgABgAAAAAAAAAuAAkABQAAAAAAAAAvAAIABQAAAAAAAAAvAAMABAAAAAAAAAAvAAQAAwAAAAAAAAAvAAUABgAAAAAAAAAvAAYABQAAAAAAAAAvAAcABAAAAAAAAAAvAAgAAwAAAAAAAAAvAAkABgAAAAAAAAAwAAIABgAAAAAAAAAwAAMABQAAAAAAAAAwAAQABAAAAAAAAAAwAAUAAwAAAAAAAAAwAAYABgAAAAAAAAAwAAcABQAAAAAAAAAwAAgABAAAAAAAAAAwAAkAAwAAAAAAAAAxAAIAAwAAAAAAAAAxAAMABgAAAAAAAAAxAAQABQAAAAAAAAAxAAUABAAAAAAAAAAxAAYAAwAAAAAAAAAxAAcABgAAAAAAAAAxAAgABQAAAAAAAAAxAAkABAAAAAAAAAAyAAIABQAAAAAAAAAyAAMABAAAAAAAAAAyAAQAAwAAAAAAAAAyAAUABgAAAAAAAAAyAAYABQAAAAAAAAAyAAcABAAAAAAAAAAyAAgAAwAAAAAAAAAyAAkABgAAAAAAAAAzAAIABgAAAAAAAAAzAAMABQAAAAAAAAAzAAQABAAAAAAAAAAzAAUAAwAAAAAAAAAzAAYABgAAAAAAAAAzAAcABQAAAAAAAAAzAAgABAAAAAAAAAAzAAkAAwAAAAAAAAA0AAIAAwAAAAAAAAA0AAMABgAAAAAAAAA0AAQABQAAAAAAAAA0AAUABAAAAAAAAAA0AAYAAwAAAAAAAAA0AAcABgAAAAAAAAA0AAgABQAAAAAAAAA0AAkABAAAAAAAAAA1AAIABAAAAAAAAAA1AAMAAwAAAAAAAAA1AAQABgAAAAAAAAA1AAUABQAAAAAAAAA1AAYABAAAAAAAAAA1AAcAAwAAAAAAAAA1AAgABgAAAAAAAAA1AAkABQAAAAAAAAA2AAIABQAAAAAAAAA2AAMABAAAAAAAAAA2AAQAAwAAAAAAAAA2AAUABgAAAAAAAAA2AAYABQAAAAAAAAA2AAcABAAAAAAAAAA2AAgAAwAAAAAAAAA2AAkABgAAAAAAAAA3AAIAAwAAAAAAAAA3AAMABgAAAAAAAAA3AAQABQAAAAAAAAA3AAUABAAAAAAAAAA3AAYAAwAAAAAAAAA3AAcABgAAAAAAAAA3AAgABQAAAAAAAAA3AAkABAAAAAAAAAA4AAIABAAAAAAAAAA4AAMAAwAAAAAAAAA4AAQABgAAAAAAAAA4AAUABQAAAAAAAAA4AAYABAAAAAAAAAA4AAcAAwAAAAAAAAA4AAgABgAAAAAAAAA4AAkABQAAAAAAAAA5AAIABQAAAAAAAAA5AAMABAAAAAAAAAA5AAQAAwAAAAAAAAA5AAUABgAAAAAAAAA5AAYABQAAAAAAAAA5AAcABAAAAAAAAAA5AAgAAwAAAAAAAAA5AAkABgAAAAAAAAA6AAIABgAAAAAAAAA6AAMABQAAAAAAAAA6AAQABAAAAAAAAAA6AAUAAwAAAAAAAAA6AAYABgAAAAAAAAA6AAcABQAAAAAAAAA6AAgABAAAAAAAAAA6AAkAAwAAAAAAAAA7AAIAAwAAAAAAAAA7AAMABgAAAAAAAAA7AAQABQAAAAAAAAA7AAUABAAAAAAAAAA7AAYAAwAAAAAAAAA7AAcABgAAAAAAAAA7AAgABQAAAAAAAAA7AAkABAAAAAAAAAA8AAIABQAAAAAAAAA8AAMABAAAAAAAAAA8AAQAAwAAAAAAAAA8AAUABgAAAAAAAAA8AAYABQAAAAAAAAA8AAcABAAAAAAAAAA8AAgAAwAAAAAAAAA8AAkABgAAAAAAAAA9AAIABgAAAAAAAAA9AAMABQAAAAAAAAA9AAQABAAAAAAAAAA9AAUAAwAAAAAAAAA9AAYABgAAAAAAAAA9AAcABQAAAAAAAAA9AAgABAAAAAAAAAA9AAkAAwAAAAAAAAA+AAIAAwAAAAAAAAA+AAMABgAAAAAAAAA+AAQABQAAAAAAAAA+AAUABAAAAAAAAAA+AAYAAwAAAAAAAAA+AAcABgAAAAAAAAA+AAgABQAAAAAAAAA+AAkABAAAAAAAAAA/AAIABAAAAAAAAAA/AAMAAwAAAAAAAAA/AAQABgAAAAAAAAA/AAUABQAAAAAAAAA/AAYABAAAAAAAAAA/AAcAAwAAAAAAAAA/AAgABgAAAAAAAAA/AAkABQAAAAAAAABAAAIABQAAAAAAAABAAAMABAAAAAAAAABAAAQAAwAAAAAAAABAAAUABgAAAAAAAABAAAYABQAAAAAAAABAAAcABAAAAAAAAABAAAgAAwAAAAAAAABAAAkABgAAAAAAAABBAAIAAwAAAAAAAABBAAMABgAAAAAAAABBAAQABQAAAAAAAABBAAUABAAAAAAAAABBAAYAAwAAAAAAAABBAAcABgAAAAAAAABBAAgABQAAAAAAAABBAAkABAAAAAAAAABCAAIABAAAAAAAAABCAAMAAwAAAAAAAABCAAQABgAAAAAAAABCAAUABQAAAAAAAABCAAYABAAAAAAAAABCAAcAAwAAAAAAAABCAAgABgAAAAAAAABCAAkABQAAAAAAAABDAAIABQAAAAAAAABDAAMABAAAAAAAAABDAAQAAwAAAAAAAABDAAUABgAAAAAAAABDAAYABQAAAAAAAABDAAcABAAAAAAAAABDAAgAAwAAAAAAAABDAAkABgAAAAAAAABEAAIABgAAAAAAAABEAAMABQAAAAAAAABEAAQABAAAAAAAAABEAAUAAwAAAAAAAABEAAYABgAAAAAAAABEAAcABQAAAAAAAABEAAgABAAAAAAAAABEAAkAAwAAAAAAAABFAAIAAwAAAAAAAABFAAMABgAAAAAAAABFAAQABQAAAAAAAABFAAUABAAAAAAAAABFAAYAAwAAAAAAAABFAAcABgAAAAAAAABFAAgABQAAAAAAAABFAAkABAAAAAAAAABGAAIABQAAAAAAAABGAAMABAAAAAAAAABGAAQAAwAAAAAAAABGAAUABgAAAAAAAABGAAYABQAAAAAAAABGAAcABAAAAAAAAABGAAgAAwAAAAAAAABGAAkABgAAAAAAAABHAAIABgAAAAAAAABHAAMABQAAAAAAAABHAAQABAAAAAAAAABHAAUAAwAAAAAAAABHAAYABgAAAAAAAABHAAcABQAAAAAAAABHAAgABAAAAAAAAABHAAkAAwAAAAAAAABIAAIAAwAAAAAAAABIAAMABgAAAAAAAABIAAQABQAAAAAAAABIAAUABAAAAAAAAABIAAYAAwAAAAAAAABIAAcABgAAAAAAAABIAAgABQAAAAAAAABIAAkABAAAAAAAAABJAAIABAAAAAAAAABJAAMAAwAAAAAAAABJAAQABgAAAAAAAABJAAUABQAAAAAAAABJAAYABAAAAAAAAABJAAcAAwAAAAAAAABJAAgABgAAAAAAAABJAAkABQAAAAAAAABKAAIABQAAAAAAAABKAAMABAAAAAAAAABKAAQAAwAAAAAAAABKAAUABgAAAAAAAABKAAYABQAAAAAAAABKAAcABAAAAAAAAABKAAgAAwAAAAAAAABKAAkABgAAAAAAAABLAAIAAwAAAAAAAABLAAMABgAAAAAAAABLAAQABQAAAAAAAABLAAUABAAAAAAAAABLAAYAAwAAAAAAAABLAAcABgAAAAAAAABLAAgABQAAAAAAAABLAAkABAAAAAAAAABMAAIABAAAAAAAAABMAAMAAwAAAAAAAABMAAQABgAAAAAAAABMAAUABQAAAAAAAABMAAYABAAAAAAAAABMAAcAAwAAAAAAAABMAAgABgAAAAAAAABMAAkABQAAAAAAAABNAAIABQAAAAAAAABNAAMABAAAAAAAAABNAAQAAwAAAAAAAABNAAUABgAAAAAAAABNAAYABQAAAAAAAABNAAcABAAAAAAAAABNAAgAAwAAAAAAAABNAAkABgAAAAAAAABOAAIABgAAAAAAAABOAAMABQAAAAAAAABOAAQABAAAAAAAAABOAAUAAwAAAAAAAABOAAYABgAAAAAAAABOAAcABQAAAAAAAABOAAgABAAAAAAAAABOAAkAAwAAAAAAAABPAAIAAwAAAAAAAABPAAMABgAAAAAAAABPAAQABQAAAAAAAABPAAUABAAAAAAAAABPAAYAAwAAAAAAAABPAAcABgAAAAAAAABPAAgABQAAAAAAAABPAAkABAAAAAAAAABQAAIABQAAAAAAAABQAAMABAAAAAAAAABQAAQAAwAAAAAAAABQAAUABgAAAAAAAABQAAYABQAAAAAAAABQAAcABAAAAAAAAABQAAgAAwAAAAAAAABQAAkABgAAAAAAAABRAAIABgAAAAAAAABRAAMABQAAAAAAAABRAAQABAAAAAAAAABRAAUAAwAAAAAAAABRAAYABgAAAAAAAABRAAcABQAAAAAAAABRAAgABAAAAAAAAABRAAkAAwAAAAAAAABSAAIAAwAAAAAAAABSAAMABgAAAAAAAABSAAQABQAAAAAAAABSAAUABAAAAAAAAABSAAYAAwAAAAAAAABSAAcABgAAAAAAAABSAAgABQAAAAAAAABSAAkABAAAAAAAAABTAAIABAAAAAAAAABTAAMAAwAAAAAAAABTAAQABgAAAAAAAABTAAUABQAAAAAAAABTAAYABAAAAAAAAABTAAcAAwAAAAAAAABTAAgABgAAAAAAAABTAAkABQAAAAAAAABUAAIABQAAAAAAAABUAAMABAAAAAAAAABUAAQAAwAAAAAAAABUAAUABgAAAAAAAABUAAYABQAAAAAAAABUAAcABAAAAAAAAABUAAgAAwAAAAAAAABUAAkABgAAAAAAAABVAAIAAwAAAAAAAABVAAMABgAAAAAAAABVAAQABQAAAAAAAABVAAUABAAAAAAAAABVAAYAAwAAAAAAAABVAAcABgAAAAAAAABVAAgABQAAAAAAAABVAAkABAAAAAAAAABWAAIABAAAAAAAAABWAAMAAwAAAAAAAABWAAQABgAAAAAAAABWAAUABQAAAAAAAABWAAYABAAAAAAAAABWAAcAAwAAAAAAAABWAAgABgAAAAAAAABWAAkABQAAAAAAAABXAAIABQAAAAAAAABXAAMABAAAAAAAAABXAAQAAwAAAAAAAABXAAUABgAAAAAAAABXAAYABQAAAAAAAABXAAcABAAAAAAAAABXAAgAAwAAAAAAAABXAAkABgAAAAAAAABYAAIABgAAAAAAAABYAAMABQAAAAAAAABYAAQABAAAAAAAAABYAAUAAwAAAAAAAABYAAYABgAAAAAAAABYAAcABQAAAAAAAABYAAgABAAAAAAAAABYAAkAAwAAAAAAAABZAAIAAwAAAAAAAABZAAMABgAAAAAAAABZAAQABQAAAAAAAABZAAUABAAAAAAAAABZAAYAAwAAAAAAAABZAAcABgAAAAAAAABZAAgABQAAAAAAAABZAAkABAAAAAAAAABaAAIABQAAAAAAAABaAAMABAAAAAAAAABaAAQAAwAAAAAAAABaAAUABgAAAAAAAABaAAYABQAAAAAAAABaAAcABAAAAAAAAABaAAgAAwAAAAAAAABaAAkABgAAAAAAAABbAAIABgAAAAAAAABbAAMABQAAAAAAAABbAAQABAAAAAAAAABbAAUAAwAAAAAAAABbAAYABgAAAAAAAABbAAcABQAAAAAAAABbAAgABAAAAAAAAABbAAkAAwAAAAAAAABcAAIAAwAAAAAAAABcAAMABgAAAAAAAABcAAQABQAAAAAAAABcAAUABAAAAAAAAABcAAYAAwAAAAAAAABcAAcABgAAAAAAAABcAAgABQAAAAAAAABcAAkABAAAAAAAAABdAAIABAAAAAAAAABdAAMAAwAAAAAAAABdAAQABgAAAAAAAABdAAUABQAAAAAAAABdAAYABAAAAAAAAABdAAcAAwAAAAAAAABdAAgABgAAAAAAAABdAAkABQAAAAAAAABeAAIABQAAAAAAAABeAAMABAAAAAAAAABeAAQAAwAAAAAAAABeAAUABgAAAAAAAABeAAYABQAAAAAAAABeAAcABAAAAAAAAABeAAgAAwAAAAAAAABeAAkABgAAAAAAAABfAAIAAwAAAAAAAABfAAMABgAAAAAAAABfAAQABQAAAAAAAABfAAUABAAAAAAAAABfAAYAAwAAAAAAAABfAAcABgAAAAAAAABfAAgABQAAAAAAAABfAAkABAAAAAAAAABgAAIABAAAAAAAAABgAAMAAwAAAAAAAABgAAQABgAAAAAAAABgAAUABQAAAAAAAABgAAYABAAAAAAAAABgAAcAAwAAAAAAAABgAAgABgAAAAAAAABgAAkABQAAAAAAAABhAAIABQAAAAAAAABhAAMABAAAAAAAAABhAAQAAwAAAAAAAABhAAUABgAAAAAAAABhAAYABQAAAAAAAABhAAcABAAAAAAAAABhAAgAAwAAAAAAAABhAAkABgAAAAAAAABiAAIABgAAAAAAAABiAAMABQAAAAAAAABiAAQABAAAAAAAAABiAAUAAwAAAAAAAABiAAYABgAAAAAAAABiAAcABQAAAAAAAABiAAgABAAAAAAAAABiAAkAAwAAAAAAAABjAAIAAwAAAAAAAABjAAMABgAAAAAAAABjAAQABQAAAAAAAABjAAUABAAAAAAAAABjAAYAAwAAAAAAAABjAAcABgAAAAAAAABjAAgABQAAAAAAAABjAAkABAAAAAAAAABkAAIABQAAAAAAAABkAAMABAAAAAAAAABkAAQAAwAAAAAAAABkAAUABgAAAAAAAABkAAYABQAAAAAAAABkAAcABAAAAAAAAABkAAgAAwAAAAAAAABkAAkABgAAAAAAAABlAAIABgAAAAAAAABlAAMABQAAAAAAAABlAAQABAAAAAAAAABlAAUAAwAAAAAAAABlAAYABgAAAAAAAABlAAcABQAAAAAAAABlAAgABAAAAAAAAABlAAkAAwAAAAAAAABmAAIAAwAAAAAAAABmAAMABgAAAAAAAABmAAQABQAAAAAAAABmAAUABAAAAAAAAABmAAYAAwAAAAAAAABmAAcABgAAAAAAAABmAAgABQAAAAAAAABmAAkABAAAAAAAAABnAAIABAAAAAAAAABnAAMAAwAAAAAAAABnAAQABgAAAAAAAABnAAUABQAAAAAAAABnAAYABAAAAAAAAABnAAcAAwAAAAAAAABnAAgABgAAAAAAAABnAAkABQAAAAAAAABoAAIABQAAAAAAAABoAAMABAAAAAAAAABoAAQAAwAAAAAAAABoAAUABgAAAAAAAABoAAYABQAAAAAAAABoAAcABAAAAAAAAABoAAgAAwAAAAAAAABoAAkABgAAAAAAAABpAAIAAwAAAAAAAABpAAMABgAAAAAAAABpAAQABQAAAAAAAABpAAUABAAAAAAAAABpAAYAAwAAAAAAAABpAAcABgAAAAAAAABpAAgABQAAAAAAAABpAAkABAAAAAAAAABqAAIABAAAAAAAAABqAAMAAwAAAAAAAABqAAQABgAAAAAAAABqAAUABQAAAAAAAABqAAYABAAAAAAAAABqAAcAAwAAAAAAAABqAAgABgAAAAAAAABqAAkABQAAAAAAAABrAAIABQAAAAAAAABrAAMABAAAAAAAAABrAAQAAwAAAAAAAABrAAUABgAAAAAAAABrAAYABQAAAAAAAABrAAcABAAAAAAAAABrAAgAAwAAAAAAAABrAAkABgAAAAAAAABsAAIABgAAAAAAAABsAAMABQAAAAAAAABsAAQABAAAAAAAAABsAAUAAwAAAAAAAABsAAYABgAAAAAAAABsAAcABQAAAAAAAABsAAgABAAAAAAAAABsAAkAAwAAAAAAAABtAAIAAwAAAAAAAABtAAMABgAAAAAAAABtAAQABQAAAAAAAABtAAUABAAAAAAAAABtAAYAAwAAAAAAAABtAAcABgAAAAAAAABtAAgABQAAAAAAAABtAAkABAAAAAAAAABuAAIABQAAAAAAAABuAAMABAAAAAAAAABuAAQAAwAAAAAAAABuAAUABgAAAAAAAABuAAYABQAAAAAAAABuAAcABAAAAAAAAABuAAgAAwAAAAAAAABuAAkABgAAAAAAAABvAAIABgAAAAAAAABvAAMABQAAAAAAAABvAAQABAAAAAAAAABvAAUAAwAAAAAAAABvAAYABgAAAAAAAABvAAcABQAAAAAAAABvAAgABAAAAAAAAABvAAkAAwAAAAAAAABwAAIAAwAAAAAAAABwAAMABgAAAAAAAABwAAQABQAAAAAAAABwAAUABAAAAAAAAABwAAYAAwAAAAAAAABwAAcABgAAAAAAAABwAAgABQAAAAAAAABwAAkABAAAAAAAAABxAAIABAAAAAAAAABxAAMAAwAAAAAAAABxAAQABgAAAAAAAABxAAUABQAAAAAAAABxAAYABAAAAAAAAABxAAcAAwAAAAAAAABxAAgABgAAAAAAAABxAAkABQAAAAAAAAByAAIABQAAAAAAAAByAAMABAAAAAAAAAByAAQAAwAAAAAAAAByAAUABgAAAAAAAAByAAYABQAAAAAAAAByAAcABAAAAAAAAAByAAgAAwAAAAAAAAByAAkABgAAAAAAAABzAAIAAwAAAAAAAABzAAMABgAAAAAAAABzAAQABQAAAAAAAABzAAUABAAAAAAAAABzAAYAAwAAAAAAAABzAAcABgAAAAAAAABzAAgABQAAAAAAAABzAAkABAAAAAAAAAB0AAIABAAAAAAAAAB0AAMAAwAAAAAAAAB0AAQABgAAAAAAAAB0AAUABQAAAAAAAAB0AAYABAAAAAAAAAB0AAcAAwAAAAAAAAB0AAgABgAAAAAAAAB0AAkABQAAAAAAAAB1AAIABQAAAAAAAAB1AAMABAAAAAAAAAB1AAQAAwAAAAAAAAB1AAUABgAAAAAAAAB1AAYABQAAAAAAAAB1AAcABAAAAAAAAAB1AAgAAwAAAAAAAAB1AAkABgAAAAAAAAB2AAIABgAAAAAAAAB2AAMABQAAAAAAAAB2AAQABAAAAAAAAAB2AAUAAwAAAAAAAAB2AAYABgAAAAAAAAB2AAcABQAAAAAAAAB2AAgABAAAAAAAAAB2AAkAAwAAAAAAAAB3AAIAAwAAAAAAAAB3AAMABgAAAAAAAAB3AAQABQAAAAAAAAB3AAUABAAAAAAAAAB3AAYAAwAAAAAAAAB3AAcABgAAAAAAAAB3AAgABQAAAAAAAAB3AAkABAAAAAAAAAB4AAIABQAAAAAAAAB4AAMABAAAAAAAAAB4AAQAAwAAAAAAAAB4AAUABgAAAAAAAAB4AAYABQAAAAAAAAB4AAcABAAAAAAAAAB4AAgAAwAAAAAAAAB4AAkABgAAAAAAAAB5AAIABgAAAAAAAAB5AAMABQAAAAAAAAB5AAQABAAAAAAAAAB5AAUAAwAAAAAAAAB5AAYABgAAAAAAAAB5AAcABQAAAAAAAAB5AAgABAAAAAAAAAB5AAkAAwAAAAAAAAB6AAIAAwAAAAAAAAB6AAMABgAAAAAAAAB6AAQABQAAAAAAAAB6AAUABAAAAAAAAAB6AAYAAwAAAAAAAAB6AAcABgAAAAAAAAB6AAgABQAAAAAAAAB6AAkABAAAAAAAAAB7AAIABAAAAAAAAAB7AAMAAwAAAAAAAAB7AAQABgAAAAAAAAB7AAUABQAAAAAAAAB7AAYABAAAAAAAAAB7AAcAAwAAAAAAAAB7AAgABgAAAAAAAAB7AAkABQAAAAAAAAB8AAIABQAAAAAAAAB8AAMABAAAAAAAAAB8AAQAAwAAAAAAAAB8AAUABgAAAAAAAAB8AAYABQAAAAAAAAB8AAcABAAAAAAAAAB8AAgAAwAAAAAAAAB8AAkABgAAAAAAAAB9AAIAAwAAAAAAAAB9AAMABgAAAAAAAAB9AAQABQAAAAAAAAB9AAUABAAAAAAAAAB9AAYAAwAAAAAAAAB9AAcABgAAAAAAAAB9AAgABQAAAAAAAAB9AAkABAAAAAAAAAB+AAIABAAAAAAAAAB+AAMAAwAAAAAAAAB+AAQABgAAAAAAAAB+AAUABQAAAAAAAAB+AAYABAAAAAAAAAB+AAcAAwAAAAAAAAB+AAgABgAAAAAAAAB+AAkABQAAAAAAAAB/AAIABQAAAAAAAAB/AAMABAAAAAAAAAB/AAQAAwAAAAAAAAB/AAUABgAAAAAAAAB/AAYABQAAAAAAAAB/AAcABAAAAAAAAAB/AAgAAwAAAAAAAAB/AAkABgAAAAAAAACAAAIABgAAAAAAAACAAAMABQAAAAAAAACAAAQABAAAAAAAAACAAAUAAwAAAAAAAACAAAYABgAAAAAAAACAAAcABQAAAAAAAACAAAgABAAAAAAAAACAAAkAAwAAAAAAAACBAAIAAwAAAAAAAACBAAMABgAAAAAAAACBAAQABQAAAAAAAACBAAUABAAAAAAAAACBAAYAAwAAAAAAAACBAAcABgAAAAAAAACBAAgABQAAAAAAAACBAAkABAAAAAAAAACCAAIABQAAAAAAAACCAAMABAAAAAAAAACCAAQAAwAAAAAAAACCAAUABgAAAAAAAACCAAYABQAAAAAAAACCAAcABAAAAAAAAACCAAgAAwAAAAAAAACCAAkABgAAAAAAAACDAAIABgAAAAAAAACDAAMABQAAAAAAAACDAAQABAAAAAAAAACDAAUAAwAAAAAAAACDAAYABgAAAAAAAACDAAcABQAAAAAAAACDAAgABAAAAAAAAACDAAkAAwAAAAAAAACEAAIAAwAAAAAAAACEAAMABgAAAAAAAACEAAQABQAAAAAAAACEAAUABAAAAAAAAACEAAYAAwAAAAAAAACEAAcABgAAAAAAAACEAAgABQAAAAAAAACEAAkABAAAAAAAAACFAAIABAAAAAAAAACFAAMAAwAAAAAAAACFAAQABgAAAAAAAACFAAUABQAAAAAAAACFAAYABAAAAAAAAACFAAcAAwAAAAAAAACFAAgABgAAAAAAAACFAAkABQAAAAAAAACGAAIABQAAAAAAAACGAAMABAAAAAAAAACGAAQAAwAAAAAAAACGAAUABgAAAAAAAACGAAYABQAAAAAAAACGAAcABAAAAAAAAACGAAgAAwAAAAAAAACGAAkABgAAAAAAAACHAAIAAwAAAAAAAACHAAMABgAAAAAAAACHAAQABQAAAAAAAACHAAUABAAAAAAAAACHAAYAAwAAAAAAAACHAAcABgAAAAAAAACHAAgABQAAAAAAAACHAAkABAAAAAAAAACIAAIABAAAAAAAAACIAAMAAwAAAAAAAACIAAQABgAAAAAAAACIAAUABQAAAAAAAACIAAYABAAAAAAAAACIAAcAAwAAAAAAAACIAAgABgAAAAAAAACIAAkABQAAAAAAAACJAAIABQAAAAAAAACJAAMABAAAAAAAAACJAAQAAwAAAAAAAACJAAUABgAAAAAAAACJAAYABQAAAAAAAACJAAcABAAAAAAAAACJAAgAAwAAAAAAAACJAAkABgAAAAAAAACKAAIABgAAAAAAAACKAAMABQAAAAAAAACKAAQABAAAAAAAAACKAAUAAwAAAAAAAACKAAYABgAAAAAAAACKAAcABQAAAAAAAACKAAgABAAAAAAAAACKAAkAAwAAAAAAAACLAAIAAwAAAAAAAACLAAMABgAAAAAAAACLAAQABQAAAAAAAACLAAUABAAAAAAAAACLAAYAAwAAAAAAAACLAAcABgAAAAAAAACLAAgABQAAAAAAAACLAAkABAAAAAAAAACMAAIABQAAAAAAAACMAAMABAAAAAAAAACMAAQAAwAAAAAAAACMAAUABgAAAAAAAACMAAYABQAAAAAAAACMAAcABAAAAAAAAACMAAgAAwAAAAAAAACMAAkABgAAAAAAAACNAAIABgAAAAAAAACNAAMABQAAAAAAAACNAAQABAAAAAAAAACNAAUAAwAAAAAAAACNAAYABgAAAAAAAACNAAcABQAAAAAAAACNAAgABAAAAAAAAACNAAkAAwAAAAAAAACOAAIAAwAAAAAAAACOAAMABgAAAAAAAACOAAQABQAAAAAAAACOAAUABAAAAAAAAACOAAYAAwAAAAAAAACOAAcABgAAAAAAAACOAAgABQAAAAAAAACOAAkABAAAAAAAAACPAAIABAAAAAAAAACPAAMAAwAAAAAAAACPAAQABgAAAAAAAACPAAUABQAAAAAAAACPAAYABAAAAAAAAACPAAcAAwAAAAAAAACPAAgABgAAAAAAAACPAAkABQAAAAAAAACQAAIABQAAAAAAAACQAAMABAAAAAAAAACQAAQAAwAAAAAAAACQAAUABgAAAAAAAACQAAYABQAAAAAAAACQAAcABAAAAAAAAACQAAgAAwAAAAAAAACQAAkABgAAAAAAAACRAAIAAwAAAAAAAACRAAMABgAAAAAAAACRAAQABQAAAAAAAACRAAUABAAAAAAAAACRAAYAAwAAAAAAAACRAAcABgAAAAAAAACRAAgABQAAAAAAAACRAAkABAAAAAAAAACSAAIABAAAAAAAAACSAAMAAwAAAAAAAACSAAQABgAAAAAAAACSAAUABQAAAAAAAACSAAYABAAAAAAAAACSAAcAAwAAAAAAAACSAAgABgAAAAAAAACSAAkABQAAAAAAAACTAAIABQAAAAAAAACTAAMABAAAAAAAAACTAAQAAwAAAAAAAACTAAUABgAAAAAAAACTAAYABQAAAAAAAACTAAcABAAAAAAAAACTAAgAAwAAAAAAAACTAAkABgAAAAAAAACUAAIABgAAAAAAAACUAAMABQAAAAAAAACUAAQABAAAAAAAAACUAAUAAwAAAAAAAACUAAYABgAAAAAAAACUAAcABQAAAAAAAACUAAgABAAAAAAAAACUAAkAAwAAAAAAAACVAAIAAwAAAAAAAACVAAMABgAAAAAAAACVAAQABQAAAAAAAACVAAUABAAAAAAAAACVAAYAAwAAAAAAAACVAAcABgAAAAAAAACVAAgABQAAAAAAAACVAAkABAAAAAAAAACWAAIABQAAAAAAAACWAAMABAAAAAAAAACWAAQAAwAAAAAAAACWAAUABgAAAAAAAACWAAYABQAAAAAAAACWAAcABAAAAAAAAACWAAgAAwAAAAAAAACWAAkABgAAAAAAAACXAAIABgAAAAAAAACXAAMABQAAAAAAAACXAAQABAAAAAAAAACXAAUAAwAAAAAAAACXAAYABgAAAAAAAACXAAcABQAAAAAAAACXAAgABAAAAAAAAACXAAkAAwAAAAAAAACYAAIAAwAAAAAAAACYAAMABgAAAAAAAACYAAQABQAAAAAAAACYAAUABAAAAAAAAACYAAYAAwAAAAAAAACYAAcABgAAAAAAAACYAAgABQAAAAAAAACYAAkABAAAAAAAAACZAAIABAAAAAAAAACZAAMAAwAAAAAAAACZAAQABgAAAAAAAACZAAUABQAAAAAAAACZAAYABAAAAAAAAACZAAcAAwAAAAAAAACZAAgABgAAAAAAAACZAAkABQAAAAAAAACaAAIABQAAAAAAAACaAAMABAAAAAAAAACaAAQAAwAAAAAAAACaAAUABgAAAAAAAACaAAYABQAAAAAAAACaAAcABAAAAAAAAACaAAgAAwAAAAAAAACaAAkABgAAAAAAAACbAAIAAwAAAAAAAACbAAMABgAAAAAAAACbAAQABQAAAAAAAACbAAUABAAAAAAAAACbAAYAAwAAAAAAAACbAAcABgAAAAAAAACbAAgABQAAAAAAAACbAAkABAAAAAAAAACcAAIABAAAAAAAAACcAAMAAwAAAAAAAACcAAQABgAAAAAAAACcAAUABQAAAAAAAACcAAYABAAAAAAAAACcAAcAAwAAAAAAAACcAAgABgAAAAAAAACcAAkABQAAAAAAAACdAAIABQAAAAAAAACdAAMABAAAAAAAAACdAAQAAwAAAAAAAACdAAUABgAAAAAAAACdAAYABQAAAAAAAACdAAcABAAAAAAAAACdAAgAAwAAAAAAAACdAAkABgAAAAAAAACeAAIABgAAAAAAAACeAAMABQAAAAAAAACeAAQABAAAAAAAAACeAAUAAwAAAAAAAACeAAYABgAAAAAAAACeAAcABQAAAAAAAACeAAgABAAAAAAAAACeAAkAAwAAAAAAAACfAAIAAwAAAAAAAACfAAMABgAAAAAAAACfAAQABQAAAAAAAACfAAUABAAAAAAAAACfAAYAAwAAAAAAAACfAAcABgAAAAAAAACfAAgABQAAAAAAAACfAAkABAAAAAAAAACgAAIABQAAAAAAAACgAAMABAAAAAAAAACgAAQAAwAAAAAAAACgAAUABgAAAAAAAACgAAYABQAAAAAAAACgAAcABAAAAAAAAACgAAgAAwAAAAAAAACgAAkABgAAAAAAAAChAAIABgAAAAAAAAChAAMABQAAAAAAAAChAAQABAAAAAAAAAChAAUAAwAAAAAAAAChAAYABgAAAAAAAAChAAcABQAAAAAAAAChAAgABAAAAAAAAAChAAkAAwAAAAAAAACiAAIAAwAAAAAAAACiAAMABgAAAAAAAACiAAQABQAAAAAAAACiAAUABAAAAAAAAACiAAYAAwAAAAAAAACiAAcABgAAAAAAAACiAAgABQAAAAAAAACiAAkABAAAAAAAAACjAAIABAAAAAAAAACjAAMAAwAAAAAAAACjAAQABgAAAAAAAACjAAUABQAAAAAAAACjAAYABAAAAAAAAACjAAcAAwAAAAAAAACjAAgABgAAAAAAAACjAAkABQAAAAAAAACkAAIABQAAAAAAAACkAAMABAAAAAAAAACkAAQAAwAAAAAAAACkAAUABgAAAAAAAACkAAYABQAAAAAAAACkAAcABAAAAAAAAACkAAgAAwAAAAAAAACkAAkABgAAAAAAAAClAAIAAwAAAAAAAAClAAMABgAAAAAAAAClAAQABQAAAAAAAAClAAUABAAAAAAAAAClAAYAAwAAAAAAAAClAAcABgAAAAAAAAClAAgABQAAAAAAAAClAAkABAAAAAAAAACmAAIABAAAAAAAAACmAAMAAwAAAAAAAACmAAQABgAAAAAAAACmAAUABQAAAAAAAACmAAYABAAAAAAAAACmAAcAAwAAAAAAAACmAAgABgAAAAAAAACmAAkABQAAAAAAAACnAAIABQAAAAAAAACnAAMABAAAAAAAAACnAAQAAwAAAAAAAACnAAUABgAAAAAAAACnAAYABQAAAAAAAACnAAcABAAAAAAAAACnAAgAAwAAAAAAAACnAAkABgAAAAAAAACoAAIABgAAAAAAAACoAAMABQAAAAAAAACoAAQABAAAAAAAAACoAAUAAwAAAAAAAACoAAYABgAAAAAAAACoAAcABQAAAAAAAACoAAgABAAAAAAAAACoAAkAAwAAAAAAAACpAAIAAwAAAAAAAACpAAMABgAAAAAAAACpAAQABQAAAAAAAACpAAUABAAAAAAAAACpAAYAAwAAAAAAAACpAAcABgAAAAAAAACpAAgABQAAAAAAAACpAAkABAAAAAAAAACqAAIABQAAAAAAAACqAAMABAAAAAAAAACqAAQAAwAAAAAAAACqAAUABgAAAAAAAACqAAYABQAAAAAAAACqAAcABAAAAAAAAACqAAgAAwAAAAAAAACqAAkABgAAAAAAAACrAAIABgAAAAAAAACrAAMABQAAAAAAAACrAAQABAAAAAAAAACrAAUAAwAAAAAAAACrAAYABgAAAAAAAACrAAcABQAAAAAAAACrAAgABAAAAAAAAACrAAkAAwAAAAAAAACsAAIAAwAAAAAAAACsAAMABgAAAAAAAACsAAQABQAAAAAAAACsAAUABAAAAAAAAACsAAYAAwAAAAAAAACsAAcABgAAAAAAAACsAAgABQAAAAAAAACsAAkABAAAAAAAAACtAAIABAAAAAAAAACtAAMAAwAAAAAAAACtAAQABgAAAAAAAACtAAUABQAAAAAAAACtAAYABAAAAAAAAACtAAcAAwAAAAAAAACtAAgABgAAAAAAAACtAAkABQAAAAAAAACuAAIABQAAAAAAAACuAAMABAAAAAAAAACuAAQAAwAAAAAAAACuAAUABgAAAAAAAACuAAYABQAAAAAAAACuAAcABAAAAAAAAACuAAgAAwAAAAAAAACuAAkABgAAAAAAAACvAAIAAwAAAAAAAACvAAMABgAAAAAAAACvAAQABQAAAAAAAACvAAUABAAAAAAAAACvAAYAAwAAAAAAAACvAAcABgAAAAAAAACvAAgABQAAAAAAAACvAAkABAAAAAAAAACwAAIABAAAAAAAAACwAAMAAwAAAAAAAACwAAQABgAAAAAAAACwAAUABQAAAAAAAACwAAYABAAAAAAAAACwAAcAAwAAAAAAAACwAAgABgAAAAAAAACwAAkABQAAAAAAAACxAAIABQAAAAAAAACxAAMABAAAAAAAAACxAAQAAwAAAAAAAACxAAUABgAAAAAAAACxAAYABQAAAAAAAACxAAcABAAAAAAAAACxAAgAAwAAAAAAAACxAAkABgAAAAAAAACyAAIABgAAAAAAAACyAAMABQAAAAAAAACyAAQABAAAAAAAAACyAAUAAwAAAAAAAACyAAYABgAAAAAAAACyAAcABQAAAAAAAACyAAgABAAAAAAAAACyAAkAAwAAAAAAAACzAAIAAwAAAAAAAACzAAMABgAAAAAAAACzAAQABQAAAAAAAACzAAUABAAAAAAAAACzAAYAAwAAAAAAAACzAAcABgAAAAAAAACzAAgABQAAAAAAAACzAAkABAAAAAAAAAC0AAIABQAAAAAAAAC0AAMABAAAAAAAAAC0AAQAAwAAAAAAAAC0AAUABgAAAAAAAAC0AAYABQAAAAAAAAC0AAcABAAAAAAAAAC0AAgAAwAAAAAAAAC0AAkABgAAAAAAAAC1AAIABgAAAAAAAAC1AAMABQAAAAAAAAC1AAQABAAAAAAAAAC1AAUAAwAAAAAAAAC1AAYABgAAAAAAAAC1AAcABQAAAAAAAAC1AAgABAAAAAAAAAC1AAkAAwAAAAAAAAC2AAIAAwAAAAAAAAC2AAMABgAAAAAAAAC2AAQABQAAAAAAAAC2AAUABAAAAAAAAAC2AAYAAwAAAAAAAAC2AAcABgAAAAAAAAC2AAgABQAAAAAAAAC2AAkABAAAAAAAAAC3AAIABAAAAAAAAAC3AAMAAwAAAAAAAAC3AAQABgAAAAAAAAC3AAUABQAAAAAAAAC3AAYABAAAAAAAAAC3AAcAAwAAAAAAAAC3AAgABgAAAAAAAAC3AAkABQAAAAAAAAC4AAIABQAAAAAAAAC4AAMABAAAAAAAAAC4AAQAAwAAAAAAAAC4AAUABgAAAAAAAAC4AAYABQAAAAAAAAC4AAcABAAAAAAAAAC4AAgAAwAAAAAAAAC4AAkABgAAAAAAAAC5AAIAAwAAAAAAAAC5AAMABgAAAAAAAAC5AAQABQAAAAAAAAC5AAUABAAAAAAAAAC5AAYAAwAAAAAAAAC5AAcABgAAAAAAAAC5AAgABQAAAAAAAAC5AAkABAAAAAAAAAC6AAIABAAAAAAAAAC6AAMAAwAAAAAAAAC6AAQABgAAAAAAAAC6AAUABQAAAAAAAAC6AAYABAAAAAAAAAC6AAcAAwAAAAAAAAC6AAgABgAAAAAAAAC6AAkABQAAAAAAAAC7AAIABQAAAAAAAAC7AAMABAAAAAAAAAC7AAQAAwAAAAAAAAC7AAUABgAAAAAAAAC7AAYABQAAAAAAAAC7AAcABAAAAAAAAAC7AAgAAwAAAAAAAAC7AAkABgAAAAAAAAC8AAIABgAAAAAAAAC8AAMABQAAAAAAAAC8AAQABAAAAAAAAAC8AAUAAwAAAAAAAAC8AAYABgAAAAAAAAC8AAcABQAAAAAAAAC8AAgABAAAAAAAAAC8AAkAAwAAAAAAAAC9AAIAAwAAAAAAAAC9AAMABgAAAAAAAAC9AAQABQAAAAAAAAC9AAUABAAAAAAAAAC9AAYAAwAAAAAAAAC9AAcABgAAAAAAAAC9AAgABQAAAAAAAAC9AAkABAAAAAAAAAC+AAIABQAAAAAAAAC+AAMABAAAAAAAAAC+AAQAAwAAAAAAAAC+AAUABgAAAAAAAAC+AAYABQAAAAAAAAC+AAcABAAAAAAAAAC+AAgAAwAAAAAAAAC+AAkABgAAAAAAAAC/AAIABgAAAAAAAAC/AAMABQAAAAAAAAC/AAQABAAAAAAAAAC/AAUAAwAAAAAAAAC/AAYABgAAAAAAAAC/AAcABQAAAAAAAAC/AAgABAAAAAAAAAC/AAkAAwAAAAAAAADAAAIAAwAAAAAAAADAAAMABgAAAAAAAADAAAQABQAAAAAAAADAAAUABAAAAAAAAADAAAYAAwAAAAAAAADAAAcABgAAAAAAAADAAAgABQAAAAAAAADAAAkABAAAAAAAAADBAAIABAAAAAAAAADBAAMAAwAAAAAAAADBAAQABgAAAAAAAADBAAUABQAAAAAAAADBAAYABAAAAAAAAADBAAcAAwAAAAAAAADBAAgABgAAAAAAAADBAAkABQAAAAAAAADCAAIABQAAAAAAAADCAAMABAAAAAAAAADCAAQAAwAAAAAAAADCAAUABgAAAAAAAADCAAYABQAAAAAAAADCAAcABAAAAAAAAADCAAgAAwAAAAAAAADCAAkABgAAAAAAAADDAAIAAwAAAAAAAADDAAMABgAAAAAAAADDAAQABQAAAAAAAADDAAUABAAAAAAAAADDAAYAAwAAAAAAAADDAAcABgAAAAAAAADDAAgABQAAAAAAAADDAAkABAAAAAAAAADEAAIABAAAAAAAAADEAAMAAwAAAAAAAADEAAQABgAAAAAAAADEAAUABQAAAAAAAADEAAYABAAAAAAAAADEAAcAAwAAAAAAAADEAAgABgAAAAAAAADEAAkABQAAAAAAAADFAAIABQAAAAAAAADFAAMABAAAAAAAAADFAAQAAwAAAAAAAADFAAUABgAAAAAAAADFAAYABQAAAAAAAADFAAcABAAAAAAAAADFAAgAAwAAAAAAAADFAAkABgAAAAAAAADGAAIABgAAAAAAAADGAAMABQAAAAAAAADGAAQABAAAAAAAAADGAAUAAwAAAAAAAADGAAYABgAAAAAAAADGAAcABQAAAAAAAADGAAgABAAAAAAAAADGAAkAAwAAAAAAAADHAAIAAwAAAAAAAADHAAMABgAAAAAAAADHAAQABQAAAAAAAADHAAUABAAAAAAAAADHAAYAAwAAAAAAAADHAAcABgAAAAAAAADHAAgABQAAAAAAAADHAAkABAAAAAAAAADIAAIABQAAAAAAAADIAAMABAAAAAAAAADIAAQAAwAAAAAAAADIAAUABgAAAAAAAADIAAYABQAAAAAAAADIAAcABAAAAAAAAADIAAgAAwAAAAAAAADIAAkABgAAAAAAAADJAAIABgAAAAAAAADJAAMABQAAAAAAAADJAAQABAAAAAAAAADJAAUAAwAAAAAAAADJAAYABgAAAAAAAADJAAcABQAAAAAAAADJAAgABAAAAAAAAADJAAkAAwAAAAAAAADKAAIAAwAAAAAAAADKAAMABgAAAAAAAADKAAQABQAAAAAAAADKAAUABAAAAAAAAADKAAYAAwAAAAAAAADKAAcABgAAAAAAAADKAAgABQAAAAAAAADKAAkABAAAAAAAAADLAAIABAAAAAAAAADLAAMAAwAAAAAAAADLAAQABgAAAAAAAADLAAUABQAAAAAAAADLAAYABAAAAAAAAADLAAcAAwAAAAAAAADLAAgABgAAAAAAAADLAAkABQAAAAAAAADMAAIABQAAAAAAAADMAAMABAAAAAAAAADMAAQAAwAAAAAAAADMAAUABgAAAAAAAADMAAYABQAAAAAAAADMAAcABAAAAAAAAADMAAgAAwAAAAAAAADMAAkABgAAAAAAAADNAAIAAwAAAAAAAADNAAMABgAAAAAAAADNAAQABQAAAAAAAADNAAUABAAAAAAAAADNAAYAAwAAAAAAAADNAAcABgAAAAAAAADNAAgABQAAAAAAAADNAAkABAAAAAAAAADOAAIABAAAAAAAAADOAAMAAwAAAAAAAADOAAQABgAAAAAAAADOAAUABQAAAAAAAADOAAYABAAAAAAAAADOAAcAAwAAAAAAAADOAAgABgAAAAAAAADOAAkABQAAAAAAAADPAAIABQAAAAAAAADPAAMABAAAAAAAAADPAAQAAwAAAAAAAADPAAUABgAAAAAAAADPAAYABQAAAAAAAADPAAcABAAAAAAAAADPAAgAAwAAAAAAAADPAAkABgAAAAAAAADQAAIABgAAAAAAAADQAAMABQAAAAAAAADQAAQABAAAAAAAAADQAAUAAwAAAAAAAADQAAYABgAAAAAAAADQAAcABQAAAAAAAADQAAgABAAAAAAAAADQAAkAAwAAAAAAAADRAAIAAwAAAAAAAADRAAMABgAAAAAAAADRAAQABQAAAAAAAADRAAUABAAAAAAAAADRAAYAAwAAAAAAAADRAAcABgAAAAAAAADRAAgABQAAAAAAAADRAAkABAAAAAAAAADSAAIABQAAAAAAAADSAAMABAAAAAAAAADSAAQAAwAAAAAAAADSAAUABgAAAAAAAADSAAYABQAAAAAAAADSAAcABAAAAAAAAADSAAgAAwAAAAAAAADSAAkABgAAAAAAAADTAAIABgAAAAAAAADTAAMABQAAAAAAAADTAAQABAAAAAAAAADTAAUAAwAAAAAAAADTAAYABgAAAAAAAADTAAcABQAAAAAAAADTAAgABAAAAAAAAADTAAkAAwAAAAAAAADUAAIAAwAAAAAAAADUAAMABgAAAAAAAADUAAQABQAAAAAAAADUAAUABAAAAAAAAADUAAYAAwAAAAAAAADUAAcABgAAAAAAAADUAAgABQAAAAAAAADUAAkABAAAAAAAAADVAAIABAAAAAAAAADVAAMAAwAAAAAAAADVAAQABgAAAAAAAADVAAUABQAAAAAAAADVAAYABAAAAAAAAADVAAcAAwAAAAAAAADVAAgABgAAAAAAAADVAAkABQAAAAAAAADWAAIABQAAAAAAAADWAAMABAAAAAAAAADWAAQAAwAAAAAAAADWAAUABgAAAAAAAADWAAYABQAAAAAAAADWAAcABAAAAAAAAADWAAgAAwAAAAAAAADWAAkABgAAAAAAAADXAAIAAwAAAAAAAADXAAMABgAAAAAAAADXAAQABQAAAAAAAADXAAUABAAAAAAAAADXAAYAAwAAAAAAAADXAAcABgAAAAAAAADXAAgABQAAAAAAAADXAAkABAAAAAAAAADYAAIABAAAAAAAAADYAAMAAwAAAAAAAADYAAQABgAAAAAAAADYAAUABQAAAAAAAADYAAYABAAAAAAAAADYAAcAAwAAAAAAAADYAAgABgAAAAAAAADYAAkABQAAAAAAAADZAAIABQAAAAAAAADZAAMABAAAAAAAAADZAAQAAwAAAAAAAADZAAUABgAAAAAAAADZAAYABQAAAAAAAADZAAcABAAAAAAAAADZAAgAAwAAAAAAAADZAAkABgAAAAAAAADaAAIABgAAAAAAAADaAAMABQAAAAAAAADaAAQABAAAAAAAAADaAAUAAwAAAAAAAADaAAYABgAAAAAAAADaAAcABQAAAAAAAADaAAgABAAAAAAAAADaAAkAAwAAAAAAAADbAAIAAwAAAAAAAADbAAMABgAAAAAAAADbAAQABQAAAAAAAADbAAUABAAAAAAAAADbAAYAAwAAAAAAAADbAAcABgAAAAAAAADbAAgABQAAAAAAAADbAAkABAAAAAAAAADcAAIABQAAAAAAAADcAAMABAAAAAAAAADcAAQAAwAAAAAAAADcAAUABgAAAAAAAADcAAYABQAAAAAAAADcAAcABAAAAAAAAADcAAgAAwAAAAAAAADcAAkABgAAAAAAAADdAAIABgAAAAAAAADdAAMABQAAAAAAAADdAAQABAAAAAAAAADdAAUAAwAAAAAAAADdAAYABgAAAAAAAADdAAcABQAAAAAAAADdAAgABAAAAAAAAADdAAkAAwAAAAAAAADeAAIAAwAAAAAAAADeAAMABgAAAAAAAADeAAQABQAAAAAAAADeAAUABAAAAAAAAADeAAYAAwAAAAAAAADeAAcABgAAAAAAAADeAAgABQAAAAAAAADeAAkABAAAAAAAAADfAAIABAAAAAAAAADfAAMAAwAAAAAAAADfAAQABgAAAAAAAADfAAUABQAAAAAAAADfAAYABAAAAAAAAADfAAcAAwAAAAAAAADfAAgABgAAAAAAAADfAAkABQAAAAAAAADgAAIABQAAAAAAAADgAAMABAAAAAAAAADgAAQAAwAAAAAAAADgAAUABgAAAAAAAADgAAYABQAAAAAAAADgAAcABAAAAAAAAADgAAgAAwAAAAAAAADgAAkABgAAAAAAAADhAAIAAwAAAAAAAADhAAMABgAAAAAAAADhAAQABQAAAAAAAADhAAUABAAAAAAAAADhAAYAAwAAAAAAAADhAAcABgAAAAAAAADhAAgABQAAAAAAAADhAAkABAAAAAAAAADiAAIABAAAAAAAAADiAAMAAwAAAAAAAADiAAQABgAAAAAAAADiAAUABQAAAAAAAADiAAYABAAAAAAAAADiAAcAAwAAAAAAAADiAAgABgAAAAAAAADiAAkABQAAAAAAAADjAAIABQAAAAAAAADjAAMABAAAAAAAAADjAAQAAwAAAAAAAADjAAUABgAAAAAAAADjAAYABQAAAAAAAADjAAcABAAAAAAAAADjAAgAAwAAAAAAAADjAAkABgAAAAAAAADkAAIABgAAAAAAAADkAAMABQAAAAAAAADkAAQABAAAAAAAAADkAAUAAwAAAAAAAADkAAYABgAAAAAAAADkAAcABQAAAAAAAADkAAgABAAAAAAAAADkAAkAAwAAAAAAAADlAAIAAwAAAAAAAADlAAMABgAAAAAAAADlAAQABQAAAAAAAADlAAUABAAAAAAAAADlAAYAAwAAAAAAAADlAAcABgAAAAAAAADlAAgABQAAAAAAAADlAAkABAAAAAAAAADmAAIABQAAAAAAAADmAAMABAAAAAAAAADmAAQAAwAAAAAAAADmAAUABgAAAAAAAADmAAYABQAAAAAAAADmAAcABAAAAAAAAADmAAgAAwAAAAAAAADmAAkABgAAAAAAAADnAAIABgAAAAAAAADnAAMABQAAAAAAAADnAAQABAAAAAAAAADnAAUAAwAAAAAAAADnAAYABgAAAAAAAADnAAcABQAAAAAAAADnAAgABAAAAAAAAADnAAkAAwAAAAAAAADoAAIAAwAAAAAAAADoAAMABgAAAAAAAADoAAQABQAAAAAAAADoAAUABAAAAAAAAADoAAYAAwAAAAAAAADoAAcABgAAAAAAAADoAAgABQAAAAAAAADoAAkABAAAAAAAAADpAAIABAAAAAAAAADpAAMAAwAAAAAAAADpAAQABgAAAAAAAADpAAUABQAAAAAAAADpAAYABAAAAAAAAADpAAcAAwAAAAAAAADpAAgABgAAAAAAAADpAAkABQAAAAAAAAA=")
+
+[node name="Paleta" type="TileMapLayer" parent="Terreno" ]
+position = Vector2(-16, -16)
+tile_set = ExtResource("palette")
+
+[node name="PaletaOrganica" type="TileMapLayer" parent="Organicos" ]
+position = Vector2(-16, -16)
+tile_set = ExtResource("palette")
+
+[node name="SombraMineral" type="Polygon2D" parent="FundoMineral" ]
+z_index = 1
+polygon = PackedVector2Array(-256, 24, 29824, 24, 29824, 480, -256, 480)
+vertex_colors = PackedColorArray(0.03,0.07,0.08,0, 0.03,0.07,0.08,0, 0.03,0.07,0.08,0.98, 0.03,0.07,0.08,0.98)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(320, 0)
+z_index = 3
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target", "target_health")]
+position = Vector2(640, -120)
+process_physics_priority = 10
+zoom = Vector2(0.375, 0.375)
+process_callback = 0
+script = ExtResource("camera")
+target = NodePath("../Player")
+target_health = NodePath("../Player/Health")
+dead_zone_half_size = Vector2(180, 110)
+level_bounds = Rect2(-256, -1200, 30080, 2100)
+
+[node name="HUD" parent="." node_paths=PackedStringArray("health", "stamina") instance=ExtResource("hud")]
+health = NodePath("../Player/Health")
+stamina = NodePath("../Player/Stamina")
+
+[node name="Interface" type="CanvasLayer" parent="." ]
+layer = 9
+
+[node name="Ajuda" type="Label" parent="Interface" ]
+position = Vector2(12, 330)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 12
+text = "1–9   setores       + / −   zoom       H   legendas       F3   colisões"
+
+[node name="FamiliaI_Provisoria" parent="." instance=ExtResource("gallery")]
+position = Vector2(640, -2200)

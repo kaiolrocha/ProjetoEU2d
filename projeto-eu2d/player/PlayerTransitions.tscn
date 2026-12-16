@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player/Player.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://sprites/player/transitions/locomotion.tres" id="frames"]
+[ext_resource type="Script" path="res://player/locomotion_transitions.gd" id="script"]
+
+[node name="Player" instance=ExtResource("base")]
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(0, 0)
+scale = Vector2(0.515, 0.515)
+offset = Vector2(0, -192)
+animation = &"idle"
+
+[node name="LocomotionTransitions" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 2
+scale = Vector2(0.515, 0.515)
+offset = Vector2(0, -192)
+sprite_frames = ExtResource("frames")
+animation = &"walk_start"
+script = ExtResource("script")

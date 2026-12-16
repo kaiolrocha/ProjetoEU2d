@@ -237,6 +237,24 @@ func _plan_rise(step: Step, face: Dictionary, ground_y: float, feet_offset: floa
 	step.add_point(Vector2(finish_x, top_y - _body.safe_margin), horizontal, vertical)
 	return true
 
+## Só estende o snap quando há uma rampa de teste contínua sob o próximo
+## passo. Um degrau, vão ou plataforma comum conserva o alcance original.
+func slope_snap(motion_x: float) -> float:
+	var normal := _body.get_floor_normal()
+	if is_zero_approx(motion_x):
+		return _body.floor_snap_length
+	var reach := absf(motion_x) + 1.0
+	var feet := _body.global_position + Vector2(motion_x, 0)
+	var next := _cast(feet + Vector2.UP, feet + Vector2.DOWN * (reach + 8.0))
+	if not next.is_empty():
+		if next.collider.is_in_group(&"elyndor_slope"):
+			return reach
+		# Ao sair do declive o centro da cápsula já passou da junta, mas
+		# o contato ainda fica no módulo anterior, até um raio atrás.
+		if normal.x * motion_x > 0.001 and next.collider.is_in_group(&"elyndor_surface"):
+			return reach
+	return _body.floor_snap_length
+
 func _plan_descent(step: Step, feet_offset: float, radius: float, gap: float, speed: float) -> bool:
 	var origin := step.points[0]
 	var ground := step.source
@@ -253,7 +271,7 @@ func _plan_descent(step: Step, feet_offset: float, radius: float, gap: float, sp
 			near = sample
 	var lip := ground.x + direction * far
 	# A slope that continues below the ray is ordinary walking terrain.
-	var first := _support_at(lip + direction * gap * 2.0, ground.y, config.high_step_down_limit + gap)
+	var first := _support_at(lip + direction * gap * 2.0, ground.y, config.high_step_down_limit + gap, true)
 	if not first.is_empty() and first.normal.y > -0.999:
 		return false
 	step.height = INF if first.is_empty() else first.position.y - ground.y
@@ -336,9 +354,11 @@ func _at_level(x: float, y: float) -> Dictionary:
 		return {}
 	return hit
 
-func _support_at(x: float, y: float, below: float) -> Dictionary:
+func _support_at(x: float, y: float, below: float, check_slope := false) -> Dictionary:
 	var hit := _cast(Vector2(x, y - config.clearance), Vector2(x, y + below + HEIGHT_EPSILON))
-	if hit.is_empty() or hit.normal.y > -FLAT_NORMAL or not _is_terrain(hit):
+	if hit.is_empty() or not _is_terrain(hit):
+		return {}
+	if hit.normal.y > -FLAT_NORMAL and not (check_slope and hit.collider.is_in_group(&"elyndor_slope")):
 		return {}
 	return hit
 

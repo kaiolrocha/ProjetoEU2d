@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bw6lijdkplvxi"]
+
+[ext_resource type="PackedScene" uid="uid://bss1lh86xwxj4" path="res://enemies/tree_enemy.tscn" id="3_6h3jk"]
+[ext_resource type="PackedScene" uid="uid://cjlfn4mho81xx" path="res://enemies/root_centipede.tscn" id="4_mxcib"]
+[ext_resource type="PackedScene" path="res://enemies/bark_stalker.tscn" id="5_ryehq"]
+[ext_resource type="PackedScene" path="res://tests/elyndor_terrain_lab_v01/elyndor_terrain_lab_v01.tscn" id="base"]
+[ext_resource type="Script" uid="uid://deljl2l21u6mq" path="res://tests/elyndor_terrain_lab_v02/lab.gd" id="lab"]
+
+[node name="TerrainLabV02" unique_id=165090848 instance=ExtResource("base")]
+script = ExtResource("lab")
+
+[node name="Info" parent="Interface/Panel" index="0"]
+layout_mode = 2
+
+[node name="TreeEnemy" parent="." index="7" unique_id=1857510709 instance=ExtResource("3_6h3jk")]
+position = Vector2(1240, -5)
+
+[node name="RootCentipede" parent="." index="8" unique_id=1914663059 instance=ExtResource("4_mxcib")]
+position = Vector2(465, 2)
+
+[node name="BarkStalker" parent="." index="9" unique_id=1401327182 instance=ExtResource("5_ryehq")]
+position = Vector2(131, -12)

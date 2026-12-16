@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/v03/D004.png" id="art"]
+
+[node name="D004" type="StaticBody2D" groups=["elyndor_slope"]]
+texture_filter = 2
+
+[node name="Arte" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("art")
+centered = false
+
+[node name="Colisao1" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 32, 64, 0, 64, 64, 0, 64)

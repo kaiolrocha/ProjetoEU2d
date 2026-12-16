@@ -287,7 +287,11 @@ func _physics_process(delta: float) -> void:
 			traversal.begin(step)
 			_step_traversal(delta, direction)
 			return
+	var regular_snap := floor_snap_length
+	if grounded_before and not jumping and get_tree().has_group(&"elyndor_slope"):
+		floor_snap_length = traversal.slope_snap(velocity.x * delta)
 	move_and_slide()
+	floor_snap_length = regular_snap
 
 	# The existing run animation can persist briefly while braking for the next foot contact.
 	var running := (grounded_before and is_on_floor() and not preparing_jump and not recovering

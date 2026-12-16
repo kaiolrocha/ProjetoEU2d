@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/elyndor_terrain_lab_v01/lab.gd" id="lab"]
+[ext_resource type="PackedScene" path="res://player/Player.tscn" id="player"]
+[ext_resource type="Script" path="res://display/follow_camera.gd" id="camera"]
+
+[node name="TerrainLab" type="Node2D"]
+script = ExtResource("lab")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Base" type="ColorRect" parent="Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.18, 0.29, 0.30, 1)
+mouse_filter = 2
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Geometry" type="StaticBody2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(960, 0)
+z_index = 3
+
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("target", "target_health")]
+process_physics_priority = 10
+zoom = Vector2(0.225, 0.225)
+process_callback = 0
+script = ExtResource("camera")
+target = NodePath("../Player")
+target_health = NodePath("../Player/Health")
+dead_zone_half_size = Vector2(240, 160)
+level_bounds = Rect2(0, -640, 4096, 960)
+
+[node name="Guides" type="Node2D" parent="."]
+z_index = 4
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Panel" type="PanelContainer" parent="Interface"]
+offset_left = 8.0
+offset_top = 6.0
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Interface/Panel"]
+theme_override_font_sizes/font_size = 12

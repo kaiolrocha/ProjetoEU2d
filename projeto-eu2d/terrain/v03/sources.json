@@ -1,0 +1,1552 @@
+{
+  "D001": {
+    "source": "elyndor_family_d_sheet01_v02.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        128,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D002": {
+    "source": "elyndor_family_d_sheet01_v02.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        128,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D003": {
+    "source": "elyndor_family_d_sheet01_v02.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        128,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D015": {
+    "source": "elyndor_family_d_sheet_02_v01.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D016": {
+    "source": "elyndor_family_d_sheet_02_v01.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D017": {
+    "source": "elyndor_family_d_sheet_02_v01.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D004": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D005": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D006": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D018": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D019": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D020": {
+    "source": "elyndor_family_d_sheet_03_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D007": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D008": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D009": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D021": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D022": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D023": {
+    "source": "elyndor_family_d_sheet_04_v01.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D010": {
+    "source": "elyndor_family_d_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D011": {
+    "source": "elyndor_family_d_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D024": {
+    "source": "elyndor_family_d_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        96,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D025": {
+    "source": "elyndor_family_d_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D013": {
+    "source": "elyndor_family_d_sheet_06_v01.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D014": {
+    "source": "elyndor_family_d_sheet_06_v01.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        128,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D012": {
+    "source": "elyndor_family_d_sheet_07_v01.png",
+    "size": [
+      192,
+      96
+    ],
+    "profile": [
+      [
+        0,
+        64
+      ],
+      [
+        128,
+        32
+      ],
+      [
+        192,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "D026": {
+    "source": "elyndor_family_d_sheet_07_v01.png",
+    "size": [
+      192,
+      96
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        192,
+        64
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E001": {
+    "source": "elyndor_family_e_sheet_01_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E003": {
+    "source": "elyndor_family_e_sheet_01_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E014": {
+    "source": "elyndor_family_e_sheet_01_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E016": {
+    "source": "elyndor_family_e_sheet_01_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E002": {
+    "source": "elyndor_family_e_sheet_02_v01.png",
+    "size": [
+      32,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E004": {
+    "source": "elyndor_family_e_sheet_02_v01.png",
+    "size": [
+      32,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E015": {
+    "source": "elyndor_family_e_sheet_02_v01.png",
+    "size": [
+      32,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E017": {
+    "source": "elyndor_family_e_sheet_02_v01.png",
+    "size": [
+      32,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E005": {
+    "source": "elyndor_family_e_sheet_03_v01.png",
+    "size": [
+      96,
+      36
+    ],
+    "profile": [
+      [
+        0,
+        4
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E006": {
+    "source": "elyndor_family_e_sheet_03_v01.png",
+    "size": [
+      96,
+      44
+    ],
+    "profile": [
+      [
+        0,
+        12
+      ],
+      [
+        32,
+        12
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E018": {
+    "source": "elyndor_family_e_sheet_03_v01.png",
+    "size": [
+      96,
+      36
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        4
+      ],
+      [
+        96,
+        4
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E019": {
+    "source": "elyndor_family_e_sheet_03_v01.png",
+    "size": [
+      96,
+      44
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        12
+      ],
+      [
+        96,
+        12
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E007": {
+    "source": "elyndor_family_e_sheet_04_v01.png",
+    "size": [
+      96,
+      48
+    ],
+    "profile": [
+      [
+        0,
+        16
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E008": {
+    "source": "elyndor_family_e_sheet_04_v01.png",
+    "size": [
+      96,
+      56
+    ],
+    "profile": [
+      [
+        0,
+        24
+      ],
+      [
+        32,
+        24
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E020": {
+    "source": "elyndor_family_e_sheet_04_v01.png",
+    "size": [
+      96,
+      48
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        96,
+        16
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E021": {
+    "source": "elyndor_family_e_sheet_04_v01.png",
+    "size": [
+      96,
+      56
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        24
+      ],
+      [
+        96,
+        24
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E009": {
+    "source": "elyndor_family_e_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E010": {
+    "source": "elyndor_family_e_sheet_05_v01.png",
+    "size": [
+      96,
+      74
+    ],
+    "profile": [
+      [
+        0,
+        42
+      ],
+      [
+        32,
+        42
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E022": {
+    "source": "elyndor_family_e_sheet_05_v01.png",
+    "size": [
+      96,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        96,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E023": {
+    "source": "elyndor_family_e_sheet_05_v01.png",
+    "size": [
+      96,
+      74
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        42
+      ],
+      [
+        96,
+        42
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E011": {
+    "source": "elyndor_family_e_sheet_06_v01.png",
+    "size": [
+      96,
+      88
+    ],
+    "profile": [
+      [
+        0,
+        56
+      ],
+      [
+        32,
+        56
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E012": {
+    "source": "elyndor_family_e_sheet_06_v01.png",
+    "size": [
+      96,
+      97
+    ],
+    "profile": [
+      [
+        0,
+        65
+      ],
+      [
+        32,
+        65
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E024": {
+    "source": "elyndor_family_e_sheet_06_v01.png",
+    "size": [
+      96,
+      88
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        56
+      ],
+      [
+        96,
+        56
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E025": {
+    "source": "elyndor_family_e_sheet_06_v01.png",
+    "size": [
+      96,
+      97
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        65
+      ],
+      [
+        96,
+        65
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E013": {
+    "source": "elyndor_family_e_sheet_07_v01.png",
+    "size": [
+      96,
+      128
+    ],
+    "profile": [
+      [
+        0,
+        96
+      ],
+      [
+        32,
+        96
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        96,
+        0
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E026": {
+    "source": "elyndor_family_e_sheet_07_v01.png",
+    "size": [
+      96,
+      128
+    ],
+    "profile": [
+      [
+        0,
+        0
+      ],
+      [
+        64,
+        0
+      ],
+      [
+        64,
+        96
+      ],
+      [
+        96,
+        96
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E027": {
+    "source": "elyndor_family_e_sheet_08_v01.png",
+    "size": [
+      10,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "E028": {
+    "source": "elyndor_family_e_sheet_08_v01.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F001": {
+    "source": "F001.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F002": {
+    "source": "F001.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F003": {
+    "source": "F001.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F004": {
+    "source": "F001.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F005": {
+    "source": "F002.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F006": {
+    "source": "F002.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F007": {
+    "source": "F002.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F008": {
+    "source": "F003.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F009": {
+    "source": "F003.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F010": {
+    "source": "F003.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F011": {
+    "source": "F003.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F012": {
+    "source": "F004.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F013": {
+    "source": "F004.png",
+    "size": [
+      128,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "F014": {
+    "source": "F004.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G001": {
+    "source": "G-S01 — G001 e G004 — Tetos Inclinados.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        64
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G004": {
+    "source": "G-S01 — G001 e G004 — Tetos Inclinados.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        128,
+        64
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G002": {
+    "source": "G-S02 — G002 e G005 — Tetos inclinados.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        64
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G005": {
+    "source": "G-S02 — G002 e G005 — Tetos inclinados.png",
+    "size": [
+      64,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G003": {
+    "source": "G-S03 — G003 e G006 — Tetos inclinados.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        64
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G006": {
+    "source": "G-S03 — G003 e G006 — Tetos inclinados.png",
+    "size": [
+      32,
+      64
+    ],
+    "profile": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        64
+      ]
+    ],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G007": {
+    "source": "G-S04 — G007 e G008 — Teto contínuo e saliência rochosa.png",
+    "size": [
+      128,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G008": {
+    "source": "G-S04 — G007 e G008 — Teto contínuo e saliência rochosa.png",
+    "size": [
+      128,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G009": {
+    "source": "G-S05 — G009 e G010 — Entrada e saída de caverna.png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G010": {
+    "source": "G-S05 — G009 e G010 — Entrada e saída de caverna.png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G011": {
+    "source": "G-S06 — G011 e G012 — Galeria baixa e reentrância..png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G012": {
+    "source": "G-S06 — G011 e G012 — Galeria baixa e reentrância..png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G013": {
+    "source": "G-S07 — G013 e G014 — Cavidade natural e formação suspensa.png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "G014": {
+    "source": "G-S07 — G013 e G014 — Cavidade natural e formação suspensa.png",
+    "size": [
+      256,
+      128
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H001": {
+    "source": "elyndor_family_h_sheet_01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H002": {
+    "source": "elyndor_family_h_sheet_01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H004": {
+    "source": "elyndor_family_h_sheet_01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H003": {
+    "source": "elyndor_family_h_sheet_02_v01.png",
+    "size": [
+      256,
+      64
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H005": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H006": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H007": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H008": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H009": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "H010": {
+    "source": "elyndor_family_h_sheet_03_v01.png",
+    "size": [
+      64,
+      32
+    ],
+    "profile": [],
+    "status": "Gerada em sheet · não homologada"
+  },
+  "I001": {
+    "source": "I-S01  I001  Rochedo  256×128 u.png",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I008": {
+    "source": "I-S02  I008  Monumento geológico v02  256×128 u.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I012": {
+    "source": "I-S03  I012  Concreção de caverna  256×128 u.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I002": {
+    "source": "I-S04  I002  Afloramento  256×128 u cada.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I007": {
+    "source": "I-S04  I007   Massa subterrânea  256×128 u cada.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I010": {
+    "source": "I-S05  I010  Margem fluvial  256×128 u cada.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I011": {
+    "source": "I-S05  I011  Solo úmido  256×128 u cada.jpeg",
+    "size": [
+      256,
+      128
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I003": {
+    "source": "I-S06  I003  Penhasco  384×256 u.jpeg",
+    "size": [
+      384,
+      256
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I004": {
+    "source": "I-S07  I004  Grande cavidade  384×256 u.jpeg",
+    "size": [
+      384,
+      256
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I005": {
+    "source": "I-S08  I005  Massa irregular  384×256 u.jpeg",
+    "size": [
+      384,
+      256
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I006": {
+    "source": "I-S09  I006  Arco natural  384×256 u.jpeg",
+    "size": [
+      384,
+      256
+    ],
+    "status": "Provisória · sem revisão visual"
+  },
+  "I009": {
+    "source": "I-S10  I009  Talude erodido  384×256 u.jpeg",
+    "size": [
+      384,
+      256
+    ],
+    "status": "Provisória · sem revisão visual"
+  }
+}

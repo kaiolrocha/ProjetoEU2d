@@ -1,0 +1,288 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/crouch_turn.png" id="crouch_turn"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/crouch_walk_start.png" id="crouch_walk_start"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/crouch_walk_stop.png" id="crouch_walk_stop"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/idle_turn.png" id="idle_turn"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/run_to_walk.png" id="run_to_walk"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/run_turn.png" id="run_turn"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/walk_start.png" id="walk_start"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/walk_stop.png" id="walk_stop"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/walk_to_run.png" id="walk_to_run"]
+[ext_resource type="Texture2D" path="res://sprites/player/transitions/walk_turn.png" id="walk_turn"]
+
+[sub_resource type="AtlasTexture" id="crouch_turn_0"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_turn_1"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_turn_2"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_turn_3"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_turn_4"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_turn_5"]
+atlas = ExtResource("crouch_turn")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_0"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_1"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_2"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_3"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_4"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_start_5"]
+atlas = ExtResource("crouch_walk_start")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_0"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_1"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_2"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_3"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_4"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="crouch_walk_stop_5"]
+atlas = ExtResource("crouch_walk_stop")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_0"]
+atlas = ExtResource("idle_turn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_1"]
+atlas = ExtResource("idle_turn")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_2"]
+atlas = ExtResource("idle_turn")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_3"]
+atlas = ExtResource("idle_turn")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_4"]
+atlas = ExtResource("idle_turn")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_5"]
+atlas = ExtResource("idle_turn")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_6"]
+atlas = ExtResource("idle_turn")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="idle_turn_7"]
+atlas = ExtResource("idle_turn")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_0"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_1"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_2"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_3"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_4"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_to_walk_5"]
+atlas = ExtResource("run_to_walk")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_0"]
+atlas = ExtResource("run_turn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_1"]
+atlas = ExtResource("run_turn")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_2"]
+atlas = ExtResource("run_turn")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_3"]
+atlas = ExtResource("run_turn")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_4"]
+atlas = ExtResource("run_turn")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_5"]
+atlas = ExtResource("run_turn")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_6"]
+atlas = ExtResource("run_turn")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="run_turn_7"]
+atlas = ExtResource("run_turn")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_0"]
+atlas = ExtResource("walk_start")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_1"]
+atlas = ExtResource("walk_start")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_2"]
+atlas = ExtResource("walk_start")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_3"]
+atlas = ExtResource("walk_start")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_4"]
+atlas = ExtResource("walk_start")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_start_5"]
+atlas = ExtResource("walk_start")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_0"]
+atlas = ExtResource("walk_stop")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_1"]
+atlas = ExtResource("walk_stop")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_2"]
+atlas = ExtResource("walk_stop")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_3"]
+atlas = ExtResource("walk_stop")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_4"]
+atlas = ExtResource("walk_stop")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_stop_5"]
+atlas = ExtResource("walk_stop")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_0"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_1"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_2"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_3"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_4"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_to_run_5"]
+atlas = ExtResource("walk_to_run")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_0"]
+atlas = ExtResource("walk_turn")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_1"]
+atlas = ExtResource("walk_turn")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_2"]
+atlas = ExtResource("walk_turn")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_3"]
+atlas = ExtResource("walk_turn")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_4"]
+atlas = ExtResource("walk_turn")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_5"]
+atlas = ExtResource("walk_turn")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_6"]
+atlas = ExtResource("walk_turn")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="walk_turn_7"]
+atlas = ExtResource("walk_turn")
+region = Rect2(1536, 512, 512, 512)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("crouch_turn_0")}, {"duration": 1.0, "texture": SubResource("crouch_turn_1")}, {"duration": 1.0, "texture": SubResource("crouch_turn_2")}, {"duration": 1.0, "texture": SubResource("crouch_turn_3")}, {"duration": 1.0, "texture": SubResource("crouch_turn_4")}, {"duration": 1.0, "texture": SubResource("crouch_turn_5")}], "loop": false, "name": &"crouch_turn", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("crouch_walk_start_0")}, {"duration": 1.0, "texture": SubResource("crouch_walk_start_1")}, {"duration": 1.0, "texture": SubResource("crouch_walk_start_2")}, {"duration": 1.0, "texture": SubResource("crouch_walk_start_3")}, {"duration": 1.0, "texture": SubResource("crouch_walk_start_4")}, {"duration": 1.0, "texture": SubResource("crouch_walk_start_5")}], "loop": false, "name": &"crouch_walk_start", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("crouch_walk_stop_0")}, {"duration": 1.0, "texture": SubResource("crouch_walk_stop_1")}, {"duration": 1.0, "texture": SubResource("crouch_walk_stop_2")}, {"duration": 1.0, "texture": SubResource("crouch_walk_stop_3")}, {"duration": 1.0, "texture": SubResource("crouch_walk_stop_4")}, {"duration": 1.0, "texture": SubResource("crouch_walk_stop_5")}], "loop": false, "name": &"crouch_walk_stop", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("idle_turn_0")}, {"duration": 1.0, "texture": SubResource("idle_turn_1")}, {"duration": 1.0, "texture": SubResource("idle_turn_2")}, {"duration": 1.0, "texture": SubResource("idle_turn_3")}, {"duration": 1.0, "texture": SubResource("idle_turn_4")}, {"duration": 1.0, "texture": SubResource("idle_turn_5")}, {"duration": 1.0, "texture": SubResource("idle_turn_6")}, {"duration": 1.0, "texture": SubResource("idle_turn_7")}], "loop": false, "name": &"idle_turn", "speed": 26.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run_to_walk_0")}, {"duration": 1.0, "texture": SubResource("run_to_walk_1")}, {"duration": 1.0, "texture": SubResource("run_to_walk_2")}, {"duration": 1.0, "texture": SubResource("run_to_walk_3")}, {"duration": 1.0, "texture": SubResource("run_to_walk_4")}, {"duration": 1.0, "texture": SubResource("run_to_walk_5")}], "loop": false, "name": &"run_to_walk", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run_turn_0")}, {"duration": 1.0, "texture": SubResource("run_turn_1")}, {"duration": 1.0, "texture": SubResource("run_turn_2")}, {"duration": 1.0, "texture": SubResource("run_turn_3")}, {"duration": 1.0, "texture": SubResource("run_turn_4")}, {"duration": 1.0, "texture": SubResource("run_turn_5")}, {"duration": 1.0, "texture": SubResource("run_turn_6")}, {"duration": 1.0, "texture": SubResource("run_turn_7")}], "loop": false, "name": &"run_turn", "speed": 32.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("walk_start_0")}, {"duration": 1.0, "texture": SubResource("walk_start_1")}, {"duration": 1.0, "texture": SubResource("walk_start_2")}, {"duration": 1.0, "texture": SubResource("walk_start_3")}, {"duration": 1.0, "texture": SubResource("walk_start_4")}, {"duration": 1.0, "texture": SubResource("walk_start_5")}], "loop": false, "name": &"walk_start", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("walk_stop_0")}, {"duration": 1.0, "texture": SubResource("walk_stop_1")}, {"duration": 1.0, "texture": SubResource("walk_stop_2")}, {"duration": 1.0, "texture": SubResource("walk_stop_3")}, {"duration": 1.0, "texture": SubResource("walk_stop_4")}, {"duration": 1.0, "texture": SubResource("walk_stop_5")}], "loop": false, "name": &"walk_stop", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("walk_to_run_0")}, {"duration": 1.0, "texture": SubResource("walk_to_run_1")}, {"duration": 1.0, "texture": SubResource("walk_to_run_2")}, {"duration": 1.0, "texture": SubResource("walk_to_run_3")}, {"duration": 1.0, "texture": SubResource("walk_to_run_4")}, {"duration": 1.0, "texture": SubResource("walk_to_run_5")}], "loop": false, "name": &"walk_to_run", "speed": 24.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("walk_turn_0")}, {"duration": 1.0, "texture": SubResource("walk_turn_1")}, {"duration": 1.0, "texture": SubResource("walk_turn_2")}, {"duration": 1.0, "texture": SubResource("walk_turn_3")}, {"duration": 1.0, "texture": SubResource("walk_turn_4")}, {"duration": 1.0, "texture": SubResource("walk_turn_5")}, {"duration": 1.0, "texture": SubResource("walk_turn_6")}, {"duration": 1.0, "texture": SubResource("walk_turn_7")}], "loop": false, "name": &"walk_turn", "speed": 28.0}]

@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I001.png" id="I001"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I002.png" id="I002"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I003.png" id="I003"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I004.png" id="I004"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I005.png" id="I005"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I006.png" id="I006"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I007.png" id="I007"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I008.png" id="I008"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I009.png" id="I009"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I010.png" id="I010"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I011.png" id="I011"]
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/I012.png" id="I012"]
+
+[node name="FamiliaI_Provisoria" type="Node2D" ]
+
+[node name="Aviso" type="Label" parent="." ]
+position = Vector2(0, -100)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "FAMÍLIA I    /    PROVISÓRIA    •    Sem revisão artística ou colisão"
+
+[node name="I001" type="Sprite2D" parent="." ]
+position = Vector2(192, 132)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I001")
+
+[node name="FichaI001" type="Label" parent="." ]
+position = Vector2(0, 260)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I001   •   estudo"
+
+[node name="I002" type="Sprite2D" parent="." ]
+position = Vector2(612, 132)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I002")
+
+[node name="FichaI002" type="Label" parent="." ]
+position = Vector2(420, 260)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I002   •   estudo"
+
+[node name="I003" type="Sprite2D" parent="." ]
+position = Vector2(1032, 132)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I003")
+
+[node name="FichaI003" type="Label" parent="." ]
+position = Vector2(840, 260)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I003   •   estudo"
+
+[node name="I004" type="Sprite2D" parent="." ]
+position = Vector2(1452, 132)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I004")
+
+[node name="FichaI004" type="Label" parent="." ]
+position = Vector2(1260, 260)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I004   •   estudo"
+
+[node name="I005" type="Sprite2D" parent="." ]
+position = Vector2(192, 462)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I005")
+
+[node name="FichaI005" type="Label" parent="." ]
+position = Vector2(0, 590)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I005   •   estudo"
+
+[node name="I006" type="Sprite2D" parent="." ]
+position = Vector2(612, 462)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I006")
+
+[node name="FichaI006" type="Label" parent="." ]
+position = Vector2(420, 590)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I006   •   estudo"
+
+[node name="I007" type="Sprite2D" parent="." ]
+position = Vector2(1032, 462)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I007")
+
+[node name="FichaI007" type="Label" parent="." ]
+position = Vector2(840, 590)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I007   •   estudo"
+
+[node name="I008" type="Sprite2D" parent="." ]
+position = Vector2(1452, 462)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I008")
+
+[node name="FichaI008" type="Label" parent="." ]
+position = Vector2(1260, 590)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I008  v02   •   estudo"
+
+[node name="I009" type="Sprite2D" parent="." ]
+position = Vector2(192, 792)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I009")
+
+[node name="FichaI009" type="Label" parent="." ]
+position = Vector2(0, 920)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I009   •   estudo"
+
+[node name="I010" type="Sprite2D" parent="." ]
+position = Vector2(612, 792)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I010")
+
+[node name="FichaI010" type="Label" parent="." ]
+position = Vector2(420, 920)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I010   •   estudo"
+
+[node name="I011" type="Sprite2D" parent="." ]
+position = Vector2(1032, 792)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I011")
+
+[node name="FichaI011" type="Label" parent="." ]
+position = Vector2(840, 920)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I011   •   estudo"
+
+[node name="I012" type="Sprite2D" parent="." ]
+position = Vector2(1452, 792)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("I012")
+
+[node name="FichaI012" type="Label" parent="." ]
+position = Vector2(1260, 920)
+z_index = 5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 21
+text = "I012   •   estudo"

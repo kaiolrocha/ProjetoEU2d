@@ -1,0 +1,37 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b003.png" id="1_x8rd6"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b004.png" id="2_epi4t"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b005.png" id="3_q6mdk"]
+[ext_resource type="Texture2D" path="res://terrain/abc/4/b006.png" id="4_w7j0s"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cfnxo"]
+resource_name = "B003"
+texture = ExtResource("1_x8rd6")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qgp6g"]
+resource_name = "B004"
+texture = ExtResource("2_epi4t")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lfa52"]
+resource_name = "B005"
+texture = ExtResource("3_q6mdk")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mq2xx"]
+resource_name = "B006"
+texture = ExtResource("4_w7j0s")
+texture_region_size = Vector2i(512, 512)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(512, 512)
+sources/3 = SubResource("TileSetAtlasSource_cfnxo")
+sources/4 = SubResource("TileSetAtlasSource_qgp6g")
+sources/5 = SubResource("TileSetAtlasSource_lfa52")
+sources/6 = SubResource("TileSetAtlasSource_mq2xx")

@@ -1,0 +1,285 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A001.tscn" id="1_m5vg2"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A002.tscn" id="2_6n3nv"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A003.tscn" id="3_f7kx0"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A004.tscn" id="4_r71j0"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A005.tscn" id="5_hfl0v"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A006.tscn" id="6_81hqp"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A007.tscn" id="7_p2kxk"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/A/A008.tscn" id="8_c3obg"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B001.tscn" id="9_vkjfd"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B008.tscn" id="10_qffo5"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B009.tscn" id="11_vj7hk"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B010.tscn" id="12_bn8j8"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B001T.tscn" id="13_n7e4j"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B002.tscn" id="14_5guth"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B002T.tscn" id="15_am5fx"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B003.tscn" id="16_cdmex"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B004.tscn" id="17_m75vv"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B005.tscn" id="18_54x1p"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B006.tscn" id="19_dbl6k"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/B/B007.tscn" id="20_uja3e"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C001.tscn" id="21_s4rlq"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C010.tscn" id="22_feiag"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C011.tscn" id="23_oxiff"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C012.tscn" id="24_0wehw"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C002.tscn" id="25_bodpc"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C003.tscn" id="26_l63ya"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C004.tscn" id="27_2xat5"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C005.tscn" id="28_robli"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C006.tscn" id="29_17spr"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C007.tscn" id="30_vrdyu"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C008.tscn" id="31_bwgvf"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/C/C009.tscn" id="32_nku3s"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D001.tscn" id="33_bt8vp"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D010.tscn" id="34_ch5lx"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D011.tscn" id="35_wp57n"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D012.tscn" id="36_ffx7n"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D013.tscn" id="37_cldao"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D014.tscn" id="38_uq2w8"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D015.tscn" id="39_y8sd1"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D016.tscn" id="40_8biwd"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D017.tscn" id="41_fltm2"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D018.tscn" id="42_2acpr"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D019.tscn" id="43_vpssr"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D002.tscn" id="44_ohi0v"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D020.tscn" id="45_72gd3"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D021.tscn" id="46_jixc0"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D022.tscn" id="47_3w5wy"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D023.tscn" id="48_kijdx"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D024.tscn" id="49_ser8d"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D025.tscn" id="50_patkc"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D026.tscn" id="51_twabt"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D003.tscn" id="52_73bt3"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D004.tscn" id="53_ko5g1"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D005.tscn" id="54_bmouk"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D006.tscn" id="55_t7vh6"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D007.tscn" id="56_ad6kd"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D008.tscn" id="57_rkyrd"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/D/D009.tscn" id="58_bugr7"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E001.tscn" id="59_2nf1e"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E010.tscn" id="60_ra5yg"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E011.tscn" id="61_obk20"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E012.tscn" id="62_is5wk"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E013.tscn" id="63_45d2t"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E014.tscn" id="64_kg77c"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E015.tscn" id="65_jfho2"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E016.tscn" id="66_80b3b"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E017.tscn" id="67_krtjm"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E018.tscn" id="68_hot2v"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E019.tscn" id="69_3fker"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E002.tscn" id="70_dlkrk"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E020.tscn" id="71_fgjbj"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E021.tscn" id="72_qly1l"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E022.tscn" id="73_0yfuh"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E023.tscn" id="74_n3ija"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E024.tscn" id="75_pseba"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E025.tscn" id="76_pwcgs"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E026.tscn" id="77_n3a6i"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E027.tscn" id="78_hoa81"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E028.tscn" id="79_h6fr8"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E003.tscn" id="80_qywm2"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E004.tscn" id="81_j2b8x"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E005.tscn" id="82_ne4ub"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E006.tscn" id="83_icjiq"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E007.tscn" id="84_w2poe"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E008.tscn" id="85_1ftw5"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/E/E009.tscn" id="86_ofkyq"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F001.tscn" id="87_17hkl"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F010.tscn" id="88_qxxv7"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F011.tscn" id="89_2kuwp"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F012.tscn" id="90_afqh5"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F013.tscn" id="91_iilsh"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F014.tscn" id="92_t4uck"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F002.tscn" id="93_qq5gm"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F003.tscn" id="94_pbg3i"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F004.tscn" id="95_ge162"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F005.tscn" id="96_unlsj"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F006.tscn" id="97_m5v1a"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F007.tscn" id="98_ffr5k"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F008.tscn" id="99_kxm4s"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/F/F009.tscn" id="100_twxo1"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G001.tscn" id="101_rjeip"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G010.tscn" id="102_4arxf"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G011.tscn" id="103_4tgfc"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G012.tscn" id="104_myqmu"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G013.tscn" id="105_x75w2"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G014.tscn" id="106_ec40r"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G002.tscn" id="107_1hj4h"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G003.tscn" id="108_c3ijr"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G004.tscn" id="109_1fq43"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G005.tscn" id="110_kpxoe"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G006.tscn" id="111_i211e"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G007.tscn" id="112_ifd5h"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G008.tscn" id="113_1ffg0"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/G/G009.tscn" id="114_qtypw"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H001.tscn" id="115_ucycp"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H010.tscn" id="116_av07o"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H002.tscn" id="117_0d3u6"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H003.tscn" id="118_816ro"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H004.tscn" id="119_xxamc"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H005.tscn" id="120_try51"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H006.tscn" id="121_pdtl0"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H007.tscn" id="122_qtvsc"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H008.tscn" id="123_wppqm"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/H/H009.tscn" id="124_w45gx"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_6mfvu"]
+resource_name = "A"
+scenes/1/scene = ExtResource("1_m5vg2")
+scenes/2/scene = ExtResource("2_6n3nv")
+scenes/3/scene = ExtResource("3_f7kx0")
+scenes/4/scene = ExtResource("4_r71j0")
+scenes/5/scene = ExtResource("5_hfl0v")
+scenes/6/scene = ExtResource("6_81hqp")
+scenes/7/scene = ExtResource("7_p2kxk")
+scenes/8/scene = ExtResource("8_c3obg")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_1ltot"]
+resource_name = "B"
+scenes/1/scene = ExtResource("9_vkjfd")
+scenes/2/scene = ExtResource("13_n7e4j")
+scenes/3/scene = ExtResource("14_5guth")
+scenes/4/scene = ExtResource("15_am5fx")
+scenes/5/scene = ExtResource("16_cdmex")
+scenes/6/scene = ExtResource("17_m75vv")
+scenes/7/scene = ExtResource("18_54x1p")
+scenes/8/scene = ExtResource("19_dbl6k")
+scenes/9/scene = ExtResource("20_uja3e")
+scenes/10/scene = ExtResource("10_qffo5")
+scenes/11/scene = ExtResource("11_vj7hk")
+scenes/12/scene = ExtResource("12_bn8j8")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_j264p"]
+resource_name = "C"
+scenes/1/scene = ExtResource("21_s4rlq")
+scenes/2/scene = ExtResource("25_bodpc")
+scenes/3/scene = ExtResource("26_l63ya")
+scenes/4/scene = ExtResource("27_2xat5")
+scenes/5/scene = ExtResource("28_robli")
+scenes/6/scene = ExtResource("29_17spr")
+scenes/7/scene = ExtResource("30_vrdyu")
+scenes/8/scene = ExtResource("31_bwgvf")
+scenes/9/scene = ExtResource("32_nku3s")
+scenes/10/scene = ExtResource("22_feiag")
+scenes/11/scene = ExtResource("23_oxiff")
+scenes/12/scene = ExtResource("24_0wehw")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_bbegy"]
+resource_name = "D"
+scenes/1/scene = ExtResource("33_bt8vp")
+scenes/2/scene = ExtResource("44_ohi0v")
+scenes/3/scene = ExtResource("52_73bt3")
+scenes/4/scene = ExtResource("53_ko5g1")
+scenes/5/scene = ExtResource("54_bmouk")
+scenes/6/scene = ExtResource("55_t7vh6")
+scenes/7/scene = ExtResource("56_ad6kd")
+scenes/8/scene = ExtResource("57_rkyrd")
+scenes/9/scene = ExtResource("58_bugr7")
+scenes/10/scene = ExtResource("34_ch5lx")
+scenes/11/scene = ExtResource("35_wp57n")
+scenes/12/scene = ExtResource("36_ffx7n")
+scenes/13/scene = ExtResource("37_cldao")
+scenes/14/scene = ExtResource("38_uq2w8")
+scenes/15/scene = ExtResource("39_y8sd1")
+scenes/16/scene = ExtResource("40_8biwd")
+scenes/17/scene = ExtResource("41_fltm2")
+scenes/18/scene = ExtResource("42_2acpr")
+scenes/19/scene = ExtResource("43_vpssr")
+scenes/20/scene = ExtResource("45_72gd3")
+scenes/21/scene = ExtResource("46_jixc0")
+scenes/22/scene = ExtResource("47_3w5wy")
+scenes/23/scene = ExtResource("48_kijdx")
+scenes/24/scene = ExtResource("49_ser8d")
+scenes/25/scene = ExtResource("50_patkc")
+scenes/26/scene = ExtResource("51_twabt")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2n6fg"]
+resource_name = "E"
+scenes/1/scene = ExtResource("59_2nf1e")
+scenes/2/scene = ExtResource("70_dlkrk")
+scenes/3/scene = ExtResource("80_qywm2")
+scenes/4/scene = ExtResource("81_j2b8x")
+scenes/5/scene = ExtResource("82_ne4ub")
+scenes/6/scene = ExtResource("83_icjiq")
+scenes/7/scene = ExtResource("84_w2poe")
+scenes/8/scene = ExtResource("85_1ftw5")
+scenes/9/scene = ExtResource("86_ofkyq")
+scenes/10/scene = ExtResource("60_ra5yg")
+scenes/11/scene = ExtResource("61_obk20")
+scenes/12/scene = ExtResource("62_is5wk")
+scenes/13/scene = ExtResource("63_45d2t")
+scenes/14/scene = ExtResource("64_kg77c")
+scenes/15/scene = ExtResource("65_jfho2")
+scenes/16/scene = ExtResource("66_80b3b")
+scenes/17/scene = ExtResource("67_krtjm")
+scenes/18/scene = ExtResource("68_hot2v")
+scenes/19/scene = ExtResource("69_3fker")
+scenes/20/scene = ExtResource("71_fgjbj")
+scenes/21/scene = ExtResource("72_qly1l")
+scenes/22/scene = ExtResource("73_0yfuh")
+scenes/23/scene = ExtResource("74_n3ija")
+scenes/24/scene = ExtResource("75_pseba")
+scenes/25/scene = ExtResource("76_pwcgs")
+scenes/26/scene = ExtResource("77_n3a6i")
+scenes/27/scene = ExtResource("78_hoa81")
+scenes/28/scene = ExtResource("79_h6fr8")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_lyqc2"]
+resource_name = "F"
+scenes/1/scene = ExtResource("87_17hkl")
+scenes/2/scene = ExtResource("93_qq5gm")
+scenes/3/scene = ExtResource("94_pbg3i")
+scenes/4/scene = ExtResource("95_ge162")
+scenes/5/scene = ExtResource("96_unlsj")
+scenes/6/scene = ExtResource("97_m5v1a")
+scenes/7/scene = ExtResource("98_ffr5k")
+scenes/8/scene = ExtResource("99_kxm4s")
+scenes/9/scene = ExtResource("100_twxo1")
+scenes/10/scene = ExtResource("88_qxxv7")
+scenes/11/scene = ExtResource("89_2kuwp")
+scenes/12/scene = ExtResource("90_afqh5")
+scenes/13/scene = ExtResource("91_iilsh")
+scenes/14/scene = ExtResource("92_t4uck")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_fx3yd"]
+resource_name = "G"
+scenes/1/scene = ExtResource("101_rjeip")
+scenes/2/scene = ExtResource("107_1hj4h")
+scenes/3/scene = ExtResource("108_c3ijr")
+scenes/4/scene = ExtResource("109_1fq43")
+scenes/5/scene = ExtResource("110_kpxoe")
+scenes/6/scene = ExtResource("111_i211e")
+scenes/7/scene = ExtResource("112_ifd5h")
+scenes/8/scene = ExtResource("113_1ffg0")
+scenes/9/scene = ExtResource("114_qtypw")
+scenes/10/scene = ExtResource("102_4arxf")
+scenes/11/scene = ExtResource("103_4tgfc")
+scenes/12/scene = ExtResource("104_myqmu")
+scenes/13/scene = ExtResource("105_x75w2")
+scenes/14/scene = ExtResource("106_ec40r")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_we2t7"]
+resource_name = "H"
+scenes/1/scene = ExtResource("115_ucycp")
+scenes/2/scene = ExtResource("117_0d3u6")
+scenes/3/scene = ExtResource("118_816ro")
+scenes/4/scene = ExtResource("119_xxamc")
+scenes/5/scene = ExtResource("120_try51")
+scenes/6/scene = ExtResource("121_pdtl0")
+scenes/7/scene = ExtResource("122_qtvsc")
+scenes/8/scene = ExtResource("123_wppqm")
+scenes/9/scene = ExtResource("124_w45gx")
+scenes/10/scene = ExtResource("116_av07o")
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_6mfvu")
+sources/1 = SubResource("TileSetScenesCollectionSource_1ltot")
+sources/2 = SubResource("TileSetScenesCollectionSource_j264p")
+sources/3 = SubResource("TileSetScenesCollectionSource_bbegy")
+sources/4 = SubResource("TileSetScenesCollectionSource_2n6fg")
+sources/5 = SubResource("TileSetScenesCollectionSource_lyqc2")
+sources/6 = SubResource("TileSetScenesCollectionSource_fx3yd")
+sources/7 = SubResource("TileSetScenesCollectionSource_we2t7")

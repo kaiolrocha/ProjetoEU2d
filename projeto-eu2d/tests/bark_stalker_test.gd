@@ -223,15 +223,19 @@ func _test_existing_level() -> void:
 	_check(_stage.has_node("BarkStalker") and _stage.has_node("TrainingDummy01") and _stage.has_node("TrainingDummy04"),
 		"test scene includes the new encounter and three dummies")
 	_check(_stage.has_node("Platform1") and _stage.has_node("SpikeTrap"), "test platforms and hazard remain present")
+	# TestLevel também é editável. Faça o ensaio de corrida do lado livre.
+	var trap := _stage.get_node("SpikeTrap") as Node2D
+	var movement := &"move_left" if trap.position.x > _player.position.x else &"move_right"
+	var start_x := _player.position.x
 	await _ticks(4)
-	Input.action_press(&"move_right")
+	Input.action_press(movement)
 	await _ticks(9)
-	_check(_player.position.x > 16.0 and _player.current_state == "walk", "existing walk works")
+	_check(absf(_player.position.x - start_x) > 16.0 and _player.current_state == "walk", "existing walk works")
 	Input.action_press(&"run")
 	_check(await _until(func() -> bool: return _player.current_state == "run"), "existing run works")
 	_check(await _until(func() -> bool: return _player.stamina.current_stamina < 100.0), "running consumes stamina")
 	Input.action_release(&"run")
-	Input.action_release(&"move_right")
+	Input.action_release(movement)
 	_player.position.x = -20.0
 	await _ticks(5)
 	Input.action_press(&"jump")
@@ -240,6 +244,7 @@ func _test_existing_level() -> void:
 	_check(await _until(func() -> bool: return _player.position.y < -60.0), "existing jump works")
 	_check(await _until(func() -> bool: return _player.is_on_floor()), "existing landing works")
 	_player.position.x = 1004.0
+	_player.sprite.flip_h = false
 	var tree := _stage.get_node("TreeEnemy")
 	tree.set_physics_process(false)
 	await _ticks(30)
@@ -248,7 +253,7 @@ func _test_existing_level() -> void:
 		"existing combo window opens")
 	_press(&"attack")
 	_check(await _until(func() -> bool: return dummy.health.current_hp == 75), "existing combo damages a dummy for 10 and 15 HP")
-	_player.position.x = -180.0
+	_player.position.x = trap.position.x
 	_check(await _until(func() -> bool: return _player.health.current_hp <= 75), "spike hazard still damages the player")
 	_check(await _until(func() -> bool: return _player.health.is_dead(), 320), "spike hazard still kills")
 	_check(await _until(func() -> bool: return _player.health.current_hp == 100, 340), "player respawns with restored HP")

@@ -1,0 +1,79 @@
+# Terrain Lab V3 · Floresta de Elyndor
+
+**16/12/2026 · Godot 4.7.2 · integração experimental para revisão**
+
+Abra [project.godot](projeto-eu2d/project.godot) e a [cena V3](projeto-eu2d/tests/elyndor_terrain_lab_v03/elyndor_terrain_lab_v03.tscn). No editor 2D, selecione Player e pressione F para enquadrar o início. Use F6 para jogar. A cena inicial do projeto permanece como estava.
+
+![Trilha das raízes em execução](terreno/lab_v03/trilha.jpg)
+
+A V3 conserva do [V2](projeto-eu2d/tests/elyndor_terrain_lab_v02/elyndor_terrain_lab_v02.tscn) a câmera de seguimento, o ajuste de zoom em jogo, as guias e os ensaios de locomoção, degraus e plataformas. A composição agora fica salva na cena. O zoom inicial local é 0,375 para leitura das juntas. O V2 continua disponível para comparar densidades, filtros e bordas. A entrega também guarda a versão anterior e sua base [V1](projeto-eu2d/tests/elyndor_terrain_lab_v01/elyndor_terrain_lab_v01.tscn), que só existiam no workspace.
+
+## Percurso
+
+Use os números da fileira superior para mudar de setor e definir o ponto de retorno da sessão. Termine a transposição atual antes de trocar. Use + e − para ajustar a aproximação de 0,225 a 0,65. H alterna as legendas e as guias do setor. F3 ativa os contornos físicos dos módulos, em verde-água para sólidos e dourado para plataformas unidirecionais.
+
+| Tecla | Início X em u | Ensaio |
+|---|---:|---|
+| 1 | 96 | Clareira, partida, parada, giros em pé e agachado, alternância de caminhada e corrida |
+| 2 | 1.632 | Rampas 1:4, 1:2, 1:1, base, topo, mudança de gradiente, crista e vale |
+| 3 | 6.880 | Degraus de 4, 12, 16, 24, 32, 42, 56 e 65 u nos dois sentidos |
+| 4 | 10.848 | Apoio de 10 u, subida de 96 u com direção e salto junto à face, queda na saída e lábio de estudo |
+| 5 | 12.960 | Saltar por baixo das raízes e pousar em cima. Comparar o bloqueio inferior das peças sólidas |
+| 6 | 16.160 | [Caverna e tetos](terreno/lab_v03/galeria.jpg), passagem agachada em G011, X 19.008–19.264 |
+| 7 | 19.872 | Trilha das raízes, ruína, ressaltos, vegetação e rota elevada opcional |
+| 8 | 23.520 | Corteceiro e Lacraia-das-Raízes |
+| 9 | 26.592 | Aranha de Musgo e Guardião Ancestral. Usar chutes nos adversários baixos |
+
+## Como construir no editor
+
+1. Para trabalhar livremente, salve uma cópia da cena. Expanda **Terreno**, **Plataformas**, **Tetos** ou **Organicos**. Clique na instância desejada na árvore. Mova com W, duplique com Ctrl+D ou remova com Delete. Arraste outros arquivos de [modules](projeto-eu2d/terrain/v03/modules) para a árvore. As peças levam arte e colisão juntas. O script da pista só controla atalhos e guias.
+2. Em **Terreno/Paleta** abra o painel TileMap e escolha uma das oito fontes A–H do [TileSet](projeto-eu2d/terrain/v03/modules.tres). As coleções usam cenas. Pinte a célula de origem e apague com o botão direito. A camada está deslocada em −16, −16 para o centro da célula coincidir com a grade de 32 u. O editor não reserva as células vizinhas cobertas por uma peça grande. Um piso A ocupa quatro colunas. Evite pintar sobre as instâncias já presentes.
+3. Use **Organicos/PaletaOrganica** para pintar H separadamente e **FundoMineral/Preenchimento** para os tiles B003–006 de 128 u. Conserve a escala 0,25 desta última camada. A faixa de preenchimento recortada sob cada cota fica em FundoMineral. Ao mover um trecho inteiro, selecione também as bases correspondentes. B e H são visuais.
+4. O pivô de A marca o apoio esquerdo, com 13 u de franja acima. D e E usam o canto superior esquerdo da caixa física. Uma D001 em (0, −32) liga (0, 0) a (128, −32). Uma E009 em (0, −32) eleva o piso 32 u em X 32. F marca o apoio superior. Para alturas fora da grade, use Transform no Inspetor. Em [sources.json](projeto-eu2d/terrain/v03/sources.json) constam fontes, caixas e perfis de D em diante.
+5. Para ajustar uma colisão em todas as ocorrências, abra a cena da peça e edite o CollisionPolygon2D. Para uma variante isolada, salve a peça com outro nome e instancie a cópia. Em uma instância da pista, a opção de filhos editáveis também permite inspecionar os polígonos. Confira a junta com F3 e teste nos dois sentidos. As raízes H não devem bloquear o jogador.
+6. Os marcadores P1–P9 em Ensaios são destinos dos atalhos. Mantenha espaço para a cápsula. Ao ampliar a pista além de 29.568 u, ajuste também os limites da Camera2D e o fundo.
+
+## Inventário e critérios
+
+| Família | Integração |
+|---|---|
+| A · 8 | Superfícies aprovadas do catálogo existente a 4 px/u, Linear. A001 com extensão dupla tem o mesmo SHA-256 da fonte aprovada. A005 JPEG encontrado entre os B foi descartado da seleção. |
+| B · 12 e C · 12 | Preenchimentos com as variantes Terra e paredes com compensação da face. Preservados os recursos ABC. |
+| D · 26 | Pranchas de ensaio, D-S01 v02. Perfil físico por segmento, incluindo as transições. A sondagem distingue inclinação de borda. O alcance de encaixe acompanha o avanço horizontal nas rampas marcadas e na saída para A. A fase principal continua inalterada. |
+| E · 28 | Quinas internas e externas, degraus, apoio estreito e lábio E028. E029 e E030 reutilizam B001 e B002. Os perfis de E-S04 e E-S05 foram medidos separadamente apesar da arte quase idêntica. |
+| F · 14 | Os arquivos F001 a F004 representam quatro pranchas. F001–007 permitem passagem por baixo. F008–014 são sólidos. Nenhum comando novo para descer através da plataforma. |
+| G · 14 | Tetos pelos guias, saliência, entrada, saída, galeria, reentrância, cavidade e formação suspensa. Corrigido o sentido de G-S01 no derivado. Contornos compostos aproximados por amostragem da silhueta. |
+| H · 10 | Raízes, musgo, seixos, rochas, fissura, terra e folhas sem colisão. Uma única versão de H-S01 na paleta. |
+| I · 12 | **Provisória, sem revisão artística.** [Galeria de referência](projeto-eu2d/tests/elyndor_terrain_lab_v03/familia_i_provisoria.tscn) acima da pista, em Y −2.200. I008 v02 como amostra. Fundos JPEG preservados. Sem colisão, sem uso na rota ou na paleta de produção. |
+
+O [importador offline](tools/import_elyndor_v3.py) requer as fontes locais, o atlas HTML v1.7, Python, Pillow, NumPy e OpenCV. Os derivados e as cenas são autônomos. Não execute o importador para editar o mapa. Ele refaz as texturas e os recursos de animação. Preserva os originais e não grava a composição da pista.
+
+## Animação e combate
+
+A [variante de teste](projeto-eu2d/player/PlayerTransitions.tscn) herda o Player existente. A [camada visual](projeto-eu2d/player/locomotion_transitions.gd) usa 66 quadros em dez atlas, canvas de 512 × 512, pivô (256, 448), escala 0,515. A base mantém os tempos de contato, stamina, caixas de dano e comandos. Aceleração e giro de corrida acompanham o tempo físico de partida. Saída do piso, transposição, salto, dano e ataque interrompem a camada.
+
+| Estado em teste | Quadros por sequência |
+|---|---:|
+| walk_start, walk_stop, walk_to_run, run_to_walk | 6 |
+| idle_turn, walk_turn, run_turn | 8 |
+| crouch_turn, crouch_walk_start, crouch_walk_stop | 6 |
+
+As dez folhas novas ainda precisam de avaliação visual em movimento, inclusive lateralidade, deslizamento das solas e ligação com a passada seguinte. Para ensaiar em outro mapa, instancie PlayerTransitions. O Player das fases anteriores conserva as animações aprovadas.
+
+As doze folhas de aterrissagem, recuperação e queda controlada continuam com estado **Folha local** no checklist. Mantidos land, a queda por gravidade, os passos existentes e a escalada assistida. Ledge Grab está pendente de implementação e só há uma pose local de suspensão. E028 serve para avaliar a geometria. Escalada livre, novas armas e conversão 3D permanecem fora da entrega.
+
+As 17 fontes da Aranha coincidiram com o manifesto por SHA-256. A Lacraia já possui os clipes de locomoção, giro, ataque, recuperação, dano e morte. As pranchas e poses-chave locais não justificam duplicar esses atlas. Reutilizadas as quatro cenas de inimigos existentes com IA e combate. O teste do Corteceiro agora lê a posição da armadilha editável em TestLevel e faz a corrida no lado livre.
+
+## Validação e limites
+
+- Importação limpa e abertura no editor da Godot 4.7.2. Antes de F6 foram encontrados 837 Sprite2D, 322 CollisionPolygon2D e oito fontes de cenas. Seleção, duplicação e deslocamento de D001 conferidos em uma cópia. Pintura e remoção por TileMapLayer testadas. As capturas desta página são de execução em OpenGL Compatibility.
+- [Teste da V3](projeto-eu2d/tests/elyndor_terrain_lab_v03/verify.gd) a 60 Hz, zero falhas. Dez transições, interrupção por salto e ataque, [rampas](terreno/lab_v03/rampas.jpg) de X 1.680 a 6.580 e volta em três modos, zero quadros sem apoio ou transposição indevida. Custo de corrida zerado somente no teste prolongado. Degraus nos dois sentidos, apoio estreito, subida de 96 u, pouso unilateral, impacto inferior sólido, galeria, trecho agachado, percurso natural e quatro vitórias com 60 HP restantes.
+- V1, V2, ABC, Auto Step-Up, combate do protagonista e Corteceiro passaram. Terrain Traversal passou em 1.382 verificações, Aranha em 276 e Lacraia em 180 de base e 107 de combate.
+- Restam revisão visual das juntas, densidade e repetição mineral, encaixes das quinas e raízes, folgas nos tetos compostos e leitura das solas a 45°. A validação cobre a montagem testada. Outras combinações de módulos, patrulha em declives, balanceamento e aprovação final de arte continuam abertos.
+
+Para repetir na raiz, com o executável console da Godot em `$godot` no PowerShell, execute
+
+```powershell
+& $godot --headless --path projeto-eu2d --import
+& $godot --headless --fixed-fps 60 --path projeto-eu2d --script res://tests/elyndor_terrain_lab_v03/verify.gd
+```

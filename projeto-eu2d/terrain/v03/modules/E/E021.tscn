@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/v03/E021.png" id="art"]
+
+[node name="E021" type="StaticBody2D"]
+texture_filter = 2
+
+[node name="Arte" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("art")
+centered = false
+
+[node name="Colisao1" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 24, 96, 24, 96, 56, 0, 56)
+
+[node name="Colisao2" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 24, 0, 24)
