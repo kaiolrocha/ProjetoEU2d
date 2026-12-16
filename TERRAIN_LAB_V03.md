@@ -39,8 +39,16 @@ Use os números de 0 a 9 da fileira superior para mudar de setor e definir o pon
 Em **Armadilhas**, selecione a instância para mover, duplicar e configurar dano, invulnerabilidade e impulso. As raízes ficam no centro inferior da arte, com a origem sobre o piso. As sete imagens RGBA têm 544 × 192 px, pivô (272, 176) e escala 0,25. A largura útil é de aproximadamente 128 u.
 
 - [Permanente](projeto-eu2d/hazards/permanent_thorns.tscn) em X 12.620. Aproxime-se pela direita ou esquerda, salte ou permaneça em contato. Usa o mesmo processamento de DamageHit e CombatHurtbox do espeto original. Os valores iniciais são 25 HP e 0,5 s de invulnerabilidade.
-- [Reativo](projeto-eu2d/hazards/reactive_thorns.tscn) em X 15.960, entre a última plataforma suspensa e a galeria. Entre no sensor e recue para testar a esquiva. A sequência iniciada se completa mesmo se o jogador sair. Os seis quadros mostram repouso, aviso colorido (0,32 s), projeção (0,12 s), ataque (0,26 s), retração (0,16 s) e recuperação (1,2 s). Só o quarto quadro causa dano. Se o jogador continuar no sensor, outro ciclo começa após a recuperação.
+- [Reativo](projeto-eu2d/hazards/reactive_thorns.tscn) em X 15.960, entre a última plataforma suspensa e a galeria. Entre no sensor e recue para testar a esquiva. A sequência iniciada se completa mesmo se o jogador sair. Os seis quadros mostram repouso, aviso colorido (0,65 s no V3), projeção (0,12 s), ataque (0,26 s), retração (0,16 s) e recuperação (1,2 s). Só o quarto quadro causa dano. Se o jogador continuar no sensor, outro ciclo começa após a recuperação.
 - Abra a cena correspondente para editar DamageArea/Thorns. No reativo, DetectionArea/Range controla a proximidade e o Inspetor da raiz controla tempos e cor. Sensor e dano são áreas independentes sem bloqueio físico. O grupo de risco só interfere na transposição quando a área monitora contatos.
+
+### Calibração do reativo no V3
+
+Use 6 e corra à esquerda desde o marcador. Para repetir, saia do sensor e aguarde o repouso. No Inspector, selecione **Armadilhas/EspinheiroReativo → Ciclo**. Os tempos em segundos são Warning Time (aviso), Extension Time (projeção), Strike Time (exposição com dano), Retraction Time (retração) e Rest Time (recuperação). O aviso de 0,65 s foi salvo na instância do V3. A cena reutilizável conserva o padrão de 0,32 s para outros mapas.
+
+A partir da detecção, o centro de Frank precisa avançar 124 u de meio sensor, 64 u de meia largura visual e dois raios de 19 u da área vulnerável. São 226 u a 400 u/s, ou 0,565 s em corrida estabilizada. O aviso inclui 0,085 s de margem antes de projetar. A exposição só começa após mais 0,12 s. Partir parado já dentro do sensor reduz a folga.
+
+O teste thorns_test.gd a 60 Hz parte a 200 u do centro e cruza nos dois sentidos. A corrida atingiu 400 u/s na detecção, com 43,7 u de folga observada no primeiro quadro de projeção e zero dano. A caminhada a 200 u/s recebeu 25 HP de dano em cada sentido. A folga medida inclui a discretização dos contatos e das fases. O controlador e o Input Map desta versão não oferecem dash, portanto essa modalidade ficou sem teste.
 
 ## Grandes formações em teste
 

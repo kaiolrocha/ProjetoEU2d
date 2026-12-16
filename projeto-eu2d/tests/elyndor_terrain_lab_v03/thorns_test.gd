@@ -20,6 +20,42 @@ func ticks(count: int) -> void:
 		await physics_frame
 
 
+func cross(player, trap: Reactive, direction: int, running: bool) -> void:
+	var action := "move_right" if direction > 0 else "move_left"
+	player.health.heal(trap.damage)
+	player.position = trap.position - Vector2(direction * 200, 0)
+	player.velocity = Vector2.ZERO
+	await ticks(45)
+	check(trap.phase == Reactive.Phase.IDLE and not player.health.is_invulnerable(), "partida livre")
+	var hp: int = player.health.current_hp
+	Input.action_press(action)
+	if running:
+		Input.action_press("run")
+	var speed := 0.0
+	var clearance := -INF
+	var strike := false
+	for i in 150:
+		await physics_frame
+		if trap.phase == Reactive.Phase.WARNING and speed == 0:
+			speed = absf(player.get_real_velocity().x)
+		if trap.phase == Reactive.Phase.EXTENDING and clearance == -INF:
+			# Meia largura visual (64 u) mais o raio da hurtbox de Frank.
+			clearance = direction * (player.position.x - trap.position.x) - 83.0
+		strike = strike or trap.phase == Reactive.Phase.STRIKE
+		if strike and direction * (player.position.x - trap.position.x) > 165:
+			break
+	check(direction * (player.position.x - trap.position.x) > 165, "saída do sensor")
+	Input.action_release(action)
+	Input.action_release("run")
+	print("Sentido ", direction, " velocidade ", speed, " folga na projeção ", clearance, " dano ", hp-player.health.current_hp)
+	check(strike and absf(speed - (player.run_speed if running else player.speed)) < 1, "velocidade e ataque")
+	if running:
+		check(clearance >= 25 and player.health.current_hp == hp, "corrida sem dano antes da projeção")
+	else:
+		check(player.health.current_hp == hp-trap.damage, "caminhada exposta")
+	await ticks(120)
+
+
 func run() -> void:
 	var lab := Lab.instantiate()
 	var layer := lab.get_node("FormacoesI_Provisorias/PaletaI") as TileMapLayer
@@ -44,11 +80,11 @@ func run() -> void:
 	await ticks(6)
 	check(trap.phase == Reactive.Phase.WARNING and not trap.damage_area.monitoring, "aproximação")
 	player.position = trap.position + Vector2(300, 0)
-	await ticks(145)
+	await ticks(165)
 	check(player.health.current_hp == hp and trap.phase == Reactive.Phase.IDLE, "esquiva e retorno")
 	player.position = trap.position
 	var visited := {}
-	for i in 145:
+	for i in 165:
 		await physics_frame
 		visited[trap.phase] = true
 		check(trap.sprite.frame == trap.phase, "sincronia visual")
@@ -59,5 +95,8 @@ func run() -> void:
 			player.position = trap.position + Vector2(300, 0)
 	check(visited.size() == 6 and trap.phase == Reactive.Phase.IDLE, "seis poses")
 	check(player.health.current_hp == hp-trap.damage, "dano reativo")
+	for direction in [1, -1]:
+		await cross(player, trap, direction, true)
+		await cross(player, trap, direction, false)
 	print("Espinheiros e formações I: ", failures, " falhas")
 	quit(int(failures > 0))

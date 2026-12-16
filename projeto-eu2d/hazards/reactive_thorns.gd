@@ -3,8 +3,11 @@ extends "res://hazards/spike_trap.gd"
 enum Phase { IDLE, WARNING, EXTENDING, STRIKE, RETRACTING, REST }
 
 @export_group("Ciclo")
+## Tempo do aviso antes da projeção. O V3 reserva 0,65 s para cruzar correndo.
 @export_range(0.05, 3.0, 0.01, "suffix:s") var warning_time := 0.32
+## Os espinhos começam a subir, ainda sem dano.
 @export_range(0.05, 1.0, 0.01, "suffix:s") var extension_time := 0.12
+## Única fase com dano por contato.
 @export_range(0.05, 2.0, 0.01, "suffix:s") var strike_time := 0.26
 @export_range(0.05, 1.0, 0.01, "suffix:s") var retraction_time := 0.16
 @export_range(0.1, 10.0, 0.05, "suffix:s") var rest_time := 1.2

@@ -4899,6 +4899,7 @@ position = Vector2(12620, 0)
 
 [node name="EspinheiroReativo" parent="Armadilhas" instance=ExtResource("reactive")]
 position = Vector2(15960, 0)
+warning_time = 0.65
 
 [node name="P0" type="Marker2D" parent="Ensaios"]
 position = Vector2(12240, 0)
