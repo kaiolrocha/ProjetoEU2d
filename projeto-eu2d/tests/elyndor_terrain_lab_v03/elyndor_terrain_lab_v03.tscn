@@ -1,8 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://tests/elyndor_terrain_lab_v03/lab.gd" id="lab"]
-[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/forest_far_blockout_visual.png" id="forest_far"]
-[ext_resource type="Texture2D" path="res://maps/elyndor/blockout_visual/forest_near_blockout_visual.png" id="forest_near"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a01_chat.png" id="env_a01_chat"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a01_gemini.png" id="env_a01_gemini"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a02_chat.png" id="env_a02_chat"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a02_gemini.png" id="env_a02_gemini"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a03_chat.png" id="env_a03_chat"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a03_gemini.png" id="env_a03_gemini"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a04_chat.png" id="env_a04_chat"]
+[ext_resource type="Texture2D" path="res://sprites/environment/ancient_forest/env_a/env_a04_gemini.png" id="env_a04_gemini"]
 [ext_resource type="Texture2D" path="res://terrain/abc/4/b010.png" id="b010"]
 [ext_resource type="Texture2D" path="res://terrain/abc/4/b007.png" id="b007"]
 [ext_resource type="Texture2D" path="res://terrain/abc/4/b009.png" id="b009"]
@@ -177,125 +183,83 @@ z_index = 4
 color = Color(0.48, 0.64, 0.63, 1)
 polygon = PackedVector2Array(-2048, -1720, 32000, -1720, 32000, 1900, -2048, 1900)
 
-[node name="forest_far0" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(0, -384)
+[node name="ENV-A" type="Node2D" parent="Ambiente"]
 z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
 
-[node name="forest_near570" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(570, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="ENV-A01" type="Parallax2D" parent="Ambiente/ENV-A"]
+editor_description = "Floresta distante"
+scroll_scale = Vector2(0.2, 0.25)
+scroll_offset = Vector2(-1450, -1054)
+repeat_size = Vector2(4096, 0)
+repeat_times = 3
 
-[node name="forest_far3580" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(3580, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
+[node name="CHAT" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A01"]
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("env_a01_chat")
+centered = false
 
-[node name="forest_near4150" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(4150, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="GEMINI" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A01"]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("env_a01_gemini")
+centered = false
 
-[node name="forest_far7160" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(7160, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
+[node name="ENV-A02" type="Parallax2D" parent="Ambiente/ENV-A"]
+editor_description = "Árvores colossais distantes"
+modulate = Color(1, 1, 1, 0.79)
+scroll_scale = Vector2(0.35, 0.45)
+scroll_offset = Vector2(-2270, -1080)
+repeat_size = Vector2(4096, 0)
+repeat_times = 3
 
-[node name="forest_near7730" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(7730, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="CHAT" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A02"]
+scale = Vector2(2.90909091, 2.90909091)
+texture = ExtResource("env_a02_chat")
+centered = false
 
-[node name="forest_far10740" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(10740, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
+[node name="GEMINI" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A02"]
+visible = false
+scale = Vector2(1.88235294, 1.88235294)
+texture = ExtResource("env_a02_gemini")
+centered = false
 
-[node name="forest_near11310" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(11310, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="ENV-A03" type="Parallax2D" parent="Ambiente/ENV-A"]
+editor_description = "Floresta intermediária"
+modulate = Color(1, 1, 1, 0.86)
+scroll_scale = Vector2(0.55, 0.65)
+scroll_offset = Vector2(-650, -1140)
+repeat_size = Vector2(4096, 0)
+repeat_times = 3
 
-[node name="forest_far14320" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(14320, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
+[node name="CHAT" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A03"]
+scale = Vector2(2.97674419, 2.97674419)
+texture = ExtResource("env_a03_chat")
+centered = false
 
-[node name="forest_near14890" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(14890, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="GEMINI" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A03"]
+visible = false
+scale = Vector2(1.88235294, 1.88235294)
+texture = ExtResource("env_a03_gemini")
+centered = false
 
-[node name="forest_far17900" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(17900, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
+[node name="ENV-A04" type="Parallax2D" parent="Ambiente/ENV-A"]
+editor_description = "Floresta próxima"
+modulate = Color(1, 1, 1, 0.88)
+scroll_scale = Vector2(0.8, 0.9)
+scroll_offset = Vector2(-1010, -1220)
+repeat_size = Vector2(4096, 0)
+repeat_times = 3
 
-[node name="forest_near18470" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(18470, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="CHAT" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A04"]
+scale = Vector2(2.90909091, 2.90909091)
+texture = ExtResource("env_a04_chat")
+centered = false
 
-[node name="forest_far21480" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(21480, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
-
-[node name="forest_near22050" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(22050, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
-
-[node name="forest_far25060" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(25060, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
-
-[node name="forest_near25630" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(25630, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
-
-[node name="forest_far28640" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(28640, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
-
-[node name="forest_near29210" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(29210, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
-
-[node name="forest_far32220" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(32220, -384)
-z_index = 1
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_far")
-
-[node name="forest_near32790" type="Sprite2D" parent="Ambiente" ]
-position = Vector2(32790, -504)
-z_index = 2
-scale = Vector2(3.515625, 3.515625)
-texture = ExtResource("forest_near")
+[node name="GEMINI" type="Sprite2D" parent="Ambiente/ENV-A/ENV-A04"]
+visible = false
+scale = Vector2(1.88235294, 1.88235294)
+texture = ExtResource("env_a04_gemini")
+centered = false
 
 [node name="Piso" type="Node2D" parent="Terreno" ]
 
@@ -4841,7 +4805,24 @@ theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
 theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 12
-text = "0–9   setores       + / −   zoom       H   legendas       F3   colisões"
+text = "0–9   setores       + / −   zoom       H   legendas       F2   floresta       F3   colisões"
+
+[node name="Floresta" type="PanelContainer" parent="Interface"]
+visible = false
+offset_left = 423.0
+offset_top = 12.0
+offset_right = 628.0
+theme_override_font_sizes/font_size = 12
+
+[node name="Controles" type="VBoxContainer" parent="Interface/Floresta"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Interface/Floresta/Controles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
+theme_override_font_sizes/font_size = 12
+text = "FLORESTA    /    F2 para fechar"
+horizontal_alignment = 1
 
 [node name="FamiliaI_Provisoria" parent="." instance=ExtResource("gallery")]
 position = Vector2(640, -2200)

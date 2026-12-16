@@ -4,9 +4,43 @@
 
 Abra [project.godot](projeto-eu2d/project.godot) e a [cena V3](projeto-eu2d/tests/elyndor_terrain_lab_v03/elyndor_terrain_lab_v03.tscn). No editor 2D, selecione Player e pressione F para enquadrar o início. Use F6 para jogar. A cena inicial do projeto permanece como estava.
 
-![Trilha das raízes em execução](terreno/lab_v03/trilha.jpg)
+![Painel da floresta no início do V03](terreno/lab_v03/env_a_painel.jpg)
 
 A V3 conserva do [V2](projeto-eu2d/tests/elyndor_terrain_lab_v02/elyndor_terrain_lab_v02.tscn) a câmera de seguimento, o ajuste de zoom em jogo, as guias e os ensaios de locomoção, degraus e plataformas. A composição agora fica salva na cena. O zoom inicial local é 0,375 para leitura das juntas. O V2 continua disponível para comparar densidades, filtros e bordas. A entrega também guarda a versão anterior e sua base [V1](projeto-eu2d/tests/elyndor_terrain_lab_v01/elyndor_terrain_lab_v01.tscn), que só existiam no workspace.
+
+## Floresta fechada · ENV-A
+
+Em F6, pressione **F2**. Desmarque uma camada para ocultá-la. Clique no nome da versão à direita para alternar **CHAT** e **GEMINI**. A troca conserva a visibilidade da camada e as escolhas das outras três. Feche com F2. **H** fecha o painel e alterna as legendas e guias. F2 também funciona com as legendas ocultas. As escolhas de jogo duram até encerrar a sessão.
+
+Para comparar, use **2** e reduza quatro passos de zoom a partir da abertura. Comece com A01 isolada e adicione uma camada por vez. Compare as copas nas rampas e os troncos atrás das plataformas do setor 5. No setor 8, confira o contraste dos inimigos contra as árvores. O céu original continua visível onde não há floresta. A família I, as raízes e os outros objetos da pista são independentes da ENV-A.
+
+| CHAT · setor 2 a 0,275 | GEMINI · mesmo enquadramento |
+|---|---|
+| ![CHAT nas rampas](terreno/lab_v03/env_a_chat.jpg) | ![GEMINI nas rampas](terreno/lab_v03/env_a_gemini.jpg) |
+
+| Nó em `Ambiente/ENV-A` | Profundidade | Scroll Scale X / Y | Scroll Offset X / Y (u) | Opacidade |
+|---|---|---|---|---|
+| ENV-A01 | Floresta distante | 0,20 / 0,25 | −1450 / −1054 | 100% |
+| ENV-A02 | Árvores colossais distantes | 0,35 / 0,45 | −2270 / −1080 | 79% |
+| ENV-A03 | Floresta intermediária | 0,55 / 0,65 | −650 / −1140 | 86% |
+| ENV-A04 | Floresta próxima | 0,80 / 0,90 | −1010 / −1220 | 88% |
+
+No editor 2D, selecione o **Parallax2D** do plano. Use **Scroll Offset** para posicionar a arte, **Scroll Scale** para a velocidade, **Transform → Scale** com eixos vinculados para a escala e o alfa de **Visibility → Modulate** para a opacidade. A câmera controla Position em execução. Mantenha a escala própria de cada Sprite2D para conservar o encaixe. Os ícones de olho dos filhos CHAT e GEMINI permitem escolher a arte antes do F6. Deixe apenas uma versão visível por plano. Ao reduzir a escala ou mudar Y, confira de novo os extremos da câmera.
+
+### Preparação das faixas
+
+As oito [texturas de jogo](projeto-eu2d/sprites/environment/ancient_forest/env_a) substituem as cópias estáticas dos dois fundos provisórios só na V03. Os originais ficam em `arte-conceitual` no workspace. O arquivo `ENG 02 CHAT.png` corresponde às árvores colossais de A02. As matrizes recebidas medem 1448 × 1086 px (CHAT) e 2304 × 1728 px (GEMINI), ambas em 4:3 como a referência de 4096 × 3072 px.
+
+O [importador](tools/import_elyndor_env_a.gd) usa um recorte central em altura e reserva a sobra lateral para a transição entre períodos. Remove barras transparentes de A03 GEMINI e A04 CHAT, zera resíduos de alfa até 5/255 e combina as laterais com pesos de alfa. A01 é opaca. A02–A04 têm transparência real. A Godot importa os PNGs sem perdas com filtro linear herdado da cena.
+
+| Faixa | CHAT em px | GEMINI em px |
+|---|---|---|
+| A01 | 1280 × 720 | 2048 × 1152 |
+| A02 | 1408 × 792 | 2176 × 1224 |
+| A03 | 1376 × 774 | 2176 × 1224 |
+| A04 | 1408 × 792 | 2176 × 1224 |
+
+Cada Sprite2D usa escala uniforme de 4096 dividida pela largura em pixels. A cobertura é **4096 × 2304 u**, com repetição horizontal de 4096 u e sem repetição vertical. A maior vista tem 2844,44 × 1600 u. Os deslocamentos reservam espaço para o movimento vertical dentro dos limites do V03. Para refazer os derivados com as fontes locais, use `& $godot --headless --path projeto-eu2d --script ../tools/import_elyndor_env_a.gd` antes da importação normal. Os arquivos já preparados bastam para jogar.
 
 ## Percurso
 
@@ -88,6 +122,20 @@ As doze folhas de aterrissagem, recuperação e queda controlada continuam com e
 As 17 fontes da Aranha coincidiram com o manifesto por SHA-256. A Lacraia já possui os clipes de locomoção, giro, ataque, recuperação, dano e morte. As pranchas e poses-chave locais não justificam duplicar esses atlas. Reutilizadas as quatro cenas de inimigos existentes com IA e combate. O teste do Corteceiro agora lê a posição da armadilha editável em TestLevel e faz a corrida no lado livre.
 
 ## Validação e limites
+
+### Ensaio da ENV-A
+
+Na Godot 4.7.2, o editor carregou os quatro planos com os deslocamentos salvos. O [teste da floresta](projeto-eu2d/tests/elyndor_terrain_lab_v03/env_a_test.gd) verificou os controles, as velocidades, as proporções e a cobertura em 576 vistas por execução, sem falhas em modo headless e em OpenGL Compatibility. São 18 níveis de zoom, duas versões e 16 posições por combinação. A câmera visita os quatro cantos e passa por três posições em torno da primeira emenda de cada plano. Em modo gráfico, o teste procura o céu de diagnóstico nas linhas superior, central e inferior com a pista oculta.
+
+As capturas em Forward+ (D3D12) mostram o percurso com a pista ativa, incluindo [corrida e salto na rampa](terreno/lab_v03/env_a_salto.jpg). CHAT mantém mais névoa visível no setor 2. GEMINI escurece os troncos atrás do jogador. A repetição das silhuetas e o contraste nas combinações mistas ainda dependem de revisão artística. Permanecem os cortes anteriores no topo da raiz da clareira e no preenchimento mineral em vistas abertas. O [registro anterior da trilha](terreno/lab_v03/trilha.jpg) continua disponível.
+
+O teste geral V03, os espinheiros com as formações I e as 1382 verificações de Terrain Traversal passaram. Para repetir o ensaio gráfico da floresta, execute na raiz depois de importar o projeto.
+
+```powershell
+& $godot --rendering-method gl_compatibility --resolution 640x360 --fixed-fps 60 --path projeto-eu2d --script res://tests/elyndor_terrain_lab_v03/env_a_test.gd
+```
+
+### Espinheiros e formações
 
 - Após integrar os espinheiros e as doze formações, o [teste específico](projeto-eu2d/tests/elyndor_terrain_lab_v03/thorns_test.gd) confirmou contato, aviso seguro, esquiva, ataque, retorno, paleta e ausência de colisões na decoração. Regressões V3, Terrain Traversal e Corteceiro sem falhas. Para repetir, use o comando abaixo com thorns_test.gd no lugar de verify.gd.
 
