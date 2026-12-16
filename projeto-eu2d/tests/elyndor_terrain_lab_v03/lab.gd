@@ -14,7 +14,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_pressed() or event.is_echo():
 		return
 	var key: Key = event.keycode
-	if key >= KEY_1 and key <= KEY_9:
+	if key >= KEY_0 and key <= KEY_9:
 		var marker := get_node_or_null("Ensaios/P%d" % (key - KEY_1 + 1)) as Marker2D
 		if marker != null and not player.health.is_dead() and player.traversal.active == null:
 			player.global_position = marker.global_position
@@ -41,4 +41,7 @@ func _draw_guides() -> void:
 			continue
 		var points: PackedVector2Array = $Ensaios.global_transform.affine_inverse() * shape.global_transform * shape.polygon
 		points.append(points[0])
-		$Ensaios.draw_polyline(points, Color.GOLD if shape.one_way_collision else Color.AQUAMARINE, 4.0)
+		var color := Color.GOLD if shape.one_way_collision else Color.AQUAMARINE
+		if shape.get_parent().is_in_group(&"terrain_traversal_hazard"):
+			color = Color.TOMATO
+		$Ensaios.draw_polyline(points, color, 4.0)

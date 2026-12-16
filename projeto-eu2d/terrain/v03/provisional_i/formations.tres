@@ -1,0 +1,33 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I001.tscn" id="I001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I002.tscn" id="I002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I003.tscn" id="I003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I004.tscn" id="I004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I005.tscn" id="I005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I006.tscn" id="I006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I007.tscn" id="I007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I008.tscn" id="I008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I009.tscn" id="I009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I010.tscn" id="I010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I011.tscn" id="I011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I012.tscn" id="I012"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="I"]
+resource_name = "I · provisória · sem revisão artística"
+scenes/1/scene = ExtResource("I001")
+scenes/2/scene = ExtResource("I002")
+scenes/3/scene = ExtResource("I003")
+scenes/4/scene = ExtResource("I004")
+scenes/5/scene = ExtResource("I005")
+scenes/6/scene = ExtResource("I006")
+scenes/7/scene = ExtResource("I007")
+scenes/8/scene = ExtResource("I008")
+scenes/9/scene = ExtResource("I009")
+scenes/10/scene = ExtResource("I010")
+scenes/11/scene = ExtResource("I011")
+scenes/12/scene = ExtResource("I012")
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("I")

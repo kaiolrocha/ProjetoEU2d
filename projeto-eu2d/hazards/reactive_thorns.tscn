@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hazards/reactive_thorns.gd" id="trap"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_1.png" id="f1"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_2.png" id="f2"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_3.png" id="f3"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_4.png" id="f4"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_5.png" id="f5"]
+[ext_resource type="Texture2D" path="res://sprites/traps/elyndor/reactive_6.png" id="f6"]
+
+[sub_resource type="RectangleShape2D" id="sensor"]
+size = Vector2(248, 88)
+
+[sub_resource type="SpriteFrames" id="poses"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("f1")},
+{"duration": 1.0, "texture": ExtResource("f2")},
+{"duration": 1.0, "texture": ExtResource("f3")},
+{"duration": 1.0, "texture": ExtResource("f4")},
+{"duration": 1.0, "texture": ExtResource("f5")},
+{"duration": 1.0, "texture": ExtResource("f6")}],
+"loop": false,
+"name": &"cycle",
+"speed": 6.0
+}]
+
+[node name="ReactiveThorns" type="Node2D"]
+script = ExtResource("trap")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("poses")
+animation = &"cycle"
+texture_filter = 2
+scale = Vector2(0.25, 0.25)
+offset = Vector2(0, -80)
+
+[node name="DamageArea" type="Area2D" parent="." groups=["terrain_traversal_hazard"]]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+monitoring = false
+
+[node name="Thorns" type="CollisionPolygon2D" parent="DamageArea"]
+polygon = PackedVector2Array(-50, -3, -33, -15, -12, -21, 14, -34, 29, -18, 48, -6, 48, 0, -50, 0)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+position = Vector2(0, -44)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Range" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("sensor")

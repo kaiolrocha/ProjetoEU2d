@@ -129,6 +129,22 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://tests/elyndor_terrain_lab_v03/familia_i_provisoria.tscn" id="gallery"]
 
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I001.tscn" id="I001"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I002.tscn" id="I002"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I003.tscn" id="I003"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I004.tscn" id="I004"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I005.tscn" id="I005"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I006.tscn" id="I006"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I007.tscn" id="I007"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I008.tscn" id="I008"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I009.tscn" id="I009"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I010.tscn" id="I010"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I011.tscn" id="I011"]
+[ext_resource type="PackedScene" path="res://terrain/v03/modules/I_provisoria/I012.tscn" id="I012"]
+[ext_resource type="TileSet" path="res://terrain/v03/provisional_i/formations.tres" id="formations"]
+[ext_resource type="PackedScene" path="res://hazards/permanent_thorns.tscn" id="fixed"]
+[ext_resource type="PackedScene" path="res://hazards/reactive_thorns.tscn" id="reactive"]
+
 [node name="TerrainLabV03" type="Node2D" ]
 texture_filter = 2
 script = ExtResource("lab")
@@ -4825,7 +4841,82 @@ theme_override_colors/font_color = Color(0.96, 0.93, 0.77, 1)
 theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 12
-text = "1–9   setores       + / −   zoom       H   legendas       F3   colisões"
+text = "0–9   setores       + / −   zoom       H   legendas       F3   colisões"
 
 [node name="FamiliaI_Provisoria" parent="." instance=ExtResource("gallery")]
 position = Vector2(640, -2200)
+
+[node name="FormacoesI_Provisorias" type="Node2D" parent="."]
+z_index = -5
+modulate = Color(0.78, 0.88, 0.88, 1)
+editor_description = "Grandes formações · sem revisão artística"
+
+[node name="PaletaI" type="TileMapLayer" parent="FormacoesI_Provisorias"]
+position = Vector2(-16, -16)
+tile_set = ExtResource("formations")
+
+[node name="I001" parent="FormacoesI_Provisorias" instance=ExtResource("I001")]
+position = Vector2(1130, 12)
+
+[node name="I002" parent="FormacoesI_Provisorias" instance=ExtResource("I002")]
+position = Vector2(5400, 12)
+
+[node name="I003" parent="FormacoesI_Provisorias" instance=ExtResource("I003")]
+position = Vector2(10800, 14)
+
+[node name="I004" parent="FormacoesI_Provisorias" instance=ExtResource("I004")]
+position = Vector2(17560, 22)
+
+[node name="I005" parent="FormacoesI_Provisorias" instance=ExtResource("I005")]
+position = Vector2(23480, 10)
+
+[node name="I006" parent="FormacoesI_Provisorias" instance=ExtResource("I006")]
+position = Vector2(22600, 24)
+
+[node name="I007" parent="FormacoesI_Provisorias" instance=ExtResource("I007")]
+position = Vector2(18100, -134)
+
+[node name="I008" parent="FormacoesI_Provisorias" instance=ExtResource("I008")]
+position = Vector2(28580, 10)
+
+[node name="I009" parent="FormacoesI_Provisorias" instance=ExtResource("I009")]
+position = Vector2(11820, -86)
+
+[node name="I010" parent="FormacoesI_Provisorias" instance=ExtResource("I010")]
+position = Vector2(20100, 8)
+
+[node name="I011" parent="FormacoesI_Provisorias" instance=ExtResource("I011")]
+position = Vector2(23040, 8)
+
+[node name="I012" parent="FormacoesI_Provisorias" instance=ExtResource("I012")]
+position = Vector2(16800, 8)
+
+[node name="Armadilhas" type="Node2D" parent="."]
+z_index = 2
+
+[node name="EspinheiroPermanente" parent="Armadilhas" instance=ExtResource("fixed")]
+position = Vector2(12620, 0)
+
+[node name="EspinheiroReativo" parent="Armadilhas" instance=ExtResource("reactive")]
+position = Vector2(15960, 0)
+
+[node name="P0" type="Marker2D" parent="Ensaios"]
+position = Vector2(12240, 0)
+
+[node name="AvisoPermanente" type="Label" parent="Ensaios"]
+position = Vector2(12524, -208)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Espinheiro Permanente"
+
+[node name="AvisoReativo" type="Label" parent="Ensaios"]
+position = Vector2(15864, -208)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.045, 0.11, 0.13, 0.94)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Espinheiro Reativo"

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://terrain/v03/provisional_i/modules/I003.png" id="art"]
+
+[node name="I003_Provisoria" type="Sprite2D"]
+editor_description = "Família I · provisória, sem revisão artística. Fundo sem colisão."
+texture_filter = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("art")
+offset = Vector2(0, -423)

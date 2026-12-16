@@ -10,10 +10,11 @@ A V3 conserva do [V2](projeto-eu2d/tests/elyndor_terrain_lab_v02/elyndor_terrain
 
 ## Percurso
 
-Use os números da fileira superior para mudar de setor e definir o ponto de retorno da sessão. Termine a transposição atual antes de trocar. Use + e − para ajustar a aproximação de 0,225 a 0,65. H alterna as legendas e as guias do setor. F3 ativa os contornos físicos dos módulos, em verde-água para sólidos e dourado para plataformas unidirecionais.
+Use os números de 0 a 9 da fileira superior para mudar de setor e definir o ponto de retorno da sessão. Termine a transposição atual antes de trocar. Use + e − para ajustar a aproximação de 0,225 a 0,65. H alterna as legendas e as guias do setor. F3 ativa os contornos físicos dos módulos, em verde-água para sólidos e dourado para plataformas unidirecionais e vermelho para o alcance máximo dos espinheiros, inclusive em repouso.
 
 | Tecla | Início X em u | Ensaio |
 |---|---:|---|
+| 0 | 12.240 | Espinheiro permanente à direita. Para o reativo, use 6 e volte à esquerda. |
 | 1 | 96 | Clareira, partida, parada, giros em pé e agachado, alternância de caminhada e corrida |
 | 2 | 1.632 | Rampas 1:4, 1:2, 1:1, base, topo, mudança de gradiente, crista e vale |
 | 3 | 6.880 | Degraus de 4, 12, 16, 24, 32, 42, 56 e 65 u nos dois sentidos |
@@ -33,6 +34,20 @@ Use os números da fileira superior para mudar de setor e definir o ponto de ret
 5. Para ajustar uma colisão em todas as ocorrências, abra a cena da peça e edite o CollisionPolygon2D. Para uma variante isolada, salve a peça com outro nome e instancie a cópia. Em uma instância da pista, a opção de filhos editáveis também permite inspecionar os polígonos. Confira a junta com F3 e teste nos dois sentidos. As raízes H não devem bloquear o jogador.
 6. Os marcadores P1–P9 em Ensaios são destinos dos atalhos. Mantenha espaço para a cápsula. Ao ampliar a pista além de 29.568 u, ajuste também os limites da Camera2D e o fundo.
 
+## Espinheiros vivos
+
+Em **Armadilhas**, selecione a instância para mover, duplicar e configurar dano, invulnerabilidade e impulso. As raízes ficam no centro inferior da arte, com a origem sobre o piso. As sete imagens RGBA têm 544 × 192 px, pivô (272, 176) e escala 0,25. A largura útil é de aproximadamente 128 u.
+
+- [Permanente](projeto-eu2d/hazards/permanent_thorns.tscn) em X 12.620. Aproxime-se pela direita ou esquerda, salte ou permaneça em contato. Usa o mesmo processamento de DamageHit e CombatHurtbox do espeto original. Os valores iniciais são 25 HP e 0,5 s de invulnerabilidade.
+- [Reativo](projeto-eu2d/hazards/reactive_thorns.tscn) em X 15.960, entre a última plataforma suspensa e a galeria. Entre no sensor e recue para testar a esquiva. A sequência iniciada se completa mesmo se o jogador sair. Os seis quadros mostram repouso, aviso colorido (0,32 s), projeção (0,12 s), ataque (0,26 s), retração (0,16 s) e recuperação (1,2 s). Só o quarto quadro causa dano. Se o jogador continuar no sensor, outro ciclo começa após a recuperação.
+- Abra a cena correspondente para editar DamageArea/Thorns. No reativo, DetectionArea/Range controla a proximidade e o Inspetor da raiz controla tempos e cor. Sensor e dano são áreas independentes sem bloqueio físico. O grupo de risco só interfere na transposição quando a área monitora contatos.
+
+## Grandes formações em teste
+
+**FormacoesI_Provisorias** contém doze instâncias de fundo editáveis. Para pintar mais, selecione **PaletaI** dentro desse grupo e escolha a peça na [paleta provisória](projeto-eu2d/terrain/v03/provisional_i/formations.tres). Para posicionar livremente, arraste uma das [cenas I001–I012](projeto-eu2d/terrain/v03/modules/I_provisoria) para o grupo. O pivô fica na base da silhueta. Oculte o grupo para comparar a leitura da rota. Os arcos, penhascos e demais massas são decorativos e não oferecem apoio.
+
+A [preparação offline](tools/import_elyndor_thorns.py) recebe a pasta com as duas artes aprovadas dos espinheiros e lê as fontes de I indicadas em sources.json. A remoção de branco nas cópias JPEG pode exigir revisão de franjas. As fontes originais ficam no workspace. As texturas de jogo são distribuídas prontas.
+
 ## Inventário e critérios
 
 | Família | Integração |
@@ -44,7 +59,7 @@ Use os números da fileira superior para mudar de setor e definir o ponto de ret
 | F · 14 | Os arquivos F001 a F004 representam quatro pranchas. F001–007 permitem passagem por baixo. F008–014 são sólidos. Nenhum comando novo para descer através da plataforma. |
 | G · 14 | Tetos pelos guias, saliência, entrada, saída, galeria, reentrância, cavidade e formação suspensa. Corrigido o sentido de G-S01 no derivado. Contornos compostos aproximados por amostragem da silhueta. |
 | H · 10 | Raízes, musgo, seixos, rochas, fissura, terra e folhas sem colisão. Uma única versão de H-S01 na paleta. |
-| I · 12 | **Provisória, sem revisão artística.** [Galeria de referência](projeto-eu2d/tests/elyndor_terrain_lab_v03/familia_i_provisoria.tscn) acima da pista, em Y −2.200. I008 v02 como amostra. Fundos JPEG preservados. Sem colisão, sem uso na rota ou na paleta de produção. |
+| I · 12 | **Provisória, sem revisão artística.** [Galeria de referência](projeto-eu2d/tests/elyndor_terrain_lab_v03/familia_i_provisoria.tscn) acima da pista, em Y −2.200. I008 v02 como amostra. Fundos JPEG preservados na galeria. Derivados transparentes no cenário e em paleta experimental separada, sem colisão. |
 
 O [importador offline](tools/import_elyndor_v3.py) requer as fontes locais, o atlas HTML v1.7, Python, Pillow, NumPy e OpenCV. Os derivados e as cenas são autônomos. Não execute o importador para editar o mapa. Ele refaz as texturas e os recursos de animação. Preserva os originais e não grava a composição da pista.
 
@@ -65,6 +80,10 @@ As doze folhas de aterrissagem, recuperação e queda controlada continuam com e
 As 17 fontes da Aranha coincidiram com o manifesto por SHA-256. A Lacraia já possui os clipes de locomoção, giro, ataque, recuperação, dano e morte. As pranchas e poses-chave locais não justificam duplicar esses atlas. Reutilizadas as quatro cenas de inimigos existentes com IA e combate. O teste do Corteceiro agora lê a posição da armadilha editável em TestLevel e faz a corrida no lado livre.
 
 ## Validação e limites
+
+- Após integrar os espinheiros e as doze formações, o [teste específico](projeto-eu2d/tests/elyndor_terrain_lab_v03/thorns_test.gd) confirmou contato, aviso seguro, esquiva, ataque, retorno, paleta e ausência de colisões na decoração. Regressões V3, Terrain Traversal e Corteceiro sem falhas. Para repetir, use o comando abaixo com thorns_test.gd no lugar de verify.gd.
+
+### Registro da montagem inicial anterior aos espinheiros
 
 - Importação limpa e abertura no editor da Godot 4.7.2. Antes de F6 foram encontrados 837 Sprite2D, 322 CollisionPolygon2D e oito fontes de cenas. Seleção, duplicação e deslocamento de D001 conferidos em uma cópia. Pintura e remoção por TileMapLayer testadas. As capturas desta página são de execução em OpenGL Compatibility.
 - [Teste da V3](projeto-eu2d/tests/elyndor_terrain_lab_v03/verify.gd) a 60 Hz, zero falhas. Dez transições, interrupção por salto e ataque, [rampas](terreno/lab_v03/rampas.jpg) de X 1.680 a 6.580 e volta em três modos, zero quadros sem apoio ou transposição indevida. Custo de corrida zerado somente no teste prolongado. Degraus nos dois sentidos, apoio estreito, subida de 96 u, pouso unilateral, impacto inferior sólido, galeria, trecho agachado, percurso natural e quatro vitórias com 60 HP restantes.

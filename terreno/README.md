@@ -1,6 +1,6 @@
 # Elyndor · produção modular do terreno natural
 
-**16/12/2026 · [Terrain Lab V3](../TERRAIN_LAB_V03.md).** [Cena persistente](../projeto-eu2d/tests/elyndor_terrain_lab_v03/elyndor_terrain_lab_v03.tscn) com paleta de 124 módulos A–H e referências provisórias de I em galeria separada. Os ensaios de rampa valem para os módulos e juntas da V3. O histórico abaixo registra a produção anterior.
+**16/12/2026 · [Terrain Lab V3](../TERRAIN_LAB_V03.md).** [Cena persistente](../projeto-eu2d/tests/elyndor_terrain_lab_v03/elyndor_terrain_lab_v03.tscn) com paleta de 124 módulos A–H e 12 formações provisórias de I no cenário, em paleta própria e em galeria de referência. Os ensaios de rampa valem para os módulos e juntas da V3. O histórico abaixo registra a produção anterior.
 
 **Lotes 04 e 05 · integração experimental ABC.** [Abrir relatório, instruções e capturas](abc/README.md) · [32 fichas](abc/fontes.json) · [juntas](abc/juntas.csv) · [interfaces mistas](abc/interfaces.csv). A face externa de C agora admite alfa orgânico com compensação em unidades físicas. Os gabaritos opacos e as metas de resolução anteriores são históricos. O padrão da experiência é 4 px/u com Linear sem amostragem de mipmaps. Aprovação visual da v02 pendente.
 
